@@ -163,7 +163,7 @@ processing and storage applications:
     displayed, the display program fills the area outside of the data
     window with some default color.
 
-    ![](../../docs/images/graphic1.png)
+    ![](../docs/images/graphic1.png)
 
 ```{=html}
 <!-- -->
