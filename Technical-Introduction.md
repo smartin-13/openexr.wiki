@@ -162,12 +162,8 @@ processing and storage applications:
     image is set to (1000, 400) - (1400, 800). When the image is
     displayed, the display program fills the area outside of the data
     window with some default color.
+![Image](/smartin-13/openexr/blob/master/docs/images/graphic1.png)
 
-    ![](../docs/images/graphic1.png)
-
-```{=html}
-<!-- -->
-```
 -   Every OpenEXR image contains one or more image channels. Each
     channel has a name, a data type, and x and y sampling rates.
 
