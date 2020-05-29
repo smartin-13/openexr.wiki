@@ -606,7 +606,7 @@ Note that this naming convention does not describe a back-to-front
 stacking order or any compositing operations for combining the layers
 into a final image.
 
-### Standard Attributes
+### <span name="anchor-1"></span>Standard Attributes
 
 By adding attributes to an OpenEXR file, application programs can store
 arbitrary auxiliary data along with the image. In order to make it
@@ -620,7 +620,7 @@ current list of all standard attributes, see the IlmImf library's source
 code. The list grows over time as OpenEXR users identify new types of
 data they would like to represent in a standard way.
 
-### Premultiplied vs. Un-Premultiplied Color Channels
+### <span name="anchor"></span>Premultiplied vs. Un-Premultiplied Color Channels
 
 The A, AR, AG, and AB channels in an OpenEXR image represent alpha or
 opacity: 0.0 means the pixel is transparent; 1.0 means the pixel is
