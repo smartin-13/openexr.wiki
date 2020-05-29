@@ -232,7 +232,7 @@ Overview of the OpenEXR File Format
     window, then those extra pixels are discarded when the tile is
     stored in the file.
 
-[[https://github.com/smartin-13/openexr/blob/master/docs/docs/documentation/images/tech_intro_tiles.png]]
+[[https://github.com/smartin-13/openexr/blob/master/docs/documentation/images/tech_intro_tiles.png]]
 
 -   A single tiled OpenEXR files may contain multiple versions of the
     same image, each with a different resolution. Each version is called
