@@ -1,11 +1,11 @@
-Technical Introduction to OpenEXR
+# Technical Introduction to OpenEXR
 
-Last Update:
+> Last Update: 05/29/2020
 
-Florian Kainz, Rod Bogart
+> Florian Kainz, Rod Bogart
 
-Industrial Light & Magic
-
+> Industrial Light & Magic
+<br>
 OpenEXR is an open-source high-dynamic-range image file format that was
 developed by Industrial Light & Magic. This document presents a brief
 overview of OpenEXR and explains concepts that are specific to this
