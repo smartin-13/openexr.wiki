@@ -206,7 +206,7 @@ Overview of the OpenEXR File Format
     width, W. The screen window's height can be derived from C, W, the
     display window and the pixel aspect ratio.
 
-[[https://github.com/smartin-13/openexr/blob/master/docs/documentation/images/tech_intro_camera_coords.png]
+[[https://github.com/smartin-13/openexr/blob/master/docs/documentation/images/tech_intro_camera_coords.png]]
 
 -   In scan-line-based files, the image's pixels are stored in
     horizontal rows, or scan lines. A file whose data window is
@@ -232,7 +232,7 @@ Overview of the OpenEXR File Format
     window, then those extra pixels are discarded when the tile is
     stored in the file.
 
-[[https://github.com/smartin-13/openexr/blob/master/docs/docs/documentation/images/tech_intro_tiles.png]
+[[https://github.com/smartin-13/openexr/blob/master/docs/docs/documentation/images/tech_intro_tiles.png]]
 
 -   A single tiled OpenEXR files may contain multiple versions of the
     same image, each with a different resolution. Each version is called
