@@ -155,7 +155,7 @@ Overview of the OpenEXR File Format
     large-kernel blurs or simulated camera shake to avoid edge
     artifacts.
 
--   ![](Pictures/100000000000060B0000047B5A02625C.png)While tweaking a
+-   ![](docs/documentation/images/tech_intro_data_window.png)While tweaking a
     computer-generated element, an artist repeatedly renders the same
     frame. To save time, the artist renders only a small region of
     interest close to the center of the image. The data window of the
