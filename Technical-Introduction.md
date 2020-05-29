@@ -155,16 +155,14 @@ Overview of the OpenEXR File Format
     large-kernel blurs or simulated camera shake to avoid edge
     artifacts.
 
--   ![](docs/documentation/images/tech_intro_data_window.png)While tweaking a
-    computer-generated element, an artist repeatedly renders the same
+-   While tweaking a computer-generated element, an artist repeatedly renders the same
     frame. To save time, the artist renders only a small region of
     interest close to the center of the image. The data window of the
     image is set to (1000, 400) - (1400, 800). When the image is
     displayed, the display program fills the area outside of the data
     window with some default color.
 
-    ![](Pictures/10000000000005BE0000040AE749B32F.png)
-
+[[https://github.com/smartin-13/openexr/blob/master/docs/documentation/images/tech_intro_data_window.png]]
 
 
 
@@ -208,8 +206,7 @@ Overview of the OpenEXR File Format
     width, W. The screen window's height can be derived from C, W, the
     display window and the pixel aspect ratio.
 
-
-
+[[https://github.com/smartin-13/openexr/blob/master/docs/documentation/images/tech_intro_camera_coords.png]
 
 -   In scan-line-based files, the image's pixels are stored in
     horizontal rows, or scan lines. A file whose data window is
@@ -235,10 +232,7 @@ Overview of the OpenEXR File Format
     window, then those extra pixels are discarded when the tile is
     stored in the file.
 
-    ![](Pictures/10000000000004EA00000453117FA4E4.png)
-
-
-
+[[https://github.com/smartin-13/openexr/blob/master/docs/docs/documentation/images/tech_intro_tiles.png]
 
 -   A single tiled OpenEXR files may contain multiple versions of the
     same image, each with a different resolution. Each version is called
