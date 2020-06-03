@@ -1,10 +1,8 @@
-Storing Multi-View Images in OpenEXR Files
+# Storing Multi-View Images in OpenEXR Files
 
-Last Update:
-
-Peter Hillman and Matt Welford
-
-Weta Digital
+> Last Update: 06/03/20<br>
+> Peter Hillman and Matt Welford<br>
+> Weta Digital<br>
 
 This document recommends a standard way to represent multi-view images
 in OpenEXR files. A “multi-view” image shows the same scene from
@@ -26,12 +24,16 @@ The multi-view format is designed to
     standard way with which all applications can comply. In this respect
     the format is not limited to mono or stereo views, but allows any
     arbitrary number of views.
+
 2.  Formalize the names of left and right views so stereo viewing
     software and hardware always displays the correct view.
+
 3.  Provide a “default view” to software that does not support
     multi-view images. Software expecting regular single-view OpenEXR
     files will see all the channels it expects.
+
 4.  Support multiple channels and layers for each view.
+
 5.  Allow each view to be stored in separate files, and provide a
     standard by which the viewpoint of the file can be identified from
     internal information, without relying on the filename or user
@@ -62,29 +64,25 @@ name at the end.
 The view name must be the ultimate layer name, that is, the penultimate
 period-delimited component in each channel name. In other words, the
 view name is followed by a period and a final channel name in the format
-layer*.view.channel* or view*.channel*.
+*layer.view.channel* or *view.channel*.
 
 For example, each of the following names corresponds to a channel in
 either the *left* or the *right* view:
 
-lighting.left.R lighting.left.G lighting.left.B
+*lighting.left.R lighting.left.G lighting.left.B*<br>
+*lighting.right.R lighting.right.G lighting.right.B*<br>
+*noshadows.nearscene.right.R noshadows.nearscene.right.G*<br>
+*noshadows.nearscene.left.R noshadows.nearscene.left.G*<br>
+*left.R left.G left.B left.A left.X left.Y left.shadows*
 
-lighting.right.R lighting.right.G lighting.right.B
-
-noshadows.nearscene.right.R noshadows.nearscene.right.G
-
-noshadows.nearscene.left.R noshadows.nearscene.left.G
-
-left.R left.G left.B left.A left.X left.Y left.shadows
-
-Note that, although view*.channel *is a valid name under this scheme,
-layer*.view* (for example, *depth.left*) is not valid. (Either use
+Note that, although *view.channel* is a valid name under this scheme,
+*layer.view* (for example, *depth.left*) is not valid. (Either use
 *left.depth* or *depth.left.data*.)
 
 Where a channel is present in more than one view, the names of the
 channel's instances must differ only in the view part: if a channel in
-*view1* is called xxx*.yyy.view1.zzz*, then the same channel in *view2*
-must be called xxx*.yyy.view2.zzz*.
+*view1* is called *xxx.yyy.view1.zzz*, then the same channel in *view2*
+must be called *xxx.yyy.view2.zzz*.
 
 Default Channel Naming 
 ----------------------
@@ -99,18 +97,18 @@ default view should be labeled *R*, *G*, *B* and *A*. For example, if a
 file has a *right* and a *left* view, and the *right* view is the
 default view, then the channels must be named
 
-R G B A left.R left.G left.B left.A
+*R G B A left.R left.G left.B left.A*
 
 rather than
 
-right.R right.G right.B right.A left.R left.G left.B left.A.
+*right.R right.G right.B right.A left.R left.G left.B left.A.*
 
 Channels labeled *R*, *G*, *B* and *A* will be understood by any OpenEXR
 viewing software, even if the software does not explicitly recognize
 multi-view OpenEXR images.
 
-If view1 is the default view, and xxx is a channel in the default view,
-then the same channel in view2 is called view2.xxx.
+If *view1* is the default view, and *xxx* is a channel in the default view,
+then the same channel in *view2* is called *view2.xxx*.
 
 Channels Not in a View 
 ----------------------
@@ -142,26 +140,26 @@ For example, the following table shows several different combinations of
 <table>
 <tbody>
 <tr class="odd">
-<td>left right</td>
-<td><p>R G B A</p>
-<p>right.R right.G right.B right.A</p></td>
+<td><i>left right</i></td>
+<td><p><i>R G B A</i></p>
+<p><i>right.R right.G right.B right.A</i></p></td><br>
 </tr>
 <tr class="even">
-<td>right left</td>
-<td><p>R G B A</p>
-<p>left.R left.G left.B left.A</p></td>
+<td><i>right left</i></td>
+<td><p><i>R G B A</i></p>
+<p><i>left.R left.G left.B left.A</i></p></td>
 </tr>
 <tr class="odd">
-<td>mono right left</td>
-<td><p>R G B A</p>
-<p>right.R right.G right.B right.A</p>
-<p>left.R left.G left.B left.A</p></td>
+<td><i>mono right left</i></td>
+<td><p><i>R G B A</i></p>
+<p><i>right.R right.G right.B right.A</i></p>
+<p><i>left.R left.G left.B left.A</i></p></td>
 </tr>
 <tr class="even">
-<td>mono right left</td>
-<td><p>mono.X mono.Y</p>
-<p>right.X right.Y</p>
-<p>left.X left.Y</p>
+<td><i>mono right left</i></td>
+<td><p><i>mono.X mono.Y</i></p>
+<p><i>right.X right.Y</i></p>
+<p><i>left.X left.Y</i></p>
 <p>(default channel naming is optional for non-RGBA data)</p></td>
 </tr>
 </tbody>
@@ -211,7 +209,7 @@ allowing users to identify which file name extensions they will employ
 for multi-view OpenEXR files. For example, software may understand the
 environment variable
 
-MULTIVIEW\_EXR\_EXT="SXR"
+*MULTIVIEW\_EXR\_EXT="SXR"*
 
 or provide a similar facility in a configuration file or registry entry.
 Software can then default to saving multi-view OpenEXR files with this
