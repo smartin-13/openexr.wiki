@@ -2130,7 +2130,7 @@ For a latitude-longitude map, the size of the data window should be 2×N
 by N pixels (width by height), where N can be any integer greater than
 0.
 
-![](Pictures/1000000000000769000003235842D1E5.png)
+[[https://github.com/smartin-13/openexr/blob/master/docs/documentation/images/latlongMap.png]]
 
 *ENVMAP\_CUBE*
 
@@ -2141,7 +2141,7 @@ shown below.
 For a cube map, the size of the data window should be N by 6×N pixels
 (width by height), where N can be any integer greater than 0.
 
-![](Pictures/1000000000000663000005B58E740B28.png)
+[[https://github.com/smartin-13/openexr/blob/master/docs/documentation/images/cubeMap.png]]
 
 Note that both kinds of environment maps contain redundant pixels: In a
 latitude-longitude map, the top row and the bottom row of pixels
