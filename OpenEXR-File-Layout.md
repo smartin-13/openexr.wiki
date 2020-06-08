@@ -722,7 +722,7 @@ table.
     <th colspan="6">28 81 3a cf e1 34 3e 8b 0b bb 3d 89 74 f9 3e 01</th>
   </tr>
   <tr>
-    <td>0.000985395</td><td>0.176643</td><td>0.0913306/td><td>0.487217</td>
+    <td>0.000985395</td><td>0.176643</td><td>0.0913306</td><td>0.487217</td>
   </tr>
   <tr>
     <td colspan="4">pixel data for Z channel</td>
