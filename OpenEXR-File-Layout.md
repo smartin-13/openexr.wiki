@@ -485,10 +485,10 @@ table.
 
 <table>
   <tr>
-    <th colspan="7">02 00 00 00 00 00 00 00 01 00 00 00 01 00 00 00</th>
+    <th colspan="6">02 00 00 00 00 00 00 00 01 00 00 00 01 00 00 00</th>
   </tr>
   <tr>
-    <td><i>FLOAT</i></td><td>0</td><td>0</td><td>1</td><td>1</td><td></td>
+    <td><i>FLOAT</i></td><td>0</td><td>0</td><td>1</td><td>1</td>
   </tr>
 </table>
 
@@ -518,13 +518,13 @@ table.
 
 <table>
   <tr>
-    <th colspan="3">74 61 57 69 6e 64 6f 77 00 62 6f 78 32 69 00 10</th>
+    <th colspan="2">74 61 57 69 6e 64 6f 77 00 62 6f 78 32 69 00 10</th>
   </tr>
   <tr>
-    <td>taWindow</td><td>box2i \0</td><td></td>
+    <td>taWindow</td><td>box2i \0</td>
   </tr>
   <tr>
-    <td>attribute name</td><td>attribute type</td><td></td>
+    <td>attribute name</td><td>attribute type</td>
   </tr>
 </table>
 
@@ -536,7 +536,7 @@ table.
     <td>16</td><td>0</td><td>0</td><td>3</td>
   </tr>
   <tr>
-    <td>attribute size</td><td>attribute value</td><td></td><td></td>
+    <td>attribute size</td><td colspan="3">attribute value</td>
   </tr>
 </table>
 
@@ -554,13 +554,13 @@ table.
 
 <table>
   <tr>
-    <th colspan="5">00 62 6f 78 32 69 00 10 00 00 00 00 00 00 00 00</th>
+    <th colspan="4">00 62 6f 78 32 69 00 10 00 00 00 00 00 00 00 00</th>
   </tr>
   <tr>
-    <td>\0</td><td>box2i \0</td><td>16</td><td>0</td><td></td>
+    <td>\0</td><td>box2i \0</td><td>16</td><td>0</td>
   </tr>
   <tr>
-    <td></td><td>attribute type</td><td>attribute size</td><td>attribute value</td><td></td>
+    <td></td><td>attribute type</td><td>attribute size</td><td>attribute value</td>
   </tr>
 </table>
 
@@ -590,13 +590,13 @@ table.
              
 <table>
   <tr>
-    <th colspan="4">72 64 65 72 00 6c 69 6e 65 4f 72 64 65 72 00 01</th>
+    <th colspan="3">72 64 65 72 00 6c 69 6e 65 4f 72 64 65 72 00 01</th>
   </tr>
   <tr>
-    <td>rder \0</td><td>line Order \0</td><td></td>
+    <td>rder \0</td><td>line Order \0</td>
   </tr>
   <tr>
-    <td></td><td>attribute type</td><td></td>
+    <td></td><td>attribute type</td>
   </tr>
 </table>
 
@@ -614,13 +614,13 @@ table.
 
 <table>
   <tr>
-    <th colspan="4">61 74 69 6f 00 66 6c 6f 61 74 00 04 00 00 00 00</th>
+    <th colspan="3">61 74 69 6f 00 66 6c 6f 61 74 00 04 00 00 00 00</th>
   </tr>
   <tr>
     <td>atio \0</td><td><i>float \0</i></td><td>4</td>
   </tr>
   <tr>
-    <td></td><td>attribute type</td><td>attribute size</td><td></td>
+    <td></td><td>attribute type</td><td>attribute size</td>
   </tr>
 </table>
 
@@ -638,13 +638,13 @@ table.
 
 <table>
   <tr>
-    <th colspan="4">65 6e 74 65 72 00 76 32 66 00 08 00 00 00 00 00</th>
+    <th colspan="3">65 6e 74 65 72 00 76 32 66 00 08 00 00 00 00 00</th>
   </tr>
   <tr>
-    <td>enter \0</td><td>v2f\0</td><td>8</td><td></td>
+    <td>enter \0</td><td>v2f\0</td><td>8</td>
   </tr>
   <tr>
-    <td></td><td>attribute type</td><td>attribute size</td><td></td>
+    <td></td><td>attribute type</td><td>attribute size</td>
   </tr>
 </table>
 
@@ -656,31 +656,31 @@ table.
     <td>0.0</td><td>0.0</td><td><i>screenWind</i></td>
   </tr>
   <tr>
-    <td></td><td>>attribute value</td><td>attribute name</td>
+    <td colspan="2">attribute value</td><td>attribute name</td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <th colspan="3">6f 77 57 69 64 74 68 00 66 6c 6f 61 74 00 04 00</th>
+    <th colspan="2">6f 77 57 69 64 74 68 00 66 6c 6f 61 74 00 04 00</th>
   </tr>
   <tr>
-    <td><i>owWidth \0</i></td><td><i>float \0</i></td><td></td>
+    <td><i>owWidth \0</i></td><td><i>float \0</i></td>
   </tr>
   <tr>
-    <td></td><td>>attribute type</td><td></td>
+    <td></td><td>>attribute type</td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <th colspan="5">00 00 00 00 80 3f 00 3f 01 00 00 00 00 00 00 5f</th>
+    <th colspan="4">00 00 00 00 80 3f 00 3f 01 00 00 00 00 00 00 5f</th>
   </tr>
   <tr>
-    <td>4</td><td>1.0</td><td>\0</td><td>319</td><td></td>
+    <td>4</td><td>1.0</td><td>\0</td><td>319</td>
   </tr>
   <tr>
-    <td>size</td><td>attribute value</td><td></td><td>offset of scan line 0</td><td></td>
+    <td>size</td><td>attribute value</td><td></td><td>offset of scan line 0</td>
   </tr>
   <tr>
     <td colspan="3">end of header</td><td colspan="2">start of scan line offset table</td>
@@ -725,7 +725,7 @@ table.
     <td>0.000985395</td><td>0.176643</td><td>0.0913306/td><td>0.487217</td>
   </tr>
   <tr>
-    <td>y</td><td>pixel data size</td><td colspan="4">pixel data for Z channel</td>
+    <td colspan="4">pixel data for Z channel</td>
   </tr>
 </table>
 
@@ -749,10 +749,10 @@ table.
     <th colspan="6">ab e8 3e 8a cf 54 3f 5b 6c 11 3f 20 35 50 3d 02</th>
   </tr>
   <tr>
-    <td>0.454433</td><td>0.831292</td><td>0.56806/td><td>0.0508319</td>
+    <td>0.454433</td><td>0.831292</td><td>0.56806</td><td>0.0508319</td>
   </tr>
   <tr>
-    <td>y</td><td>pixel data size</td><td colspan="4">pixel data for Z channel</td>
+    <td colspan="4">pixel data for Z channel</td>
   </tr>
 </table>
 
@@ -779,6 +779,6 @@ table.
     <td>0.0189148</td><td>0.298197</td><td>0.531557</td><td>0.515431</td>
   </tr>
   <tr>
-    <td>y</td><td>pixel data size</td><td colspan="4">pixel data for Z channel</td>
+    <td colspan="4">pixel data for Z channel</td>
   </tr>
 </table>
