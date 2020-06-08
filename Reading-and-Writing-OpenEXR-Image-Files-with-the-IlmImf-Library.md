@@ -45,7 +45,7 @@ highest-resolution version of the image is accessible.
  <span id="Using the RGBA-only Interface for Scan-line-based Files"></span>Using the RGBA-only Interface for Scan-line-based Files
 ---------------------------------------------------------------------------------------------------------------------------------
 
-###  <span id="Writing an RGBA Image File"></span>Writing an RGBA Image File
+###  <span id="Writing-an-RGBA-Image-File"></span>Writing an RGBA Image File
 
 Writing a simple RGBA image file is fairly straightforward:
 
@@ -138,7 +138,7 @@ conditions with a single try/catch block:
     }
 </i></code></pre>
 
-###  <span id="Writing a Cropped Image"></span>Writing a Cropped Image
+###  <span id="Writing-a-Cropped-Image"></span>Writing a Cropped Image
 
 Now we are going to store a cropped image in a file. For this example,
 we assume that we have a frame buffer that is large enough to hold an
@@ -164,7 +164,7 @@ Only the pixels in the data window are stored in the file.
 </i></code></pre>
 
 The code above is similar to that in section
-[2.1](#Writing an RGBA Image File), where the whole image was stored in
+[2.1](#Writing-an-RGBA-Image-File), where the whole image was stored in
 the file. Two things are different, however: When the *RgbaOutputFile*
 object is created, the data window and the display window are explicitly
 specified rather than being derived from the image's width and height.
@@ -215,7 +215,7 @@ pixels *(dataWindow.min.x+1, dataWindow.min.y)* and *(dataWindow.min.x,
 dataWindow.min.y+1)* yields *pixels+1* and *pixels+dwWidth*,
 respectively.
 
-###  <span id="Storing Custom Attributes"></span>Storing Custom Attributes
+###  <span id="Storing-Custom-Attributes"></span>Storing Custom Attributes
 
 We will now to store an image in a file, and we will add two extra
 attributes to the image file header: a string, called "comments", and a
@@ -260,7 +260,7 @@ information in an OpenEXR file header, it is probably a good idea to
 check if a suitable standard attribute exists, before you define a new
 attribute.
 
-###  <span id="Reading an RGBA Image File"></span>Reading an RGBA Image File
+###  <span id="Reading-an-RGBA-Image-File"></span>Reading an RGBA Image File
 
 Reading an RGBA image is almost as easy as writing one:
 
@@ -300,8 +300,8 @@ overall image, the display window would have to be taken into account.
 
 Just as for writing a file, calling *setFrameBuffer()* tells the
 *RgbaInputFile* object how to access individual pixels in the buffer
-(see also section [2.2](#Writing a Cropped Image), Writing a Cropped
-Image, on page [4](#Writing a Cropped Image)).
+(see also section [2.2](#Writing-a-Cropped-Image), Writing a Cropped
+Image, on page [4](#Writing-a-Cropped-Image)).
 
 Calling *readPixels()* copies the pixel data from the file into the
 buffer. If one or more of the R, G, B, and A channels are missing in the
@@ -313,7 +313,7 @@ Finally, returning from function *readRgba1()* destroys the local
 *RgbaInputFile* object, thereby closing the file.
 
 Unlike the *RgbaOutputFile*'s *writePixels()* method, *readPixels()* has
-two arguments. Calling *readPixels(y1,y2) *copies the pixels for all
+two arguments. Calling *readPixels(y1,y2)* copies the pixels for all
 scan lines with y coordinates from *y1* to *y2* into the frame buffer.
 This allows access to the the scan lines in any order. The image can be
 read all at once, one scan line at a time, or in small blocks of a few
@@ -328,7 +328,7 @@ successive calls to *readPixels()* access the scan lines in the right
 order, the IlmImf library reads the file as fast as possible, without
 seek operations.
 
-###  <span id="Reading an RGBA Image File in Chunks"></span>Reading an RGBA Image File in Chunks
+###  <span id="Reading-an-RGBA-Image-File-in-Chunks"></span>Reading an RGBA Image File in Chunks
 
 The following shows how to read an RGBA image in blocks of a few scan
 lines. This is useful for programs that want to process high-resolution
@@ -378,7 +378,7 @@ coordinates *(dw.min.x, dw.min.y)*, then with *(dw.min.x, dw.min.y+10)*,
 
 ###  <span id="Reading Custom Attributes"></span>Reading Custom Attributes
 
-In section [2.3](#Storing Custom Attributes), we showed how to store
+In section [2.3](#Storing-Custom-Attributes), we showed how to store
 custom attributes in the image file header. Here we show how to test
 whether a given file's header contains particular attributes, and how to
 read those attributes' values.
@@ -492,7 +492,7 @@ back to RGB format.
  <span id="Using the General Interface for Scan-line-based Files"></span>Using the General Interface for Scan-line-based Files
 -----------------------------------------------------------------------------------------------------------------------------
 
-###  <span id="Writing an Image File"></span>Writing an Image File
+###  <span id="Writing-an-Image-File"></span>Writing an Image File
 
 This example demonstrates how to write an OpenEXR image file with two
 channels: one channel, of type *HALF*, is called G, and the other, of
@@ -577,8 +577,8 @@ The address of the Z channel of pixel *(x,y)* is
 The *writePixels() *call in line 17 copies the image's pixels from
 memory into the file. As in the RGBA-only interface, the argument to
 *writePixels()* specifies how many scan lines are copied into the file
-(see section [2.1](#Writing an RGBA Image File), Writing an RGBA Image
-File, on page [3](#Writing an RGBA Image File)).
+(see section [2.1](#Writing-an-RGBA-Image-File), Writing an RGBA Image
+File, on page [3](#Writing-an-RGBA-Image-File)).
 
 If the image file contains a channel for which the *FrameBuffer* object
 has no corresponding *Slice*, then the pixels for that channel in the
@@ -592,19 +592,19 @@ object and closes the file.
 
 Writing a cropped image using the general interface is analogous to
 writing a cropped image using the RGBA-only interface, as shown in
-section [2.2](#Writing a Cropped Image), on page
-[4](#Writing a Cropped Image): In the file's header the data window is
+section [2.2](#Writing-a-Cropped-Image), on page
+[4](#Writing-a-Cropped-Image): In the file's header the data window is
 set explicitly instead of being generated automatically from the image's
 width and height. The number of scan lines that are stored in the file
 is equal to the height of the data window, instead of the height of the
-entire image. As in section [2.2](#Writing a Cropped Image), the example
+entire image. As in section [2.2](#Writing-a-Cropped-Image), the example
 code below assumes that the memory buffers for the pixels are large
 enough to hold *width* by *height* pixels, but only the region that
 corresponds to the data window will be stored in the file. For smaller
 memory buffers with room only for the pixels in the data window, the
 *base*, *xStride* and *yStride* arguments for the *FrameBuffer* object's
 slices would have to be adjusted accordingly (again, see section
-[2.2](#Writing a Cropped Image)).
+[2.2](#Writing-a-Cropped-Image)).
 
 <pre><code><i>
     void
@@ -763,8 +763,8 @@ After describing our memory buffers' layout, we call *readPixels()* to
 copy the pixel data from the file into the buffers. Just as with the
 RGBA-only interface, *readPixels()* allows random-access to the scan
 lines in the file (see section
-[2.5](#Reading an RGBA Image File in Chunks) Reading an RGBA Image File,
-on page [6](#Reading an RGBA Image File in Chunks)).
+[2.5](#Reading-an-RGBA-Image-File-in-Chunks) Reading an RGBA Image File,
+on page [6](#Reading-an-RGBA-Image-File-in-Chunks)).
 
 ###  <span id="Interleaving Image Channels in the Frame Buffer"></span>Interleaving Image Channels in the Frame Buffer
 
@@ -1008,7 +1008,7 @@ pixels. The channel list contains four channels, R, G, B, and A, of type
 Line 2 specifies how the pixel data are laid out in memory. The
 arithmetic involved in calculating the memory address of a specific
 pixel is the same as for the scan-line-based interface (see section
-[2.1](#Writing an RGBA Image File)). We assume that the *pixels* pointer
+[2.1](#Writing-an-RGBA-Image-File)). We assume that the *pixels* pointer
 points to an array of *width\*height* pixels, which contains the entire
 image.
 
@@ -1302,7 +1302,7 @@ sections section
 ###  Writing a Tiled Image File
 
 This example is a variation of the one in section
-[3.1](#Writing an Image File), on page [9](#Writing an Image File). We
+[3.1](#Writing-an-Image-File), on page [9](#Writing-an-Image-File). We
 are writing a *ONE\_LEVEL* image file with two channels, G, and Z, of
 type *HALF*, and *FLOAT* respectively, but here the file is tiled
 instead of scan-line-based:
@@ -1344,7 +1344,7 @@ instead of scan-line-based:
 </i></code></pre>
 
 As one would expect, the code here is very similar to the code in
-section [3.1](#Writing an Image File). The file's header is created in
+section [3.1](#Writing-an-Image-File). The file's header is created in
 line 1, while lines 2 and 3 specify the names and types of the image
 channels that will be stored in the file. An important addition is line
 4, where we define the size of the tiles and the level mode. In this
@@ -1469,8 +1469,8 @@ threads:
 
 Except for the call to *setGlobalThreadCount()*, function
 *writeRgbaMT()* is identical to function *writeRgba1()* in section
-[2.1](#Writing an RGBA Image File) on page
-[3](#Writing an RGBA Image File), but on a computer with multiple
+[2.1](#Writing-an-RGBA-Image-File) on page
+[3](#Writing-an-RGBA-Image-File), but on a computer with multiple
 processors *writeRgbaMT()* writes files significantly faster than
 *writeRgba1()*.
 
@@ -1657,8 +1657,8 @@ beginning of the file:
 In order to read an RGBA image from an open C stdio file, we first make
 a *C\_IStream* object. Then we create an *RgbaInputFile*, passing the
 *C\_IStream* instead of a file name to the constructor. After that, we
-read the image as usual (see section [2.4](#Reading an RGBA Image File),
-Reading an RGBA Image File, on page [5](#Reading an RGBA Image File)):
+read the image as usual (see section [2.4](#Reading-an-RGBA-Image-File),
+Reading-an-RGBA-Image-File, on page [5](#Reading-an-RGBA-Image-File)):
 
 <pre><code><i>
     void
