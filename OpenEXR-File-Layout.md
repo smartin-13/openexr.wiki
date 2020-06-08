@@ -166,7 +166,7 @@ attribute value.
 
 The layout of the attribute value depends on the attribute type. The
 IlmImf library predefines several different attribute types (see page
-[6](#anchor)). Application programs can define and store additional
+[6](#Predefined-Attribute-Types)). Application programs can define and store additional
 attribute types.
 
 The header of every OpenEXR file must contain at least the following
@@ -211,7 +211,7 @@ compressed:
 | B44\_COMPRESSION   | 32  |
 | B44A\_COMPRESSION  | 32  |
 
-Each scan line block has a y coordinate of type *int. *The block's y
+Each scan line block has a y coordinate of type *int*. The block's y
 coordinate is equal to the pixel space y coordinate of the top scan line
 in the block. The top scan line block in the image is aligned with the
 top edge of the data window, that is, the y coordinate of the top scan
@@ -292,7 +292,7 @@ sequence of tile offsets, one offset per tile. A tile offset, of type
 the file and the start of the tile. In the table scan line offsets are
 sorted the same way as tiles in *INCREASING\_Y* order.
 
-<span id="anchor"></span>Predefined Attribute Types
+<span id="Predefined-Attribute-Types"></span>Predefined Attribute Types
 ===================================================
 
 The IlmImf library predefines the following attribute types:
@@ -904,3 +904,138 @@ table.
     </tr>
 </table>
 
+
+<pre><code>
+
+ 76   2f   31   01   02   00   00   00   63   68   61   6e   6e   65   6c   73
+      20000630     |         2         |  c    h    a    n    n    e    l    s
+    magic number   |  version, flags   | attribute name
+                   |                   | start of header
+
+ 00   63   68   6c   69   73   74   00   25   00   00   00   47   00   01   00
+ \0 |  c    h    l    i    s    t   \0 |        37         |  G   \0 | HALF
+    | attribute type                   | attribute size    | attribute value
+
+
+ 00   00   00   00   00   00   01   00   00   00   01   00   00   00   5a   00
+         |  0 |      0       |         1         |         1         |  Z   \0 |
+
+
+
+ 02   00   00   00   00   00   00   00   01   00   00   00   01   00   00   00
+ FLOAT             |  0 |      0       |         1         |         1         |
+                                                                               |
+
+
+ 00   63   6f   6d   70   72   65   73   73   69   6f   6e   00   63   6f   6d
+ \0 |  c    o    m    p    r    e    s    s    i    o    n   \0 |  c    o    m
+    | attribute name                                            | attribute type
+
+
+ 70   72   65   73   73   69   6f   6e   00   01   00   00   00   00   64   61
+  p    r    e    s    s    i    o    n   \0 |         1         | NONE| d    a
+                                            | attribute size    |value|
+
+
+ 74   61   57   69   6e   64   6f   77   00   62   6f   78   32   69   00   10
+  t    a    W    i    n    d    o    w   \0 |  b    o    x    2    i   \0 |
+ attribute name                             | attribute type              |
+
+
+ 00   00   00   00   00   00   00   00   00   00   00   03   00   00   00   02
+    16        |         0         |         0         |         3         |
+attribute size| attribute value
+
+
+ 00   00   00   64   69   73   70   6c   61   79   57   69   6e   64   6f   77
+    2         |  d    i    s    p    l    a    y    W    i    n    d    o    w
+              | attribute name
+
+
+ 00   62   6f   78   32   69   00   10   00   00   00   00   00   00   00   00
+ \0 |  b    o    x    2    i   \0 |        16         |         0         |
+    | attribute type              | attribute size    | attribute value
+
+
+ 00   00   00   03   00   00   00   02   00   00   00   6c   69   6e   65   4f
+    0         |         3         |         2         |  l    i    n    e    O
+                                                      | attribute name
+
+
+ 72   64   65   72   00   6c   69   6e   65   4f   72   64   65   72   00   01
+  r    d    e    r   \0 |  l    i    n    e    O    r    d    e    r   \0 |
+                        | attribute type                                  |
+
+
+ 00   00   00   00   70   69   78   65   6c   41   73   70   65   63   74   52
+    1         |INCY | p    i    x    e    l    A    s    p    e    c    t    R
+attribute size|value| attribute name
+
+
+ 61   74   69   6f   00   66   6c   6f   61   74   00   04   00   00   00   00
+  a    t    i    o   \0  | f    l    o    a    t   \0 |         4         |
+                         | attribute type             | attribute size    |
+
+
+ 00   80   3f   73   63   72   65   65   6e   57   69   6e   64   6f   77   43
+   1.0         | s    c    r    e    e    n    W    i    n    d    o    w    C
+attribute value| attribute name
+
+
+ 65   6e   74   65   72   00   76   32   66   00   08   00   00   00   00   00
+  e    n    t    e    r   \0 |  v    2    f   \0 |         8         |
+                             | attribute type    | attribute size    |
+
+
+ 00   00   00   00   00   00   73   63   72   65   65   6e   57   69   6e   64
+0.0      |         0.0       |  s    c    r    e    e    n    W    i    n    d
+attribute value              | attribute name
+
+
+ 6f   77   57   69   64   74   68   00   66   6c   6f   61   74   00   04   00
+  o    w    W    i    d    t    h   \0 |  f    l    o    a    t   \0 |
+                                       | attribute type              |
+
+
+ 00   00   00   00   80   3f   00   3f   01   00   00   00   00   00   00   5f
+4        |        1.0       | \0  |                  319                  |
+size     | attribute value  |     |        offset of scan line 0          |
+                    end of header | start of scan line offset table
+
+ 01   00   00   00   00   00   00   7f   01   00   00   00   00   00   00   00
+             351                   |                 383                  |
+   offset of scan line 1           |       offset of scan line 2          |
+                                            end of scan line offset table |
+
+ 00   00   00   18   00   00   00   00   00   54   29   d5   35   e8   2d   5c
+    0         |         24        |  0.000  |  0.042  |  0.365  |  0.092  |
+    y         |  pixel data size  |  pixel data for G channel             |
+  scan line 0
+
+ 28   81   3a   cf   e1   34   3e   8b   0b   bb   3d   89   74   f9   3e   01
+0.000985395   |   0.176643        |   0.0913306       |   0.487217        |
+pixel data for Z channel                                                  |
+                                                                          |
+
+ 00   00   00   18   00   00   00   37   38   76   33   74   3b   73   38   7f
+    1         |         24        |  0.527  |  0.233  |  0.932  |  0.556  |
+    y         |  pixel data size  |  pixel data for G channel             |
+  scan line 1
+
+ ab   e8   3e   8a   cf   54   3f   5b   6c   11   3f   20   35   50   3d   02
+0.454433      |   0.831292        |   0.56806         |   0.0508319       |
+pixel data for Z channel                                                  |
+                                                                          |
+
+ 00   00   00   18   00   00   00   23   3a   0a   34   02   3b   5d   3b   38
+    2         |         24        |  0.767  |  0.252  |  0.876  |  0.920  |
+    y         |  pixel data size  |  pixel data for G channel             |
+  scan line 2
+
+ f3   9a   3c   4d   ad   98   3e   1c   14   08   3f   4c   f3   03   3f
+0.0189148     |   0.298197        |   0.531557        |   0.515431       
+pixel data for Z channel                                                 
+                                                              end of file
+
+
+</code></pre>
