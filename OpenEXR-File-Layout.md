@@ -33,7 +33,7 @@ start of the file.
 
 OpenEXR uses the following six integer data types:
 
-|                |     |     |
+| name           |signed|size in bytes     |
 |----------------|-----|-----|
 | unsigned char  | no  | 1   |
 | short          | yes | 2   |
@@ -58,7 +58,7 @@ byte closest to the end of the file.
 The following table lists the names and sizes of OpenEXR's
 floating-point data types:
 
-|        |     |
+|name    |size in bytes|
 |--------|-----|
 | half   | 2   |
 | float  | 4   |
@@ -78,15 +78,13 @@ Packing
 Data in an OpenEXR file are densely packed; the file contains no
 "padding". For example, consider the following C struct:
 
+```
 struct SI
-
 {
-
-short s;
-
-int i;
-
+    short s;
+    int i;
 };
+```
 
 on most computers, the in-memory representation an *SI* object occupies
 eight bytes: 2 bytes for *s*, 2 padding bytes to ensure four-byte
@@ -103,9 +101,8 @@ High-Level Layout
 Depending on whether the pixels in an OpenEXR file are stored as scan
 lines or as tiles, the file consists of the following components:
 
-|                   |                   |
+|file with scan lines:|file with tiles:|
 |-------------------|-------------------|
-|                   |                   |
 | magic number      | magic number      |
 | version field     | version field     |
 | header            | header            |
@@ -175,7 +172,7 @@ attribute types.
 The header of every OpenEXR file must contain at least the following
 attributes:
 
-|                    |             |
+|attribute name      |attribute type|
 |--------------------|-------------|
 | channels           | chlist      |
 | compression        | compression |
@@ -203,7 +200,7 @@ One or more scan lines are stored together as a scan-line block. The
 number of scan lines per block depends on how the pixel data are
 compressed:
 
-|                    |     |
+|compression method  |number of scan lines per block|
 |--------------------|-----|
 | NO\_COMPRESSION    | 1   |
 | RLE\_COMPRESSION   | 1   |
@@ -267,6 +264,7 @@ The layout of a tile is as follows:
 
 |                 |
 |-----------------|
+| tile coordinates|
 | pixel data size |
 | pixel data      |
 
@@ -301,6 +299,10 @@ The IlmImf library predefines the following attribute types:
 
 <table>
 <tbody>
+<tr class="even">
+<td><b>type name</b></td>
+<td><b>data<b></td>
+</tr>
 <tr class="odd">
 <td>box2i</td>
 <td>Four <em>int</em>s: xMin, yMin, xMax, yMax</td>
@@ -312,7 +314,17 @@ The IlmImf library predefines the following attribute types:
 <tr class="odd">
 <td>chlist</td>
 <td><p>A sequence of channels followed by a null byte (0x00).</p>
-<p>Channel layout:</p></td>
+<p>Channel layout:</p><table>
+<tr><td>name</td><td>zero-terminated string, from 1 to 255 bytes long</td></tr>
+<tr><td>pixel type</td><td><i>int</i>, possible values are <br>
+  <i>UINT</i> = 0 <br>
+  <i>HALF</i> = 1 <br>
+  <i>FLOAT</i> = 2</td></tr>
+<tr><td>pLinear</td><td><i>unsigned char</i>, possible values are 0 and 1</td></tr>
+<tr><td>reserved</td><td>three <i>chars</i>, should be zero</td></tr>
+<tr><td>xSampling</td><td><i>int</i></td></tr>
+<tr><td>ySampling</td><td><i>int</i></td></tr>
+</table></td>
 </tr>
 <tr class="even">
 <td>chromaticities</td>
@@ -435,131 +447,245 @@ and text strings. The third and fourth lines indicate how those basic
 objects form compound objects such as attributes or the line offset
 table.
 
-|                                                  |
-|--------------------------------------------------|
-|  20000630 \| 2 \| c h a n n e l s                |
-|  magic number \| version, flags \| attribute name|
-|  \| \| start of header                           |
+<table>
+  <tr>
+    <th colspan="3">76 2f 31 01 02 00 00 00 63 68 61 6e 6e 65 6c 73</th>
+  </tr>
+  <tr>
+    <td>20000630</td><td>2</td><td>channels</td>
+  </tr>
+  <tr>
+    <td>magic number</td><td>version, flags</td><td>attribute name</td>
+  </tr>
+  <tr>
+    <td></td><td></td><td>start of header</td>
+  </tr>
+</table>
 
-|                                                        |
-|--------------------------------------------------------|
-|  00 63 68 6c 69 73 74 00 25 00 00 00 47 00 01 00       |
-|  \\0 \| c h l i s t \\0 \| 37 \| G \\0 \| HALF         |
-|  \| attribute type \| attribute size \| attribute value|
-|                                                        |
+<table>
+  <tr>
+    <th colspan="4">00 63 68 6c 69 73 74 00 25 00 00 00 47 00 01 00</th>
+  </tr>
+  <tr>
+    <td>\0</td><td>chlist \0</td><td>37</td><td>G \0 | <i>HALF</i></td>
+  </tr>
+  <tr>
+    <td></td><td>attribute type</td><td>attribute size</td><td>attribute value</td>
+  </tr>
+</table>
 
-|                                                 |
-|-------------------------------------------------|
-|  00 00 00 00 00 00 01 00 00 00 01 00 00 00 5a 00|
-|  \| 0 \| 0 \| 1 \| 1 \| Z \\0 \|                |
-|                                                 |
-|                                                 |
+<table>
+  <tr>
+    <th colspan="7">00 00 00 00 00 00 01 00 00 00 01 00 00 00 5a 00</th>
+  </tr>
+  <tr>
+    <td></td><td>0</td><td>0</td><td>1</td><td>1</td><td>z</td><td>\0</td>
+  </tr>
+</table>
 
-|                                                 |
-|-------------------------------------------------|
-|  02 00 00 00 00 00 00 00 01 00 00 00 01 00 00 00|
-|  FLOAT \| 0 \| 0 \| 1 \| 1 \|                   |
-|  \|                                             |
-|                                                 |
+<table>
+  <tr>
+    <th colspan="7">02 00 00 00 00 00 00 00 01 00 00 00 01 00 00 00</th>
+  </tr>
+  <tr>
+    <td><i>FLOAT</i></td><td>0</td><td>0</td><td>1</td><td>1</td><td></td>
+  </tr>
+</table>
 
-|                                                 |
-|-------------------------------------------------|
-|  00 63 6f 6d 70 72 65 73 73 69 6f 6e 00 63 6f 6d|
-|  \\0 \| c o m p r e s s i o n \\0 \| c o m      |
-|  \| attribute name \| attribute type            |
-|                                                 |
+<table>
+  <tr>
+    <th colspan="3">00 63 6f 6d 70 72 65 73 73 69 6f 6e 00 63 6f 6d</th>
+  </tr>
+  <tr>
+    <td>\0</td><td>compression \0</td><td>com</td>
+  </tr>
+  <tr>
+    <td></td><td>attribute name</td><td>attribute type</td>
+  </tr>
+</table>
 
-|                                                 |
-|-------------------------------------------------|
-|  70 72 65 73 73 69 6f 6e 00 01 00 00 00 00 64 61|
-|  p r e s s i o n \\0 \| 1 \| NONE\| d a         |
-|  \| attribute size \|value\|                    |
-|                                                 |
+<table>
+  <tr>
+    <th colspan="4">70 72 65 73 73 69 6f 6e 00 01 00 00 00 00 64 61</th>
+  </tr>
+  <tr>
+    <td>pression \0</td><td>1</td><td><i>NONE</i></td><td> d a</td>
+  </tr>
+  <tr>
+    <td></td><td>attribute size</td><td>value</td><td></td>
+  </tr>
+</table>
 
-|                                                 |
-|-------------------------------------------------|
-|  74 61 57 69 6e 64 6f 77 00 62 6f 78 32 69 00 10|
-|  t a W i n d o w \\0 \| b o x 2 i \\0 \|        |
-|  attribute name \| attribute type \|            |
-|                                                 |
+<table>
+  <tr>
+    <th colspan="3">74 61 57 69 6e 64 6f 77 00 62 6f 78 32 69 00 10</th>
+  </tr>
+  <tr>
+    <td>taWindow</td><td>box2i \0</td><td></td>
+  </tr>
+  <tr>
+    <td>attribute name</td><td>attribute type</td><td></td>
+  </tr>
+</table>
 
-|                                                 |
-|-------------------------------------------------|
-|  00 00 00 00 00 00 00 00 00 00 00 03 00 00 00 02|
-|  16 \| 0 \| 0 \| 3 \|                           |
-| attribute size\| attribute value                |
-|                                                 |
+<table>
+  <tr>
+    <th colspan="4">00 00 00 00 00 00 00 00 00 00 00 03 00 00 00 02</th>
+  </tr>
+  <tr>
+    <td>16</td><td>0</td><td>0</td><td>3</td>
+  </tr>
+  <tr>
+    <td>attribute size</td><td>attribute value</td><td></td><td></td>
+  </tr>
+</table>
 
-|                                                 |
-|-------------------------------------------------|
-|  00 00 00 64 69 73 70 6c 61 79 57 69 6e 64 6f 77|
-|  2 \| d i s p l a y W i n d o w                 |
-|  \| attribute name                              |
-|                                                 |
+<table>
+  <tr>
+    <th colspan="2">00 00 00 64 69 73 70 6c 61 79 57 69 6e 64 6f 77</th>
+  </tr>
+  <tr>
+    <td>2</td><td>display Window</td>
+  </tr>
+  <tr>
+    <td></td><td>attribute name</td>
+  </tr>
+</table>
 
-|                                                        |
-|--------------------------------------------------------|
-|  00 62 6f 78 32 69 00 10 00 00 00 00 00 00 00 00       |
-|  \\0 \| b o x 2 i \\0 \| 16 \| 0 \|                    |
-|  \| attribute type \| attribute size \| attribute value|
-|                                                        |
+<table>
+  <tr>
+    <th colspan="5">00 62 6f 78 32 69 00 10 00 00 00 00 00 00 00 00</th>
+  </tr>
+  <tr>
+    <td>\0</td><td>box2i \0</td><td>16</td><td>0</td><td></td>
+  </tr>
+  <tr>
+    <td></td><td>attribute type</td><td>attribute size</td><td>attribute value</td><td></td>
+  </tr>
+</table>
 
-|                                                 |
-|-------------------------------------------------|
-|  00 00 00 03 00 00 00 02 00 00 00 6c 69 6e 65 4f|
-|  0 \| 3 \| 2 \| l i n e O                       |
-|  \| attribute name                              |
-|                                                 |
+<table>
+  <tr>
+    <th colspan="4">00 62 6f 78 32 69 00 10 00 00 00 00 00 00 00 00  </th>
+  </tr>
+  <tr>
+    <td>0</td><td>3</td><td>2</td><td>line O</td>
+  </tr>
+  <tr>
+    <td></td><td></td><td></td><td>attribute name</td>
+  </tr>
+</table>
 
-|                                                 |
-|-------------------------------------------------|
-|  72 64 65 72 00 6c 69 6e 65 4f 72 64 65 72 00 01|
-|  r d e r \\0 \| l i n e O r d e r \\0 \|        |
-|  \| attribute type \|                           |
-|                                                 |
+<table>
+  <tr>
+    <th colspan="4">00 00 00 03 00 00 00 02 00 00 00 6c 69 6e 65 4f</th>
+  </tr>
+  <tr>
+    <td>0</td><td>3</td><td>2</td><td>line O</td>
+  </tr>
+  <tr>
+    <td></td><td></td><td></td><td>attribute name</td>
+  </tr>
+</table>
+             
+<table>
+  <tr>
+    <th colspan="4">72 64 65 72 00 6c 69 6e 65 4f 72 64 65 72 00 01</th>
+  </tr>
+  <tr>
+    <td>rder \0</td><td>line Order \0</td><td></td>
+  </tr>
+  <tr>
+    <td></td><td>attribute type</td><td></td>
+  </tr>
+</table>
 
-|                                                 |
-|-------------------------------------------------|
-|  00 00 00 00 70 69 78 65 6c 41 73 70 65 63 74 52|
-|  1 \|INCY \| p i x e l A s p e c t R            |
-| attribute size\|value\| attribute name          |
-|                                                 |
+<table>
+  <tr>
+    <th colspan="3">00 00 00 00 70 69 78 65 6c 41 73 70 65 63 74 52</th>
+  </tr>
+  <tr>
+    <td>1</td><td><i>INCY</i></td><td>pixelAspectR</td>
+  </tr>
+  <tr>
+    <td>attribute size</td><td>value</td><td>attribute name</td>
+  </tr>
+</table>
 
-|                                                 |
-|-------------------------------------------------|
-|  61 74 69 6f 00 66 6c 6f 61 74 00 04 00 00 00 00|
-|  a t i o \\0 \| f l o a t \\0 \| 4 \|           |
-|  \| attribute type \| attribute size \|         |
-|                                                 |
+<table>
+  <tr>
+    <th colspan="4">61 74 69 6f 00 66 6c 6f 61 74 00 04 00 00 00 00</th>
+  </tr>
+  <tr>
+    <td>atio \0</td><td><i>float \0</i></td><td>4</td>
+  </tr>
+  <tr>
+    <td></td><td>attribute type</td><td>attribute size</td><td></td>
+  </tr>
+</table>
 
-|                                                 |
-|-------------------------------------------------|
-|  00 80 3f 73 63 72 65 65 6e 57 69 6e 64 6f 77 43|
-|  1.0 \| s c r e e n W i n d o w C               |
-| attribute value\| attribute name                |
-|                                                 |
+<table>
+  <tr>
+    <th colspan="2">00 80 3f 73 63 72 65 65 6e 57 69 6e 64 6f 77 43</th>
+  </tr>
+  <tr>
+    <td>1.0</td><td><i>screenWindowC</i></td>
+  </tr>
+  <tr>
+    <td>attribute value</td><td>attribute name</td>
+  </tr>
+</table>
 
-|                                                 |
-|-------------------------------------------------|
-|  65 6e 74 65 72 00 76 32 66 00 08 00 00 00 00 00|
-|  e n t e r \\0 \| v 2 f \\0 \| 8 \|             |
-|  \| attribute type \| attribute size \|         |
-|                                                 |
+<table>
+  <tr>
+    <th colspan="4">65 6e 74 65 72 00 76 32 66 00 08 00 00 00 00 00</th>
+  </tr>
+  <tr>
+    <td>enter \0</td><td>v2f\0</td><td>8</td><td></td>
+  </tr>
+  <tr>
+    <td></td><td>attribute type</td><td>attribute size</td><td></td>
+  </tr>
+</table>
 
-|                                                 |
-|-------------------------------------------------|
-|  00 00 00 00 00 00 73 63 72 65 65 6e 57 69 6e 64|
-| 0.0 \| 0.0 \| s c r e e n W i n d               |
-| attribute value \| attribute name               |
-|                                                 |
+<table>
+  <tr>
+    <th colspan="3">00 00 00 00 00 00 73 63 72 65 65 6e 57 69 6e 64</th>
+  </tr>
+  <tr>
+    <td>0.0</td><td>0.0</td><td><i>screenWind</i></td>
+  </tr>
+  <tr>
+    <td></td><td>>attribute value</td><td>attribute name</td>
+  </tr>
+</table>
 
-|                                                 |
-|-------------------------------------------------|
-|  6f 77 57 69 64 74 68 00 66 6c 6f 61 74 00 04 00|
-|  o w W i d t h \\0 \| f l o a t \\0 \|          |
-|  \| attribute type \|                           |
-|                                                 |
+<table>
+  <tr>
+    <th colspan="3">6f 77 57 69 64 74 68 00 66 6c 6f 61 74 00 04 00</th>
+  </tr>
+  <tr>
+    <td><i>owWidth \0</i></td><td><i>float \0</i></td><td></td>
+  </tr>
+  <tr>
+    <td></td><td>>attribute type</td><td></td>
+  </tr>
+</table>
 
+<table>
+  <tr>
+    <th colspan="5">00 00 00 00 80 3f 00 3f 01 00 00 00 00 00 00 5f</th>
+  </tr>
+  <tr>
+    <td>4</td><td>1.0</td><td>\0</td><td>319</td><td></td>
+  </tr>
+  <tr>
+    <td>size</td><td>>attribute value</td><td></td><td>offset of scan line 0</td><td></td>
+  </tr>
+  <tr>
+    <td colspan="3">end of header</td><td colspan="2">start of scan line offset table</td>
+  </tr>
+</table>
 |                                                        |
 |--------------------------------------------------------|
 |  00 00 00 00 80 3f 00 3f 01 00 00 00 00 00 00 5f       |
