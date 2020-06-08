@@ -562,17 +562,17 @@ size of the pixels into account.
 With the values specified in our example, the IlmImf library computes
 the address of the G channel of pixel *(x,y)* like this:
 
-(half\*)((char\*)gPixels + x \* sizeof(half) \* 1 + y \* sizeof(half) \*
-width)
-
-= (half\*)((char\*)gPixels + x \* 2 + y \* 2 \* width),
+<pre><code><i>
+    (half*)((char*)gPixels + x * sizeof(half) * 1 + y * sizeof(half) * width)
+  = (half*)((char*)gPixels + x * 2 + y * 2 * width),
+</i></code></pre>
 
 The address of the Z channel of pixel *(x,y)* is
 
-(float\*)((char\*)zPixels + x \* sizeof(float) \* 1 + y \* sizeof(float)
-\* width)
-
-= (float\*)((char\*)zPixels + x \* 4 + y \* 4 \* width).
+<pre><code><i>
+    (float*)((char*)zPixels + x * sizeof(float) * 1 + y * sizeof(float) * width)
+  = (float*)((char*)zPixels + x * 4 + y * 4 * width).
+</i></code></pre>
 
 The *writePixels() *call in line 17 copies the image's pixels from
 memory into the file. As in the RGBA-only interface, the argument to
@@ -606,59 +606,40 @@ memory buffers with room only for the pixels in the data window, the
 slices would have to be adjusted accordingly (again, see section
 [2.2](#Writing a Cropped Image)).
 
-void
+<pre><code><i>
+    void
+    writeGZ2 (const char fileName[],
+              const half *gPixels,
+              const float *zPixels,
+              int width,
+              int height,
+              const Box2i &dataWindow)
+    {
+        Header header (width, height);
+        header.dataWindow() = dataWindow;
+        header.channels().insert ("G", Channel (HALF));
+        header.channels().insert ("Z", Channel (FLOAT));
 
-writeGZ2 (const char fileName\[\],
+        OutputFile file (fileName, header);
 
-const half \*gPixels,
+        FrameBuffer frameBuffer;
 
-const float \*zPixels,
+        frameBuffer.insert ("G",                                // name
+                            Slice (HALF,                        // type
+                                   (char *) gPixels,            // base
+                                   sizeof (*gPixels) * 1,       // xStride
+                                   sizeof (*gPixels) * width)); // yStride
 
-int width,
+        frameBuffer.insert ("Z",                                // name
+                            Slice (FLOAT,                       // type
+                                   (char *) zPixels,            // base
+                                   sizeof (*zPixels) * 1,       // xStride
+                                   sizeof (*zPixels) * width)); // yStride
 
-int height,
-
-const Box2i &dataWindow)
-
-{
-
-Header header (width, height);
-
-header.dataWindow() = dataWindow;
-
-header.channels().insert ("G", Channel (HALF));
-
-header.channels().insert ("Z", Channel (FLOAT));
-
-OutputFile file (fileName, header);
-
-FrameBuffer frameBuffer;
-
-frameBuffer.insert ("G", // name
-
-Slice (HALF, // type
-
-(char \*) gPixels, // base
-
-sizeof (\*gPixels) \* 1, // xStride
-
-sizeof (\*gPixels) \* width)); // yStride
-
-frameBuffer.insert ("Z", // name
-
-Slice (FLOAT, // type
-
-(char \*) zPixels, // base
-
-sizeof (\*zPixels) \* 1, // xStride
-
-sizeof (\*zPixels) \* width)); // yStride
-
-file.setFrameBuffer (frameBuffer);
-
-file.writePixels (dataWindow.max.y - dataWindow.min.y + 1);
-
-}
+        file.setFrameBuffer (frameBuffer);
+        file.writePixels (dataWindow.max.y - dataWindow.min.y + 1);
+    }
+</i></code></pre>
 
 ###  Reading an Image File
 
@@ -669,95 +650,60 @@ If one of those channels is not present in the image file, the
 corresponding memory buffer for the pixels will be filled with an
 appropriate default value.
 
-void
+<pre><code><i>
+    void
+    readGZ1 (const char fileName[],
+             Array2D<half> &rPixels,
+             Array2D<half> &gPixels,
+             Array2D<float> &zPixels,
+             int &width, int &height)
+    {
+        InputFile file (fileName);
 
-readGZ1 (const char fileName\[\],
+        Box2i dw = file.header().dataWindow();
+        width  = dw.max.x - dw.min.x + 1;
+        height = dw.max.y - dw.min.y + 1;
 
-Array2D\<half\> &rPixels,
+        rPixels.resizeErase (height, width);
+        gPixels.resizeErase (height, width);
+        zPixels.resizeErase (height, width);
 
-Array2D\<half\> &gPixels,
+        FrameBuffer frameBuffer;
 
-Array2D\<float\> &zPixels,
+        frameBuffer.insert ("R",                                  // name
+                            Slice (HALF,                          // type
+                                   (char *) (&rPixels[0][0] -     // base
+                                             dw.min.x -
+                                             dw.min.y * width),
+                                   sizeof (rPixels[0][0]) * 1,    // xStride
+                                   sizeof (rPixels[0][0]) * width,// yStride
+                                   1, 1,                          // x/y sampling
+                                   0.0));                         // fillValue
 
-int &width, int &height)
+        frameBuffer.insert ("G",                                  // name
+                            Slice (HALF,                          // type
+                                   (char *) (&gPixels[0][0] -     // base
+                                             dw.min.x -
+                                             dw.min.y * width),
+                                   sizeof (gPixels[0][0]) * 1,    // xStride
+                                   sizeof (gPixels[0][0]) * width,// yStride
+                                   1, 1,                          // x/y sampling
+                                   0.0));                         // fillValue
 
-{
+        frameBuffer.insert ("Z",                                  // name
+                            Slice (FLOAT,                         // type
+                                   (char *) (&zPixels[0][0] -     // base
+                                             dw.min.x -
+                                             dw.min.y * width),
+                                   sizeof (zPixels[0][0]) * 1,    // xStride
+                                   sizeof (zPixels[0][0]) * width,// yStride
+                                   1, 1,                          // x/y sampling
+                                   FLT_MAX));                     // fillValue
 
-InputFile file (fileName);
-
-Box2i dw = file.header().dataWindow();
-
-width = dw.max.x - dw.min.x + 1;
-
-height = dw.max.y - dw.min.y + 1;
-
-rPixels.resizeErase (height, width);
-
-gPixels.resizeErase (height, width);
-
-zPixels.resizeErase (height, width);
-
-FrameBuffer frameBuffer;
-
-frameBuffer.insert ("R", // name
-
-Slice (HALF, // type
-
-(char \*) (&rPixels\[0\]\[0\] - // base
-
-dw.min.x -
-
-dw.min.y \* width),
-
-sizeof (rPixels\[0\]\[0\]) \* 1, // xStride
-
-sizeof (rPixels\[0\]\[0\]) \* width,// yStride
-
-1, 1, // x/y sampling
-
-0.0)); // fillValue
-
-frameBuffer.insert ("G", // name
-
-Slice (HALF, // type
-
-(char \*) (&gPixels\[0\]\[0\] - // base
-
-dw.min.x -
-
-dw.min.y \* width),
-
-sizeof (gPixels\[0\]\[0\]) \* 1, // xStride
-
-sizeof (gPixels\[0\]\[0\]) \* width,// yStride
-
-1, 1, // x/y sampling
-
-0.0)); // fillValue
-
-frameBuffer.insert ("Z", // name
-
-Slice (FLOAT, // type
-
-(char \*) (&zPixels\[0\]\[0\] - // base
-
-dw.min.x -
-
-dw.min.y \* width),
-
-sizeof (zPixels\[0\]\[0\]) \* 1, // xStride
-
-sizeof (zPixels\[0\]\[0\]) \* width,// yStride
-
-1, 1, // x/y sampling
-
-FLT\_MAX)); // fillValue
-
-file.setFrameBuffer (frameBuffer);
-
-file.readPixels (dw.min.y, dw.max.y);
-
-}
+        file.setFrameBuffer (frameBuffer);
+        file.readPixels (dw.min.y, dw.max.y);
+    }  
+</i></code></pre>
 
 First, we open the file with the specified name, by constructing an
 *InputFile* object.
@@ -776,27 +722,23 @@ corresponding buffer's layout. For the R channel, pixel
 the *type*, *xStride* and *yStride* of the corresponding *Slice* object
 as shown above, evaluating
 
-base + x \* xStride + y \* yStride
+*base + x \* xStride + y \* yStride*
 
 for pixel *(dw.min.x, dw.min.y)* produces
 
-(char\*)(&rPixels\[0\]\[0\] - dw.min.x - dw.min.y \* width)
+<pre><code><i>
+      (char*)(&rPixels[0][0] - dw.min.x - dw.min.y * width)
+       + dw.min.x * sizeof (rPixels[0][0]) * 1
+       + dw.min.y * sizeof (rPixels[0][0]) * width
 
-+ dw.min.x \* sizeof (rPixels\[0\]\[0\]) \* 1
+    = (char*)&rPixels[0][0]
+       - dw.min.x * sizeof (rPixels[0][0])
+       - dw.min.y * sizeof (rPixels[0][0]) * width
+       + dw.min.x * sizeof (rPixels[0][0])
+       + dw.min.y * sizeof (rPixels[0][0]) * width
 
-+ dw.min.y \* sizeof (rPixels\[0\]\[0\]) \* width
-
-= (char\*)&rPixels\[0\]\[0\]
-
-- dw.min.x \* sizeof (rPixels\[0\]\[0\])
-
-- dw.min.y \* sizeof (rPixels\[0\]\[0\]) \* width
-
-+ dw.min.x \* sizeof (rPixels\[0\]\[0\])
-
-+ dw.min.y \* sizeof (rPixels\[0\]\[0\]) \* width
-
-= &rPixels\[0\]\[0\]*.*
+    = &rPixels[0][0].  
+</i></code></pre>
 
 The address calculations for pixels *(dw.min.x+1, dw.min.y)* and
 *(dw.min.x, dw.min.y+1)* produce *&rPixels\[0\]\[0\]+1* and
@@ -831,72 +773,53 @@ file, but instead of storing each image channel in a separate memory
 buffer, we interleave the channels in a single buffer. The buffer is an
 array of structs, which are defined like this:
 
-typedef struct GZ
-
-{
-
-half g;
-
-float z;
-
-};
+<pre><code><i>
+    typedef struct GZ
+    {
+        half  g;
+        float z;
+    }; 
+</i></code></pre>
 
 The code to read the file is almost the same as before; aside from
 reading only two instead of three channels, the only difference is how
 *base*, *xStride* and *yStride* for the *Slice*s in the *FrameBuffer*
 object are computed:
 
-void
+<pre><code><i>
+    void
+    readGZ2 (const char fileName[],
+             Array2D<GZ> &pixels,
+             int &width, int &height)
+    {
+        InputFile file (fileName);
 
-readGZ2 (const char fileName\[\],
+        Box2i dw = file.header().dataWindow();
+        width  = dw.max.x - dw.min.x + 1;
+        height = dw.max.y - dw.min.y + 1;
+        int dx = dw.min.x;
+        int dy = dw.min.y;
 
-Array2D\<GZ\> &pixels,
+        pixels.resizeErase (height, width);
 
-int &width, int &height)
+        FrameBuffer frameBuffer;
 
-{
+        frameBuffer.insert ("G",
+                            Slice (HALF,
+                                   (char *) &pixels[-dy][-dx].g,
+                                    sizeof (pixels[0][0]) * 1,
+                                    sizeof (pixels[0][0]) * width));
 
-InputFile file (fileName);
+        frameBuffer.insert ("Z",
+                            Slice (FLOAT,
+                                   (char *) &pixels[-dy][-dx].z,
+                                    sizeof (pixels[0][0]) * 1,
+                                    sizeof (pixels[0][0]) * width));
 
-Box2i dw = file.header().dataWindow();
-
-width = dw.max.x - dw.min.x + 1;
-
-height = dw.max.y - dw.min.y + 1;
-
-int dx = dw.min.x;
-
-int dy = dw.min.y;
-
-pixels.resizeErase (height, width);
-
-FrameBuffer frameBuffer;
-
-frameBuffer.insert ("G",
-
-Slice (HALF,
-
-(char \*) &pixels\[-dy\]\[-dx\].g,
-
-sizeof (pixels\[0\]\[0\]) \* 1,
-
-sizeof (pixels\[0\]\[0\]) \* width));
-
-frameBuffer.insert ("Z",
-
-Slice (FLOAT,
-
-(char \*) &pixels\[-dy\]\[-dx\].z,
-
-sizeof (pixels\[0\]\[0\]) \* 1,
-
-sizeof (pixels\[0\]\[0\]) \* width));
-
-file.setFrameBuffer (frameBuffer);
-
-file.readPixels (dw.min.y, dw.max.y);
-
-}
+        file.setFrameBuffer (frameBuffer);
+        file.readPixels (dw.min.y, dw.max.y);
+    }  
+</i></code></pre>
 
 ###  Which Channels are in a File?
 
@@ -911,27 +834,24 @@ The file's header contains the file's channel list. Using iterators
 similar to those in the C++ Standard Template Library, we can iterate
 over the channels:
 
-const ChannelList &channels = file.header().channels();
+<pre><code><i>
+    const ChannelList &channels = file.header().channels();
 
-for (ChannelList::ConstIterator i = channels.begin(); i !=
-channels.end(); ++i)
-
-{
-
-const Channel &channel = i.channel();
-
-// ...
-
-}
+    for (ChannelList::ConstIterator i = channels.begin(); i != channels.end(); ++i)
+    {
+        const Channel &channel = i.channel();
+        // ...
+    }  
+</i></code></pre>
 
 Channels can also be accessed by name, either with the *\[\]* operator,
 or with the f*indChannel()* function:
 
-const ChannelList &channels = file.header().channels();
-
-const Channel &channel = channelList\["G"\];
-
-const Channel \*channelPtr = channelList.findChannel("G");
+<pre><code><i>
+    const ChannelList &channels = file.header().channels();
+    const Channel &channel = channelList["G"];
+    const Channel *channelPtr = channelList.findChannel("G");
+</i></code></pre>
 
 The difference between the *\[\]* operator and *findChannel()* function
 is how errors are handled: If the channel in question is not present,
@@ -967,39 +887,29 @@ corresponding layer.
 The following sample code prints the layers in a *ChannelList* and the
 channels in each layer:
 
-const ChannelList &channels = ... ;
+<pre><code><i>
+    const ChannelList &channels = ... ;
 
-set\<string\> layerNames;
+    set<string> layerNames;
+    channels.layers (layerNames);
 
-channels.layers (layerNames);
+    for (set<string>::const_iterator i = layerNames.begin();
+         i != layerNames.end();
+         ++i)
+    {
+        cout << "layer " << *i << endl;
 
-for (set\<string\>::const\_iterator i = layerNames.begin();
+        ChannelList::ConstIterator layerBegin, layerEnd;
+        channels.channelsInLayer (*i, layerBegin, layerEnd);
 
-i != layerNames.end();
-
-++i)
-
-{
-
-cout \<\< "layer " \<\< \*i \<\< endl;
-
-ChannelList::ConstIterator layerBegin, layerEnd;
-
-channels.channelsInLayer (\*i, layerBegin, layerEnd);
-
-for (ChannelList::ConstIterator j = layerBegin;
-
-j != layerEnd;
-
-++j)
-
-{
-
-cout \<\< "\\tchannel " \<\< j.name() \<\< endl;
-
-}
-
-}
+        for (ChannelList::ConstIterator j = layerBegin;
+             j != layerEnd;
+             ++j)
+        {
+            cout << "\tchannel " << j.name() << endl;
+        }
+    }  
+</i></code></pre>
 
  Tiles, Levels and Level Modes
 -----------------------------
@@ -1031,45 +941,32 @@ An OpenEXR file's level mode and rounding mode, and the size of the
 tiles are stored in an attribute in the file header. The value of this
 attribute is a *TileDescription* object:
 
-enum LevelMode
+<pre><code><i>
+    enum LevelMode
+    {
+        ONE_LEVEL,
+        MIPMAP_LEVELS,
+        RIPMAP_LEVELS
+    };
 
-{
+    enum LevelRoundingMode
+    {
+        ROUND_DOWN,
+        ROUND_UP
+    };
 
-ONE\_LEVEL,
+    class TileDescription
+    {
+      public:
 
-MIPMAP\_LEVELS,
+        unsigned int      xSize;        // size of a tile in the x dimension
+        unsigned int      ySize;        // size of a tile in the y dimension
+        LevelMode         mode;
+        LevelRoundingMode roundingMode;
 
-RIPMAP\_LEVELS
-
-};
-
-enum LevelRoundingMode
-
-{
-
-ROUND\_DOWN,
-
-ROUND\_UP
-
-};
-
-class TileDescription
-
-{
-
-public:
-
-unsigned int xSize; // size of a tile in the x dimension
-
-unsigned int ySize; // size of a tile in the y dimension
-
-LevelMode mode;
-
-LevelRoundingMode roundingMode;
-
-... // (methods omitted)
-
-};
+        ...                             // (methods omitted)
+    };  
+</i></code></pre>
 
  Using the RGBA-only Interface for Tiled Files
 ---------------------------------------------
@@ -1078,35 +975,24 @@ LevelRoundingMode roundingMode;
 
 Writing a tiled RGBA image with a single level is easy:
 
-void
+<pre><code><i>
+    void
+    writeTiledRgbaONE1 (const char fileName[],
+                        const Rgba *pixels,
+                        int width, int height,
+                        int tileWidth, int tileHeight)
+    {
+        TiledRgbaOutputFile out (fileName,
+                                 width, height,         // image size
+                                 tileWidth, tileHeight, // tile size
+                                 ONE_LEVEL,             // level mode
+                                 ROUND_DOWN,            // rounding mode
+                                 WRITE_RGBA);           // channels in file // 1
 
-writeTiledRgbaONE1 (const char fileName\[\],
-
-const Rgba \*pixels,
-
-int width, int height,
-
-int tileWidth, int tileHeight)
-
-{
-
-TiledRgbaOutputFile out (fileName,
-
-width, height, // image size
-
-tileWidth, tileHeight, // tile size
-
-ONE\_LEVEL, // level mode
-
-ROUND\_DOWN, // rounding mode
-
-WRITE\_RGBA); // channels in file // 1
-
-out.setFrameBuffer (pixels, 1, width); // 2
-
-out.writeTiles (0, out.numXTiles() - 1, 0, out.numYTiles() - 1);// 3
-
-}
+        out.setFrameBuffer (pixels, 1, width);                              // 2
+	out.writeTiles (0, out.numXTiles() - 1, 0, out.numYTiles() - 1);	// 3
+    }
+</i></code></pre>
 
 Opening the file and defining the pixel data layout in memory are done
 in almost the same way as for scan-line-based files:
@@ -1134,7 +1020,7 @@ and *dyMax*;* writeTiles() *writes all tiles that have tile coordinates
 number of tiles in the x direction, and similarly, the *numYTiles()*
 method returns the number of tiles in the y direction. Thus,
 
-out.writeTiles (0, out.numXTiles() - 1, 0, out.numYTiles() - 1);
+*out.writeTiles (0, out.numXTiles() - 1, 0, out.numYTiles() - 1);*
 
 writes the entire image.
 
@@ -1145,55 +1031,38 @@ image is very large, a smaller frame buffer can be used. Even a frame
 buffer that can hold only a single tile is sufficient, as demonstrated
 in the following example:
 
-void
+<pre><code><i>
+    void
+    writeTiledRgbaONE2 (const char fileName[],
+                        int width, int height,
+                        int tileWidth, int tileHeight)
+    {
+        TiledRgbaOutputFile out (fileName,
+                                 width, height,         // image size
+                                 tileWidth, tileHeight, // tile size
+                                 ONE_LEVEL,             // level mode
+                                 ROUND_DOWN,            // rounding mode
+                                 WRITE_RGBA);           // channels in file // 1
 
-writeTiledRgbaONE2 (const char fileName\[\],
+        Array2D<Rgba> pixels (tileHeight, tileWidth);                       // 2
 
-int width, int height,
+        for (int tileY = 0; tileY < out.numYTiles (); ++tileY)              // 3
+        {
+            for (int tileX = 0; tileX < out.numXTiles (); ++tileX)          // 4
+            {
+                Box2i range = out.dataWindowForTile (tileX, tileY);         // 5
 
-int tileWidth, int tileHeight)
+                generatePixels (pixels, width, height, range);              // 6
 
-{
+                out.setFrameBuffer (&pixels[-range.min.y][-range.min.x],
+                                    1,          // xStride
+                                    tileWidth); // yStride                  // 7
 
-TiledRgbaOutputFile out (fileName,
-
-width, height, // image size
-
-tileWidth, tileHeight, // tile size
-
-ONE\_LEVEL, // level mode
-
-ROUND\_DOWN, // rounding mode
-
-WRITE\_RGBA); // channels in file // 1
-
-Array2D\<Rgba\> pixels (tileHeight, tileWidth); // 2
-
-for (int tileY = 0; tileY \< out.numYTiles (); ++tileY) // 3
-
-{
-
-for (int tileX = 0; tileX \< out.numXTiles (); ++tileX) // 4
-
-{
-
-Box2i range = out.dataWindowForTile (tileX, tileY); // 5
-
-generatePixels (pixels, width, height, range); // 6
-
-out.setFrameBuffer (&pixels\[-range.min.y\]\[-range.min.x\],
-
-1, // xStride
-
-tileWidth); // yStride // 7
-
-out.writeTile (tileX, tileY); // 8
-
-}
-
-}
-
-}
+                out.writeTile (tileX, tileY);                               // 8
+            }
+        }
+    }  
+</i></code></pre>
 
 In line 2 we allocate a *pixels* array with *tileWidth\*tileHeight*
 elements, which is just enough for one tile. Line 5 computes the data
@@ -1208,7 +1077,7 @@ scan-line-based files. The values for the *base*, *xStride*, and
 *yStride* arguments to the *setFrameBuffer()* call must be chosen so
 that evaluating the expression
 
-base + x \* xStride + y \* yStride
+*base + x \* xStride + y \* yStride*
 
 produces the address of the pixel with coordinates *(x,y)*.
 
@@ -1218,47 +1087,32 @@ In order to store a multiresolution image in a file, we can allocate a
 frame buffer large enough for the highest-resolution level, *(0,0)*, and
 reuse it for all levels:
 
-void
+<pre><code><i>
+    void
+    writeTiledRgbaMIP1 (const char fileName[],
+                        int width, int height,
+                        int tileWidth, int tileHeight)
+    {
+        TiledRgbaOutputFile out (fileName,
+                                 width, height,
+                                 tileWidth, tileHeight,
+                                 MIPMAP_LEVELS, 
+                                 ROUND_DOWN,
+                                 WRITE_RGBA);                                   // 1
 
-writeTiledRgbaMIP1 (const char fileName\[\],
+        Array2D<Rgba> pixels (height, width);                                   // 2
+        out.setFrameBuffer (&pixels[0][0], 1, width);                           // 3
 
-int width, int height,
+        for (int level = 0; level < out.numLevels (); ++level)                  // 4
+        {
+            generatePixels (pixels, width, height, level);                      // 5
 
-int tileWidth, int tileHeight)
-
-{
-
-TiledRgbaOutputFile out (fileName,
-
-width, height,
-
-tileWidth, tileHeight,
-
-MIPMAP\_LEVELS,
-
-ROUND\_DOWN,
-
-WRITE\_RGBA); // 1
-
-Array2D\<Rgba\> pixels (height, width); // 2
-
-out.setFrameBuffer (&pixels\[0\]\[0\], 1, width); // 3
-
-for (int level = 0; level \< out.numLevels (); ++level) // 4
-
-{
-
-generatePixels (pixels, width, height, level); // 5
-
-out.writeTiles (0, out.numXTiles (level) – 1, // 6
-
-0, out.numYTiles (level) – 1,
-
-level);
-
-}
-
-}
+            out.writeTiles (0, out.numXTiles (level) – 1,                       // 6
+                            0, out.numYTiles (level) – 1,
+                            level);
+        }
+    }  
+</i></code></pre>
 
 The main difference here is the use of *MIPMAP\_LEVELS* in line 1 for
 the *TiledRgbaOutputFile* constructor. This signifies that the file will
@@ -1266,11 +1120,11 @@ contain multiple levels, each level being a factor of 2 smaller in both
 dimensions than the previous level. Mipmap images contain *n* levels,
 with level numbers
 
-(0,0), (1,1), ... (n-1,n-1),
+*(0,0), (1,1), ... (n-1,n-1),*
 
 where
 
-n = floor (log (max (width, height)) / log (2)) + 1
+*n = floor (log (max (width, height)) / log (2)) + 1*
 
 if the level size rounding mode is *ROUND\_DOWN*, or
 
@@ -1295,61 +1149,41 @@ data for each level, and line 6 stores the pixel data in the file.
 As with *ONE\_LEVEL* images, we can choose to only allocate a frame
 buffer for a single tile and reuse it for all tiles in the image:
 
-void
+<pre><code><i>
+    void
+    writeTiledRgbaMIP2 (const char fileName[],
+                        int width, int height,
+                        int tileWidth, int tileHeight)
+    {
+        TiledRgbaOutputFile out (fileName,
+                                 width, height,
+                                 tileWidth, tileHeight,
+                                 MIPMAP_LEVELS,
+                                 ROUND_DOWN,
+                                 WRITE_RGBA);
 
-writeTiledRgbaMIP2 (const char fileName\[\],
+        Array2D<Rgba> pixels (tileHeight, tileWidth);
 
-int width, int height,
+        for (int level = 0; level < out.numLevels (); ++level)
+        {
+            for (int tileY = 0; tileY < out.numYTiles (level); ++tileY)
+            {
+                for (int tileX = 0; tileX < out.numXTiles (level); ++tileX)
+                {
+                    Box2i range = out.dataWindowForTile (tileX, tileY, level);
 
-int tileWidth, int tileHeight)
+                    generatePixels (pixels, width, height, range, level);
 
-{
+                    out.setFrameBuffer (&pixels[-range.min.y][-range.min.x],
+                                        1,              // xStride
+                                        tileWidth);     // yStride
 
-TiledRgbaOutputFile out (fileName,
-
-width, height,
-
-tileWidth, tileHeight,
-
-MIPMAP\_LEVELS,
-
-ROUND\_DOWN,
-
-WRITE\_RGBA);
-
-Array2D\<Rgba\> pixels (tileHeight, tileWidth);
-
-for (int level = 0; level \< out.numLevels (); ++level)
-
-{
-
-for (int tileY = 0; tileY \< out.numYTiles (level); ++tileY)
-
-{
-
-for (int tileX = 0; tileX \< out.numXTiles (level); ++tileX)
-
-{
-
-Box2i range = out.dataWindowForTile (tileX, tileY, level);
-
-generatePixels (pixels, width, height, range, level);
-
-out.setFrameBuffer (&pixels\[-range.min.y\]\[-range.min.x\],
-
-1, // xStride
-
-tileWidth); // yStride
-
-out.writeTile (tileX, tileY, level);
-
-}
-
-}
-
-}
-
-}
+                    out.writeTile (tileX, tileY, level);
+                }
+            }
+        }
+    }  
+</i></code></pre>
 
 The structure of this code is the same as for writing a *ONE\_LEVEL*
 image using a tile-sized frame buffer, but we have to loop over more
@@ -1362,80 +1196,62 @@ The ripmap level mode allows for storing all combinations of reducing
 the resolution of the image by powers of two independently in both
 dimensions. Ripmap files contains *nx\*ny* levels, with level numbers:
 
-(0, 0), (1, 0), ... (nx-1, 0),
-
-(0, 1), (1, 1), ... (nx-1, 1),
-
-...
-
-(0,ny-1), (1,ny-1), ... (nx-1,ny-1)
+<pre><code><i>
+    (0, 0),   (1, 0),   ... (nx-1, 0),
+    (0, 1),   (1, 1),   ... (nx-1, 1),
+     ...
+    (0,ny-1), (1,ny-1), ... (nx-1,ny-1)  
+</i></code></pre>
 
 where
 
-nx = floor (log (width) / log (2)) + 1
-
-ny = floor (log (height) / log (2)) + 1
+<pre><code><i>
+    nx = floor (log (width) / log (2)) + 1
+    ny = floor (log (height) / log (2)) + 1  
+</i></code></pre>
 
 if the level size rounding mode is *ROUND\_DOWN*, or
 
-nx = ceil (log (width) / log (2)) + 1
-
-ny = ceil (log (height) / log (2)) + 1
+<pre><code><i>
+    nx = ceil (log (width) / log (2)) + 1
+    ny = ceil (log (height) / log (2)) + 1  
+</i></code></pre>
 
 if the level size rounding mode is *ROUND\_UP*.
 
 With a frame buffer that is large enough to hold level *(0,0)*, we can
 write a ripmap file like this:
 
-void
+<pre><code><i>
+    void
+    writeTiledRgbaRIP1 (const char fileName[],
+                        int width, int height,
+                        int tileWidth, int tileHeight)
+    {
+        TiledRgbaOutputFile out (fileName,
+                                 width, height,
+                                 tileWidth, tileHeight,
+                                 RIPMAP_LEVELS,
+                                 ROUND_DOWN,
+                                 WRITE_RGBA);
 
-writeTiledRgbaRIP1 (const char fileName\[\],
+        Array2D<Rgba> pixels (height, width);
+        out.setFrameBuffer (&pixels[0][0], 1, width);
 
-int width, int height,
+        for (int yLevel = 0; yLevel < out.numYLevels (); ++yLevel)
+        {
+            for (int xLevel = 0; xLevel < out.numXLevels (); ++xLevel)
+            {
+                generatePixels (pixels, width, height, xLevel, yLevel);
 
-int tileWidth, int tileHeight)
-
-{
-
-TiledRgbaOutputFile out (fileName,
-
-width, height,
-
-tileWidth, tileHeight,
-
-RIPMAP\_LEVELS,
-
-ROUND\_DOWN,
-
-WRITE\_RGBA);
-
-Array2D\<Rgba\> pixels (height, width);
-
-out.setFrameBuffer (&pixels\[0\]\[0\], 1, width);
-
-for (int yLevel = 0; yLevel \< out.numYLevels (); ++yLevel)
-
-{
-
-for (int xLevel = 0; xLevel \< out.numXLevels (); ++xLevel)
-
-{
-
-generatePixels (pixels, width, height, xLevel, yLevel);
-
-out.writeTiles (0, out.numXTiles (xLevel) - 1,
-
-0, out.numYTiles (yLevel) – 1,
-
-xLevel,
-
-yLevel);
-
-}
-
-}
-
-}
+                out.writeTiles (0, out.numXTiles (xLevel) - 1,
+                                0, out.numYTiles (yLevel) – 1,
+                                xLevel,
+                                yLevel);
+            }
+        }
+    }  
+</i></code></pre>
 
 As for *ONE\_LEVEL* and *MIPMAP\_LEVELS* files, the frame buffer doesn't
 have to be large enough to hold a whole level. Any frame buffer big
@@ -1445,37 +1261,27 @@ enough to hold at least a single tile will work.
 
 Reading a tiled RGBA image file is done similarly to writing one:
 
-void
+<pre><code><i>
+    void
+    readTiledRgba1 (const char fileName[],
+                    Array2D<Rgba> &pixels,
+                    int &width,
+                    int &height)
+    {
+        TiledRgbaInputFile in (fileName);
+        Box2i dw = in.dataWindow();
 
-readTiledRgba1 (const char fileName\[\],
+        width  = dw.max.x - dw.min.x + 1;
+        height = dw.max.y - dw.min.y + 1;
+        int dx = dw.min.x;
+        int dy = dw.min.y;
 
-Array2D\<Rgba\> &pixels,
+        pixels.resizeErase (height, width);
 
-int &width,
-
-int &height)
-
-{
-
-TiledRgbaInputFile in (fileName);
-
-Box2i dw = in.dataWindow();
-
-width = dw.max.x - dw.min.x + 1;
-
-height = dw.max.y - dw.min.y + 1;
-
-int dx = dw.min.x;
-
-int dy = dw.min.y;
-
-pixels.resizeErase (height, width);
-
-in.setFrameBuffer (&pixels\[-dy\]\[-dx\], 1, width);
-
-in.readTiles (0, in.numXTiles() - 1, 0, in.numYTiles() - 1);
-
-}
+        in.setFrameBuffer (&pixels[-dy][-dx], 1, width);
+        in.readTiles (0, in.numXTiles() - 1, 0, in.numYTiles() - 1);
+    }  
+</i></code></pre>
 
 First we need to create a *TiledRgbaInputFile* object for the given file
 name. We then retrieve information about the data window in order to
@@ -1501,57 +1307,41 @@ are writing a *ONE\_LEVEL* image file with two channels, G, and Z, of
 type *HALF*, and *FLOAT* respectively, but here the file is tiled
 instead of scan-line-based:
 
-void
+<pre><code><i>
+    void
+    writeTiled1 (const char fileName[],
+                 Array2D<GZ> &pixels,
+                 int width, int height,
+                 int tileWidth, int tileHeight)
+    {
+        Header header (width, height);                                          // 1
+        header.channels().insert ("G", Channel (HALF));                         // 2
+        header.channels().insert ("Z", Channel (FLOAT));                        // 3
 
-writeTiled1 (const char fileName\[\],
+        header.setTileDescription
+            (TileDescription (tileWidth, tileHeight, ONE_LEVEL));               // 4
+        
+        TiledOutputFile out (fileName, header);                                 // 5
 
-Array2D\<GZ\> &pixels,
+        FrameBuffer frameBuffer;                                                // 6
 
-int width, int height,
+        frameBuffer.insert ("G",                                     // name    // 7
+                            Slice (HALF,                             // type    // 8
+                                   (char *) &pixels[0][0].g,         // base    // 9
+                                    sizeof (pixels[0][0]) * 1,       // xStride // 10
+                                    sizeof (pixels[0][0]) * width)); // yStride // 11
 
-int tileWidth, int tileHeight)
+        frameBuffer.insert ("Z",                                     // name    // 12
+                            Slice (FLOAT,                            // type    // 13
+                                   (char *) &pixels[0][0].z,         // base    // 14
+                                    sizeof (pixels[0][0]) * 1,       // xStride // 15
+                                    sizeof (pixels[0][0]) * width)); // yStride // 16
 
-{
+        out.setFrameBuffer (frameBuffer);                                       // 17
 
-Header header (width, height); // 1
-
-header.channels().insert ("G", Channel (HALF)); // 2
-
-header.channels().insert ("Z", Channel (FLOAT)); // 3
-
-header.setTileDescription
-
-(TileDescription (tileWidth, tileHeight, ONE\_LEVEL)); // 4
-
-TiledOutputFile out (fileName, header); // 5
-
-FrameBuffer frameBuffer; // 6
-
-frameBuffer.insert ("G", // name // 7
-
-Slice (HALF, // type // 8
-
-(char \*) &pixels\[0\]\[0\].g, // base // 9
-
-sizeof (pixels\[0\]\[0\]) \* 1, // xStride // 10
-
-sizeof (pixels\[0\]\[0\]) \* width)); // yStride // 11
-
-frameBuffer.insert ("Z", // name // 12
-
-Slice (FLOAT, // type // 13
-
-(char \*) &pixels\[0\]\[0\].z, // base // 14
-
-sizeof (pixels\[0\]\[0\]) \* 1, // xStride // 15
-
-sizeof (pixels\[0\]\[0\]) \* width)); // yStride // 16
-
-out.setFrameBuffer (frameBuffer); // 17
-
-out.writeTiles (0, out.numXTiles() - 1, 0, out.numYTiles() - 1); // 18
-
-}
+        out.writeTiles (0, out.numXTiles() - 1, 0, out.numYTiles() - 1);        // 18
+    }  
+</i></code></pre>
 
 As one would expect, the code here is very similar to the code in
 section [3.1](#Writing an Image File). The file's header is created in
@@ -1573,57 +1363,41 @@ three lines are different. Instead of reading all scan lines at once
 with a single function call, here we must iterate over all tiles we want
 to read.
 
-void
+<pre><code><i>
+    void
+    readTiled1 (const char fileName[],
+                Array2D<GZ> &pixels,
+                int &width, int &height)
+    {
+        TiledInputFile in (fileName);
 
-readTiled1 (const char fileName\[\],
+        Box2i dw = in.header().dataWindow();
+        width  = dw.max.x - dw.min.x + 1;
+        height = dw.max.y - dw.min.y + 1;
+        int dx = dw.min.x;
+        int dy = dw.min.y;
 
-Array2D\<GZ\> &pixels,
+        pixels.resizeErase (height, width);
 
-int &width, int &height)
+        FrameBuffer frameBuffer;
 
-{
+        frameBuffer.insert ("G",
+                            Slice (HALF,
+                                   (char *) &pixels[-dy][-dx].g,
+                                    sizeof (pixels[0][0]) * 1,
+                                    sizeof (pixels[0][0]) * width));
 
-TiledInputFile in (fileName);
+        frameBuffer.insert ("Z",
+                            Slice (FLOAT,
+                                   (char *) &pixels[-dy][-dx].z,
+                                    sizeof (pixels[0][0]) * 1,
+                                    sizeof (pixels[0][0]) * width));
 
-Box2i dw = in.header().dataWindow();
+        in.setFrameBuffer (frameBuffer);
 
-width = dw.max.x - dw.min.x + 1;
-
-height = dw.max.y - dw.min.y + 1;
-
-int dx = dw.min.x;
-
-int dy = dw.min.y;
-
-pixels.resizeErase (height, width);
-
-FrameBuffer frameBuffer;
-
-frameBuffer.insert ("G",
-
-Slice (HALF,
-
-(char \*) &pixels\[-dy\]\[-dx\].g,
-
-sizeof (pixels\[0\]\[0\]) \* 1,
-
-sizeof (pixels\[0\]\[0\]) \* width));
-
-frameBuffer.insert ("Z",
-
-Slice (FLOAT,
-
-(char \*) &pixels\[-dy\]\[-dx\].z,
-
-sizeof (pixels\[0\]\[0\]) \* 1,
-
-sizeof (pixels\[0\]\[0\]) \* width));
-
-in.setFrameBuffer (frameBuffer);
-
-in.readTiles (0, in.numXTiles() - 1, 0, in.numYTiles() - 1);
-
-}
+        in.readTiles (0, in.numXTiles() - 1, 0, in.numYTiles() - 1);
+    } 
+</i></code></pre>
 
 In this example we assume that the file we want to read contains two
 channels, G and Z, of type *HALF* and *FLOAT* respectively. If the file
@@ -1632,11 +1406,11 @@ highest-resolution level of the image. If the input file contains more
 levels (*MIPMAP\_LEVELS* or *MIPMAP\_LEVELS*), we can access the extra
 levels by calling a four-argument version of the *readTile()* function,
 
-in.readTile (tileX, tileY, levelX, levelY);
+*in.readTile (tileX, tileY, levelX, levelY);*
 
 or by calling a six-argument version of *readTiles()*:
 
-in.readTiles (tileXMin, tileXMax, tileYMin, tileYMax, levelX, levelY);
+*in.readTiles (tileXMin, tileXMax, tileYMin, tileYMax, levelX, levelY);*
 
  Threads
 -------
@@ -1679,27 +1453,19 @@ or tile at a time, the library reverts to single-threaded file I/O.
 The following function writes an RGBA file using four concurrent worker
 threads:
 
-void
-
-writeRgbaMT (const char fileName\[\],
-
-const Rgba \*pixels,
-
-int width,
-
-int height)
-
-{
-
-setGlobalThreadCount (4);
-
-RgbaOutputFile file (fileName, width, height, WRITE\_RGBA);
-
-file.setFrameBuffer (pixels, 1, width);
-
-file.writePixels (height);
-
-}
+<pre><code><i>
+    void
+    writeRgbaMT (const char fileName[],
+                 const Rgba *pixels,
+                 int width,
+                 int height)
+    {
+        setGlobalThreadCount (4);
+        RgbaOutputFile file (fileName, width, height, WRITE_RGBA);
+        file.setFrameBuffer (pixels, 1, width);
+        file.writePixels (height);
+    }  
+</i></code></pre>
 
 Except for the call to *setGlobalThreadCount()*, function
 *writeRgbaMT()* is identical to function *writeRgba1()* in section
@@ -1732,24 +1498,21 @@ and we want to split the processors evenly between input and output.
 Before creating the input and output threads, the application instructs
 the IlmImf library to create four worker threads:
 
-// main, before application threads are created:
-
-setGlobalThreadCount (4);
+*// main, before application threads are created:*
+*setGlobalThreadCount (4);*
 
 In the input and output threads, input and output files are opened with
 *numThreads* set to 2:
 
-// application's input thread
+<pre><code><i>
+    // application's input thread
+    InputFile in (fileName, 2);
+    ...
 
-InputFile in (fileName, 2);
-
-...
-
-// application's output thread
-
-OutputFile out (fileName, header, 2);
-
-...
+    // application's output thread
+    OutputFile out (fileName, header, 2);
+    ...  
+</i></code></pre>
 
 This ensures that file input and output in the application's two threads
 can proceed concurrently, without one thread stalling the other's I/O.
@@ -1783,64 +1546,52 @@ file (of type *FILE \**) that has already been opened. To do this, we
 derive a new class, *C\_IStream*, from *IStream*. The declaration of
 class *IStream* looks like this:
 
-class IStream
+<pre><code><i>
+    class IStream
+    {
+      public:
 
-{
+        virtual ~IStream ();
 
-public:
+        virtual bool    read (char c[], int n) = 0;
+        virtual Int64   tellg () = 0;
+        virtual void    seekg (Int64 pos) = 0;
+        virtual void    clear ();
+        const char *    fileName () const;
+        virtual bool    isMemoryMapped () const;
+        virtual char *  readMemoryMapped (int n);
 
-virtual \~IStream ();
+      protected:
 
-virtual bool read (char c\[\], int n) = 0;
+        IStream (const char fileName[]);
 
-virtual Int64 tellg () = 0;
+      private:
 
-virtual void seekg (Int64 pos) = 0;
-
-virtual void clear ();
-
-const char \* fileName () const;
-
-virtual bool isMemoryMapped () const;
-
-virtual char \* readMemoryMapped (int n);
-
-protected:
-
-IStream (const char fileName\[\]);
-
-private:
-
-...
-
-};
+        ...
+    };  
+</i></code></pre>
 
 Our derived class needs a public constructor, and it must override four
 methods:
 
-class C\_IStream: public IStream
+<pre><code><i>
+    class C_IStream: public IStream
+    {
+      public:
 
-{
+        C_IStream (FILE *file, const char fileName[]):
+            IStream (fileName), _file (file) {}
 
-public:
+        virtual bool    read (char c[], int n);
+        virtual Int64   tellg ();
+        virtual void    seekg (Int64 pos);
+        virtual void    clear ();
 
-C\_IStream (FILE \*file, const char fileName\[\]):
+      private:
 
-IStream (fileName), \_file (file) {}
-
-virtual bool read (char c\[\], int n);
-
-virtual Int64 tellg ();
-
-virtual void seekg (Int64 pos);
-
-virtual void clear ();
-
-private:
-
-FILE \* \_file;
-
-};
+        FILE *          _file;
+    };  
+</i></code></pre>
 
 *read(c,n)* reads *n* bytes from the file, and stores them in array *c*.
 If reading hits the end of the file before *n* bytes have been read, or
@@ -1848,77 +1599,60 @@ if an I/O error occurs, *read(c,n)* throws an exception. If *read(c,n)*
 hits the end of the file after reading *n* bytes, it returns *false*,
 otherwise it returns *true*:
 
-bool
+<pre><code><i>
+    bool
+    C_IStream::read (char c[], int n)
+    {
+        if (n != fread (c, 1, n, _file))
+        {
+            // fread() failed, but the return value does not distinguish
+            // between I/O errors and end of file, so we call ferror() to
+            // determine what happened.
 
-C\_IStream::read (char c\[\], int n)
+            if (ferror (_file))
+                Iex::throwErrnoExc();
+            else
+                throw Iex::InputExc ("Unexpected end of file.");
+        }
 
-{
-
-if (n != fread (c, 1, n, \_file))
-
-{
-
-// fread() failed, but the return value does not distinguish
-
-// between I/O errors and end of file, so we call ferror() to
-
-// determine what happened.
-
-if (ferror (\_file))
-
-Iex::throwErrnoExc();
-
-else
-
-throw Iex::InputExc ("Unexpected end of file.");
-
-}
-
-return feof (\_file);
-
-}
+        return feof (_file);
+    }  
+</i></code></pre>
 
 *tellg()* returns the current reading position, in bytes, from the
 beginning of the file. The next *read()* call will begin reading at the
 indicated position:
 
-Int64
-
-C\_IStream::tellg ()
-
-{
-
-return ftell (\_file);
-
-}
+<pre><code><i>
+    Int64
+    C_IStream::tellg ()
+    {
+        return ftell (_file);
+    } 
+</i></code></pre>
 
 *seekg(pos)* sets the current reading position to *pos* bytes from the
 beginning of the file:
 
-void
-
-C\_IStream::seekg (Int64 pos)
-
-{
-
-clearerr (\_file);
-
-fseek (\_file, pos, SEEK\_SET);
-
-}
+<pre><code><i>
+    void
+    C_IStream::seekg (Int64 pos)
+    {
+        clearerr (_file);
+        fseek (_file, pos, SEEK_SET);
+    }
+</i></code></pre>
 
 *clear()* clears any error flags that may be set on the file after a
 *read()* or *seekg()* operation has failed:
 
-void
-
-C\_IStream::clear ()
-
-{
-
-clearerr (\_file);
-
-}
+<pre><code><i>
+    void
+    C_IStream::clear ()
+    {
+        clearerr (_file);
+    }  
+</i></code></pre>
 
 In order to read an RGBA image from an open C stdio file, we first make
 a *C\_IStream* object. Then we create an *RgbaInputFile*, passing the
@@ -1926,38 +1660,25 @@ a *C\_IStream* object. Then we create an *RgbaInputFile*, passing the
 read the image as usual (see section [2.4](#Reading an RGBA Image File),
 Reading an RGBA Image File, on page [5](#Reading an RGBA Image File)):
 
-void
+<pre><code><i>
+    void
+    readRgbaFILE (FILE *cfile,
+                  const char fileName[],
+                  Array2D<Rgba> &pixels,
+                  int &width,
+                  int &height)
+    {
+        C_IStream istr (cfile, fileName);
+        RgbaInputFile file (istr);
 
-readRgbaFILE (FILE \*cfile,
-
-const char fileName\[\],
-
-Array2D\<Rgba\> &pixels,
-
-int &width,
-
-int &height)
-
-{
-
-C\_IStream istr (cfile, fileName);
-
-RgbaInputFile file (istr);
-
-Box2i dw = file.dataWindow();
-
-width = dw.max.x - dw.min.x + 1;
-
-height = dw.max.y - dw.min.y + 1;
-
-pixels.resizeErase (height, width);
-
-file.setFrameBuffer (&pixels\[0\]\[0\] - dw.min.x - dw.min.y \* width,
-1, width);
-
-file.readPixels (dw.min.y, dw.max.y);
-
-}
+        Box2i dw = file.dataWindow();
+        width  = dw.max.x - dw.min.x + 1;
+        height = dw.max.y - dw.min.y + 1;
+        pixels.resizeErase (height, width);
+        file.setFrameBuffer (&pixels[0][0] - dw.min.x - dw.min.y * width, 1, width);
+        file.readPixels (dw.min.y, dw.max.y);
+    } 
+</i></code></pre>
 
 ###  Memory-Mapped I/O
 
@@ -1981,35 +1702,27 @@ input. In order to do this, a derived class must override two virtual
 functions, *isMemoryMapped()* and *readMemoryMapped()*, in addition to
 the functions needed for regular, non-memory-mapped input:
 
-class MemoryMappedIStream: public IStream
+<pre><code><i>
+    class MemoryMappedIStream: public IStream
+    {
+      public:
 
-{
+        MemoryMappedIStream (const char fileName[]);
+        virtual ~MemoryMappedIStream ();
 
-public:
+        virtual bool    isMemoryMapped () const;
+        virtual char *  readMemoryMapped (int n);
+        virtual bool    read (char c[], int n);
+        virtual Int64   tellg ();
+        virtual void    seekg (Int64 pos);
 
-MemoryMappedIStream (const char fileName\[\]);
+      private:
 
-virtual \~MemoryMappedIStream ();
-
-virtual bool isMemoryMapped () const;
-
-virtual char \* readMemoryMapped (int n);
-
-virtual bool read (char c\[\], int n);
-
-virtual Int64 tellg ();
-
-virtual void seekg (Int64 pos);
-
-private:
-
-char \* \_buffer;
-
-Int64 \_fileLength;
-
-Int64 \_readPosition;
-
-};
+        char *          _buffer;
+        Int64           _fileLength;
+        Int64           _readPosition;
+    };
+</i></code></pre>
 
 The constructor for class *MemoryMappedIStream* maps the contents of the
 input file into the program's address space. Memory mapping is not
@@ -2017,137 +1730,103 @@ portable across operating systems. The example shown here uses the POSIX
 *mmap()* system call. On Windows files can be memory-mapped by calling
 *CreateFileMapping()* and *MapViewOfFile()*:
 
-MemoryMappedIStream::MemoryMappedIStream (const char fileName\[\]):
+<pre><code><i>
+    MemoryMappedIStream::MemoryMappedIStream (const char fileName[]):
+        IStream (fileName),
+        _buffer (0),
+        _fileLength (0),
+        _readPosition (0)
+    {
+        int file = open (fileName, O_RDONLY);
 
-IStream (fileName),
+        if (file < 0)
+            THROW_ERRNO ("Cannot open file \"" << fileName << "\".");
 
-\_buffer (0),
+        struct stat stat;
+        fstat (file, &stat);
+        _fileLength = stat.st_size;
 
-\_fileLength (0),
+        _buffer = (char *) mmap (0, _fileLength, PROT_READ, MAP_PRIVATE, file, 0);
+        close (file);
 
-\_readPosition (0)
-
-{
-
-int file = open (fileName, O\_RDONLY);
-
-if (file \< 0)
-
-THROW\_ERRNO ("Cannot open file \\"" \<\< fileName \<\< "\\".");
-
-struct stat stat;
-
-fstat (file, &stat);
-
-\_fileLength = stat.st\_size;
-
-\_buffer = (char \*) mmap (0, \_fileLength, PROT\_READ, MAP\_PRIVATE,
-file, 0);
-
-close (file);
-
-if (\_buffer == MAP\_FAILED)
-
-THROW\_ERRNO ("Cannot memory-map file \\"" \<\< fileName \<\< "\\".");
-
-}
+        if (_buffer == MAP_FAILED)
+            THROW_ERRNO ("Cannot memory-map file \"" << fileName << "\".");
+    }  
+</i></code></pre>
 
 The destructor frees the address range associated with the file by
 un-mapping the file. The POSIX version shown here uses *munmap()*. A
 Windows version would call *UnmapViewOfFile()* and *CloseHandle()*:
 
-MemoryMappedIStream::\~MemoryMappedIStream ()
-
-{
-
-munmap (\_buffer, \_fileLength);
-
-}
+<pre><code><i>
+    MemoryMappedIStream::~MemoryMappedIStream ()
+    {
+        munmap (_buffer, _fileLength);
+    }  
+</i></code></pre>
 
 Function *isMemoryMapped()* returns *true* to indicate that
 memory-mapped input is supported. This allows the IlmImf library to call
 *readMemoryMapped()* instead of *read()*:
 
-bool
-
-MemoryMappedIStream::isMemoryMapped () const
-
-{
-
-return true;
-
-}
+<pre><code><i>
+     bool
+    MemoryMappedIStream::isMemoryMapped () const
+    {
+        return true;
+    } 
+</i></code></pre>
 
 *readMemoryMapped()* is analogous to *read()*, but instead of copying
 data into a buffer supplied by the caller, *readMemoryMapped()* returns
 a pointer into the memory-mapped file, thus avoiding the copy operation:
 
-char \*
+<pre><code><i>
+    char *
+    MemoryMappedIStream::readMemoryMapped (int n)
+    {
+        if (_readPosition >= _fileLength)
+            throw Iex::InputExc ("Unexpected end of file.");
 
-MemoryMappedIStream::readMemoryMapped (int n)
+        if (_readPosition + n > _fileLength)
+            throw Iex::InputExc ("Reading past end of file.");
 
-{
-
-if (\_readPosition \>= \_fileLength)
-
-throw Iex::InputExc ("Unexpected end of file.");
-
-if (\_readPosition + n \> \_fileLength)
-
-throw Iex::InputExc ("Reading past end of file.");
-
-char \*data = \_buffer + \_readPosition;
-
-\_readPosition += n;
-
-return data;
-
-}
+        char *data = _buffer + _readPosition;
+        _readPosition += n;
+        return data;
+    }  
+</i></code></pre>
 
 The *MemoryMappedIStream* class must also implement the regular *read()*
 function, as well as *tellg()* and *seekg():*
 
-bool
+<pre><code><i>
+    bool
+    MemoryMappedIStream::read (char c[], int n)
+    {
+        if (_readPosition >= _fileLength)
+            throw Iex::InputExc ("Unexpected end of file.");
 
-MemoryMappedIStream::read (char c\[\], int n)
+        if (_readPosition + n > _fileLength)
+            throw Iex::InputExc ("Reading past end of file.");
 
-{
+        memcpy (c, _buffer + _readPosition, n);
+        _readPosition += n;
+        return _readPosition < _fileLength;
+    }
 
-if (\_readPosition \>= \_fileLength)
+    Int64
+    MemoryMappedIStream::tellg ()
+    {
+        return _readPosition;
+    }
 
-throw Iex::InputExc ("Unexpected end of file.");
-
-if (\_readPosition + n \> \_fileLength)
-
-throw Iex::InputExc ("Reading past end of file.");
-
-memcpy (c, \_buffer + \_readPosition, n);
-
-\_readPosition += n;
-
-return \_readPosition \< \_fileLength;
-
-}
-
-Int64
-
-MemoryMappedIStream::tellg ()
-
-{
-
-return \_readPosition;
-
-}
-
-void
-
-MemoryMappedIStream::seekg (Int64 pos)
-
-{
-
-\_readPosition = pos;
-
-}
+    void
+    MemoryMappedIStream::seekg (Int64 pos)
+    {
+        _readPosition = pos;
+    }  
+</i></code></pre>
 
 Class *MemoryMappedIStream* does not need a *clear()* function. Since
 the memory-mapped file has no error flags that need to be cleared, the
@@ -2185,22 +1864,18 @@ bytes contain the values *0x76*, *0x2f*, *0x31*, and *0x01*.
 Given a file name, the following function returns *true* if the
 corresponding file exists, is readable, and contains an OpenEXR image:
 
-bool
+<pre><code><i>
+    bool
+    isThisAnOpenExrFile (const char fileName[])
+    {
+        std::ifstream f (fileName, std::ios_base::binary);
 
-isThisAnOpenExrFile (const char fileName\[\])
+        char b[4];
+        f.read (b, sizeof (b));
 
-{
-
-std::ifstream f (fileName, std::ios\_base::binary);
-
-char b\[4\];
-
-f.read (b, sizeof (b));
-
-return !!f && b\[0\] == 0x76 && b\[1\] == 0x2f && b\[2\] == 0x31 &&
-b\[3\] == 0x01;
-
-}
+        return !!f && b[0] == 0x76 && b[1] == 0x2f && b[2] == 0x31 && b[3] == 0x01;
+    }  
+</i></code></pre>
 
 Using this function does not require linking with the IlmImf library.
 
@@ -2208,17 +1883,14 @@ Programs that are linked with the IlmImf library can determine if a
 given file is an OpenEXR file by calling one of the following functions,
 which are part of the library:
 
-bool isOpenExrFile (const char fileName\[\], bool &isTiled);
-
-bool isOpenExrFile (const char fileName\[\]);
-
-bool isTiledOpenExrFile (const char fileName\[\]);
-
-bool isOpenExrFile (IStream &is, bool &isTiled);
-
-bool isOpenExrFile (IStream &is);
-
-bool isTiledOpenExrFile (IStream &is);
+<pre><code><i>
+    bool isOpenExrFile (const char fileName[], bool &isTiled);
+    bool isOpenExrFile (const char fileName[]);
+    bool isTiledOpenExrFile (const char fileName[]);
+    bool isOpenExrFile (IStream &is, bool &isTiled);
+    bool isOpenExrFile (IStream &is);
+    bool isTiledOpenExrFile (IStream &is);  
+</i></code></pre>
 
 ###  Is this File Complete?
 
@@ -2231,17 +1903,14 @@ IlmImf library have an *isComplete()* method that is faster and more
 convenient. The following function returns *true* or *false*, depending
 on whether a given OpenEXR file is complete or not:
 
-bool
-
-isComplete (const char fileName\[\])
-
-{
-
-InputFile in (fileName);
-
-return in.isComplete();
-
-}
+<pre><code><i>
+    bool
+    isComplete (const char fileName[])
+    {
+        InputFile in (fileName);
+        return in.isComplete();
+    }  
+</i></code></pre>
 
 ###  Preview Images
 
@@ -2263,27 +1932,21 @@ buffer. (No gamma correction or tone mapping is required.)
 The code fragment below shows how to test if an OpenEXR file has a
 preview image, and how to access a preview image's pixels:
 
-RgbaInputFile file (fileName);
+<pre><code><i>
+    RgbaInputFile file (fileName);
 
-if (file.header().hasPreviewImage())
+    if (file.header().hasPreviewImage())
+    {
+        const PreviewImage &preview = file.header().previewImage();
 
-{
-
-const PreviewImage &preview = file.header().previewImage();
-
-for (int y = 0; y \< preview.height(); ++y)
-
-for (int x = 0; x \< preview.width(); ++x)
-
-{
-
-const PreviewRgba &pixel = preview.pixel (x, y);
-
-...
-
-}
-
-}
+        for (int y = 0; y < preview.height(); ++y)
+            for (int x = 0; x < preview.width(); ++x)
+            {
+                const PreviewRgba &pixel = preview.pixel (x, y);
+                ... 
+            }
+    }  
+</i></code></pre>
 
 Writing an OpenEXR file with a preview image is shown in the following
 example. Since the preview image is an attribute in the file's header,
@@ -2294,41 +1957,30 @@ example uses the RGBA-only interface to write a scan-line based file,
 but preview images are also supported for files that are written using
 the general interface, and for tiled files.
 
-void
+<pre><code><i>
+    void
+    writeRgbaWithPreview1 (const char fileName[],
+                           const Array2D<Rgba> &pixels,
+                           int width,
+                           int height)
+    {
+        Array2D <PreviewRgba> previewPixels;                                        // 1
+        int previewWidth;                                                           // 2
+        int previewHeight;                                                          // 3
 
-writeRgbaWithPreview1 (const char fileName\[\],
+        makePreviewImage (pixels, width, height,                                    // 4
+                          previewPixels, previewWidth, previewHeight);
 
-const Array2D\<Rgba\> &pixels,
+        Header header (width, height);                                              // 5
 
-int width,
+        header.setPreviewImage                                                      // 6
+            (PreviewImage (previewWidth, previewHeight, &previewPixels[0][0]));
 
-int height)
-
-{
-
-Array2D \<PreviewRgba\> previewPixels; // 1
-
-int previewWidth; // 2
-
-int previewHeight; // 3
-
-makePreviewImage (pixels, width, height, // 4
-
-previewPixels, previewWidth, previewHeight);
-
-Header header (width, height); // 5
-
-header.setPreviewImage // 6
-
-(PreviewImage (previewWidth, previewHeight, &previewPixels\[0\]\[0\]));
-
-RgbaOutputFile file (fileName, header, WRITE\_RGBA); // 7
-
-file.setFrameBuffer (&pixels\[0\]\[0\], 1, width); // 8
-
-file.writePixels (height); // 9
-
-}
+        RgbaOutputFile file (fileName, header, WRITE_RGBA);                         // 7
+        file.setFrameBuffer (&pixels[0][0], 1, width);                              // 8
+        file.writePixels (height);                                                  // 9
+    }  
+</i></code></pre>
 
 Lines 1 through 4 generate the preview image. Line 5 creates a header
 for the image file. Line 6 converts the preview image into a
@@ -2340,55 +1992,36 @@ Function *makePreviewImage()*, called in line 4, generates the preview
 image by scaling the main image down to one eighth of its original width
 and height:
 
-void
+<pre><code><i>
+    void
+    makePreviewImage (const Array2D<Rgba> &pixels,
+                      int width,
+                      int height,
+                      Array2D<PreviewRgba> &previewPixels,
+                      int &previewWidth,
+                      int &previewHeight)
+    {
+        const int N = 8;
 
-makePreviewImage (const Array2D\<Rgba\> &pixels,
+        previewWidth  = width / N;
+        previewHeight = height / N;
+        previewPixels.resizeErase (previewHeight, previewWidth);
 
-int width,
+        for (int y = 0; y < previewHeight; ++y)
+        {
+            for (int x = 0; x < previewWidth; ++x)
+            {
+                const Rgba  &inPixel = pixels[y * N][x * N];
+                PreviewRgba &outPixel = previewPixels[y][x];
 
-int height,
-
-Array2D\<PreviewRgba\> &previewPixels,
-
-int &previewWidth,
-
-int &previewHeight)
-
-{
-
-const int N = 8;
-
-previewWidth = width / N;
-
-previewHeight = height / N;
-
-previewPixels.resizeErase (previewHeight, previewWidth);
-
-for (int y = 0; y \< previewHeight; ++y)
-
-{
-
-for (int x = 0; x \< previewWidth; ++x)
-
-{
-
-const Rgba &inPixel = pixels\[y \* N\]\[x \* N\];
-
-PreviewRgba &outPixel = previewPixels\[y\]\[x\];
-
-outPixel.r = gamma (inPixel.r);
-
-outPixel.g = gamma (inPixel.g);
-
-outPixel.b = gamma (inPixel.b);
-
-outPixel.a = int (clamp (inPixel.a \* 255.f, 0.f, 255.f) + 0.5f);
-
-}
-
-}
-
-}
+                outPixel.r = gamma (inPixel.r);
+                outPixel.g = gamma (inPixel.g);
+                outPixel.b = gamma (inPixel.b);
+                outPixel.a = int (clamp (inPixel.a * 255.f, 0.f, 255.f) + 0.5f);
+            }
+        }
+    }  
+</i></code></pre>
 
 To make this example easier to read, scaling the image is done by just
 sampling every eighth pixel of every eighth scan line. This can lead to
@@ -2403,17 +2036,14 @@ what the exrdisplay program does in order to show an OpenEXR image's
 floating-point pixels on the screen (for details, see exrdisplay's
 source code):
 
-unsigned char
-
-gamma (float x)
-
-{
-
-x = pow (5.5555f \* max (0.f, x), 0.4545f) \* 84.66f;
-
-return (unsigned char) clamp (x, 0.f, 255.f);
-
-}
+<pre><code><i>
+    unsigned char
+    gamma (float x)
+    {
+        x = pow (5.5555f * max (0.f, x), 0.4545f) * 84.66f;
+        return (unsigned char) clamp (x, 0.f, 255.f);
+    }  
+</i></code></pre>
 
 *makePreviewImage()* converts the pixels' alpha component to unsigned
 char by by linearly mapping the range \[0.0, 1.0\] to \[0, 255\].
@@ -2427,71 +2057,49 @@ possible to store a blank preview image in the header when the file is
 opened. The preview image can then be updated as the pixels become
 available. This is demonstrated in the following example:
 
-void
+<pre><code><i>
+    void
+    writeRgbaWithPreview2 (const char fileName[],
+                           int width,
+                           int height)
+    {
+        Array <Rgba> pixels (width);
 
-writeRgbaWithPreview2 (const char fileName\[\],
+        const int N = 8;                                         
 
-int width,
+        int previewWidth = width / N;
+        int previewHeight = height / N;
+        Array2D <PreviewRgba> previewPixels (previewHeight, previewWidth);
 
-int height)
+        Header header (width, height);
+        header.setPreviewImage (PreviewImage (previewWidth, previewHeight));
 
-{
+        RgbaOutputFile file (fileName, header, WRITE_RGBA);
+        file.setFrameBuffer (pixels, 1, 0);
 
-Array \<Rgba\> pixels (width);
+        for (int y = 0; y < height; ++y)
+        {
+            generatePixels (pixels, width, height, y);
+            file.writePixels (1);
 
-const int N = 8;
+            if (y % N == 0)
+            {
+                for (int x = 0; x < width; x += N)
+                {
+                    const Rgba  &inPixel = pixels[x];
+                    PreviewRgba &outPixel = previewPixels[y / N][x / N];
 
-int previewWidth = width / N;
+                    outPixel.r = gamma (inPixel.r);
+                    outPixel.g = gamma (inPixel.g);
+                    outPixel.b = gamma (inPixel.b);
+                    outPixel.a = int (clamp (inPixel.a * 255.f, 0.f, 255.f) + 0.5f);
+                }
+            }
+        }
 
-int previewHeight = height / N;
-
-Array2D \<PreviewRgba\> previewPixels (previewHeight, previewWidth);
-
-Header header (width, height);
-
-header.setPreviewImage (PreviewImage (previewWidth, previewHeight));
-
-RgbaOutputFile file (fileName, header, WRITE\_RGBA);
-
-file.setFrameBuffer (pixels, 1, 0);
-
-for (int y = 0; y \< height; ++y)
-
-{
-
-generatePixels (pixels, width, height, y);
-
-file.writePixels (1);
-
-if (y % N == 0)
-
-{
-
-for (int x = 0; x \< width; x += N)
-
-{
-
-const Rgba &inPixel = pixels\[x\];
-
-PreviewRgba &outPixel = previewPixels\[y / N\]\[x / N\];
-
-outPixel.r = gamma (inPixel.r);
-
-outPixel.g = gamma (inPixel.g);
-
-outPixel.b = gamma (inPixel.b);
-
-outPixel.a = int (clamp (inPixel.a \* 255.f, 0.f, 255.f) + 0.5f);
-
-}
-
-}
-
-}
-
-file.updatePreviewImage (&previewPixels\[0\]\[0\]);
-
-}
+        file.updatePreviewImage (&previewPixels[0][0]);
+    }  
+</i></code></pre>
 
 ###  Environment Maps
 
@@ -2556,17 +2164,15 @@ face is repeated in the corresponding corners of the two adjacent faces.
 The following code fragment tests if an OpenEXR file contains an
 environment map, and if it does, which kind:
 
-RgbaInputFile file (fileName);
+<pre><code><i>
+    RgbaInputFile file (fileName);
 
-if (hasEnvmap (file.header()))
-
-{
-
-Envmap type = envmap (file.header());
-
-...
-
-}
+    if (hasEnvmap (file.header()))
+    {
+        Envmap type = envmap (file.header());
+        ...
+    }  
+</i></code></pre>
 
 For each kind of environment map, the IlmImf library provides a set of
 routines that convert from 3D directions to 2D floating-point pixel
