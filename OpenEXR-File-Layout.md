@@ -464,13 +464,13 @@ table.
 
 <table>
   <tr>
-    <th colspan="4">00 63 68 6c 69 73 74 00 25 00 00 00 47 00 01 00</th>
+    <th colspan="5">00 63 68 6c 69 73 74 00 25 00 00 00 47 00 01 00</th>
   </tr>
   <tr>
-    <td>\0</td><td>chlist \0</td><td>37</td><td>G \0 | <i>HALF</i></td>
+    <td>\0</td><td>chlist \0</td><td>37</td><td>G \0</td><td><i>HALF</i></td>
   </tr>
   <tr>
-    <td></td><td>attribute type</td><td>attribute size</td><td>attribute value</td>
+    <td></td><td>attribute type</td><td>attribute size</td><td colspan="2">attribute value</td>
   </tr>
 </table>
 
@@ -680,64 +680,105 @@ table.
     <td>4</td><td>1.0</td><td>\0</td><td>319</td><td></td>
   </tr>
   <tr>
-    <td>size</td><td>>attribute value</td><td></td><td>offset of scan line 0</td><td></td>
+    <td>size</td><td>attribute value</td><td></td><td>offset of scan line 0</td><td></td>
   </tr>
   <tr>
     <td colspan="3">end of header</td><td colspan="2">start of scan line offset table</td>
   </tr>
 </table>
-|                                                        |
-|--------------------------------------------------------|
-|  00 00 00 00 80 3f 00 3f 01 00 00 00 00 00 00 5f       |
-| 4 \| 1.0 \| \\0 \| 319 \|                              |
-| size \| attribute value \| \| offset of scan line 0 \| |
-|  end of header \| start of scan line offset table      |
 
-|                                                   |
-|---------------------------------------------------|
-|  01 00 00 00 00 00 00 7f 01 00 00 00 00 00 00 00  |
-|  351 \| 383 \|                                    |
-|  offset of scan line 1 \| offset of scan line 2 \||
-|  end of scan line offset table \|                 |
+<table>
+  <tr>
+    <th colspan="2">01 00 00 00 00 00 00 7f 01 00 00 00 00 00 00 00 </th>
+  </tr>
+  <tr>
+    <td>351</td><td>383</td>
+  </tr>
+  <tr>
+    <td>offset of scan line 1</td><td>offset of scan line 2</td>
+  </tr>
+  <tr>
+    <td colspan="2">end of scan line offset table</td>
+  </tr>
+</table>
 
-|                                                     |
-|-----------------------------------------------------|
-|  00 00 00 18 00 00 00 00 00 54 29 d5 35 e8 2d 5c    |
-|  0 \| 24 \| 0.000 \| 0.042 \| 0.365 \| 0.092 \|     |
-|  y \| pixel data size \| pixel data for G channel \||
-|  scan line 0                                        |
+<table>
+  <tr>
+    <th colspan="6">00 00 00 18 00 00 00 00 00 54 29 d5 35 e8 2d 5c</th>
+  </tr>
+  <tr>
+    <td>0</td><td>24</td><td>0.000</td><td>0.042</td><td>0.365</td><td>0.092</td>
+  </tr>
+  <tr>
+    <td>y</td><td>pixel data size</td><td colspan="4">pixel data for G channel</td>
+  </tr>
+  <tr>
+    <td colspan="6">scan line 0 </td>
+  </tr>
+</table>
 
-|                                                     |
-|-----------------------------------------------------|
-|  28 81 3a cf e1 34 3e 8b 0b bb 3d 89 74 f9 3e 01    |
-| 0.000985395 \| 0.176643 \| 0.0913306 \| 0.487217 \| |
-| pixel data for Z channel \|                         |
-|  \|                                                 |
+<table>
+  <tr>
+    <th colspan="6">28 81 3a cf e1 34 3e 8b 0b bb 3d 89 74 f9 3e 01</th>
+  </tr>
+  <tr>
+    <td>0.000985395</td><td>0.176643</td><td>0.0913306/td><td>0.487217</td>
+  </tr>
+  <tr>
+    <td>y</td><td>pixel data size</td><td colspan="4">pixel data for Z channel</td>
+  </tr>
+</table>
 
-|                                                     |
-|-----------------------------------------------------|
-|  00 00 00 18 00 00 00 37 38 76 33 74 3b 73 38 7f    |
-|  1 \| 24 \| 0.527 \| 0.233 \| 0.932 \| 0.556 \|     |
-|  y \| pixel data size \| pixel data for G channel \||
-|  scan line 1                                        |
+<table>
+  <tr>
+    <th colspan="6">00 00 00 18 00 00 00 37 38 76 33 74 3b 73 38 7f</th>
+  </tr>
+  <tr>
+    <td>1</td><td>24</td><td>0.527</td><td>0.233</td><td>0.932</td><td>0.556</td>
+  </tr>
+  <tr>
+    <td>y</td><td>pixel data size</td><td colspan="4">pixel data for G channel</td>
+  </tr>
+  <tr>
+    <td colspan="6">scan line 1</td>
+  </tr>
+</table>
 
-|                                                 |
-|-------------------------------------------------|
-|  ab e8 3e 8a cf 54 3f 5b 6c 11 3f 20 35 50 3d 02|
-| 0.454433 \| 0.831292 \| 0.56806 \| 0.0508319 \| |
-| pixel data for Z channel \|                     |
-|  \|                                             |
+<table>
+  <tr>
+    <th colspan="6">ab e8 3e 8a cf 54 3f 5b 6c 11 3f 20 35 50 3d 02</th>
+  </tr>
+  <tr>
+    <td>0.454433</td><td>0.831292</td><td>0.56806/td><td>0.0508319</td>
+  </tr>
+  <tr>
+    <td>y</td><td>pixel data size</td><td colspan="4">pixel data for Z channel</td>
+  </tr>
+</table>
 
-|                                                     |
-|-----------------------------------------------------|
-|  00 00 00 18 00 00 00 23 3a 0a 34 02 3b 5d 3b 38    |
-|  2 \| 24 \| 0.767 \| 0.252 \| 0.876 \| 0.920 \|     |
-|  y \| pixel data size \| pixel data for G channel \||
-|  scan line 2                                        |
+<table>
+  <tr>
+    <th colspan="6">00 00 00 18 00 00 00 23 3a 0a 34 02 3b 5d 3b 38</th>
+  </tr>
+  <tr>
+    <td>2</td><td>24</td><td>0.767</td><td>0.252</td><td>0.876</td><td>0.920</td>
+  </tr>
+  <tr>
+    <td>y</td><td>pixel data size</td><td colspan="4">pixel data for G channel</td>
+  </tr>
+  <tr>
+    <td colspan="6">scan line 2</td>
+  </tr>
+</table>
 
-|                                               |
-|-----------------------------------------------|
-|  f3 9a 3c 4d ad 98 3e 1c 14 08 3f 4c f3 03 3f |
-| 0.0189148 \| 0.298197 \| 0.531557 \| 0.515431 |
-| pixel data for Z channel                      |
-|  end of file                                  |
+<table>
+  <tr>
+    <th colspan="6">f3 9a 3c 4d ad 98 3e 1c 14 08 3f 4c f3 03 3f</th>
+  </tr>
+  <tr>
+    <td>0.0189148</td><td>0.298197</td><td>0.531557</td><td>0.515431</td>
+  </tr>
+  <tr>
+    <td>y</td><td>pixel data size</td><td colspan="4">pixel data for Z channel</td>
+  </tr>
+</table>
