@@ -668,7 +668,7 @@ table.
     <td><i>owWidth \0</i></td><td><i>float \0</i></td>
   </tr>
   <tr>
-    <td></td><td>>attribute type</td>
+    <td></td><td>attribute type</td>
   </tr>
 </table>
 
