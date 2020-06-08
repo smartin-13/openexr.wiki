@@ -781,4 +781,7 @@ table.
   <tr>
     <td colspan="4">pixel data for Z channel</td>
   </tr>
+  <tr>
+    <td colspan="4">end of file</td>
+  </tr>
 </table>
