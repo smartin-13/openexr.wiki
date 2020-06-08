@@ -1,9 +1,7 @@
 # Technical Introduction to OpenEXR
 
-> Last Update: 05/29/2020
-
-> Florian Kainz, Rod Bogart
-
+> Last Update: 05/29/2020<br>
+> Florian Kainz, Rod Bogart<br>
 > Industrial Light & Magic
 <br>
 OpenEXR is an open-source high-dynamic-range image file format that was
