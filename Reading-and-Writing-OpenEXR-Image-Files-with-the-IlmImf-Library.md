@@ -1,7 +1,8 @@
 # Reading and Writing OpenEXR Image Files with the IlmImf Library
 
 > Last Update: 06/08/20<br>
-> Florian Kainz, Industrial Light & Magic
+> Florian Kainz<br>
+> Industrial Light & Magic
 
 This document shows how to write C++ code that reads and writes OpenEXR
 image files. The text assumes that the reader is familiar with OpenEXR
@@ -445,7 +446,7 @@ readComments() must copy the attribute's value before it returns; for example, l
     }
 </i></code></pre>
 
-###  <span id="Luminance/Chroma and Gray-Scale Images"></span>Luminance/Chroma and Gray-Scale Images
+###  <span id="Luminance-Chroma-Gray-Scale"></span>Luminance/Chroma and Gray-Scale Images
 
 Writing an RGBA image file usually preserves the pixels without losing
 any data; saving an image file and reading it back does not alter the
@@ -481,7 +482,7 @@ file:
 | *WRITE\_Y*    | luminance only           |
 | *WRITE\_YA*   | luminance, alpha         |
 
-*WRITE\_Y *and *WRITE\_YA* provide an efficient way to store gray-scale
+*WRITE\_Y* and *WRITE\_YA* provide an efficient way to store gray-scale
 images. The chroma channels for a gray-scale image contain only zeroes,
 so they can be omitted from the file.
 
@@ -552,7 +553,7 @@ constructor for the *Slice* object takes four arguments, *type*, *base*,
 *FLOAT*, or *UINT*); the other three arguments define the memory address
 of pixel *(x,y)* as
 
-base + x \* xStride + y \* yStride.
+*base + x \* xStride + y \* yStride.*
 
 Note that *base* is of type *char\**, and that offsets from *base* are
 not implicitly multiplied by the size of an individual pixel, as in the
@@ -574,7 +575,8 @@ The address of the Z channel of pixel *(x,y)* is
   = (float*)((char*)zPixels + x * 4 + y * 4 * width).
 </i></code></pre>
 
-The *writePixels() *call in line 17 copies the image's pixels from
+The *writePixels()*
+call in line 17 copies the image's pixels from
 memory into the file. As in the RGBA-only interface, the argument to
 *writePixels()* specifies how many scan lines are copied into the file
 (see section [2.1](#Writing-an-RGBA-Image-File), Writing an RGBA Image
@@ -749,15 +751,7 @@ Each *Slice* has a *fillValue*. If the image file does not contain an
 image channel for the *Slice*, then the corresponding memory buffer will
 be filled with the *fillValue*.
 
-The *Slice's* remaining two parameters, *xSampling* and *ySampling* are
-used for images where some of the channels are subsampled, for instance,
-the RY and BY channels in luminance/chroma images. (see section
-[2.7](#Luminance/Chroma and Gray-Scale Images), Luminance/Chroma and
-Gray-scale Images, on page
-[8](#Luminance/Chroma and Gray-Scale Images)). Unless an image contains
-subsampled channels, *xSampling* and *ySampling* should always be set to
-1. For details see header files *ImfFrameBuffer.h* and
-*ImfChannelList.h*.
+The *Slice's* remaining two parameters, *xSampling* and *ySampling* are used for images where some of the channels are subsampled, for instance, the RY and BY channels in luminance/chroma images. (see section [2.7](#Luminance-Chroma-Gray-Scale), Luminance/Chroma and Gray-scale Images, on page [8](#Luminance-Chroma-Gray-Scale)). Unless an image contains subsampled channels, *xSampling* and *ySampling* should always be set to 1. For details see header files *ImfFrameBuffer.h* and *ImfChannelList.h*.
 
 After describing our memory buffers' layout, we call *readPixels()* to
 copy the pixel data from the file into the buffers. Just as with the
@@ -766,7 +760,7 @@ lines in the file (see section
 [2.5](#Reading-an-RGBA-Image-File-in-Chunks) Reading an RGBA Image File,
 on page [6](#Reading-an-RGBA-Image-File-in-Chunks)).
 
-###  <span id="Interleaving Image Channels in the Frame Buffer"></span>Interleaving Image Channels in the Frame Buffer
+###  <span id="Interleaving-Image-Channels-in-the-Frame-Buffer"></span>Interleaving Image Channels in the Frame Buffer
 
 Here is a variation of the previous example. We are reading an image
 file, but instead of storing each image channel in a separate memory
@@ -919,10 +913,11 @@ with a different resolution. Each version is called a level. A tiled
 file's level mode defines how many levels are stored in the file. There
 are three different level modes:
 
-|                  |                                                                                                                                                                                                                                                                                                                                                      |
-|------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| *MIPMAP\_LEVELS* | The file contains multiple levels. The first level holds the image at full resolution. Each successive level is half the resolution of the previous level in x and y direction. The last level contains only a single pixel. *MIPMAP\_LEVELS *files are used for texture-mapping and similar applications.                                           |
-| *RIPMAP\_LEVELS* | Like *MIPMAP\_LEVELS*, but with more levels. The levels include all combinations of reducing the resolution of the image by powers of two independently in x and y direction. Used for texture mapping, like *MIPMAP\_LEVELS*. The additional levels in a *RIPMAP\_LEVELS* file can help to accelerate anisotropic filtering during texture lookups. |
+|                  |              |
+|------------------|--------------|
+|*ONE\_LEVEL*      |The file contains only a single, full-resolution level. A ONE_LEVEL image file is equivalent to a scan-line-based file; the only difference is that the pixels are accessed by tile instead of by scan line.                                                    |
+| *MIPMAP\_LEVELS* | The file contains multiple levels. The first level holds the image at full resolution. Each successive level is half the resolution of the previous level in x and y direction. The last level contains only a single pixel. *MIPMAP\_LEVELS *files are used for texture-mapping and similar applications.                                                    |
+| *RIPMAP\_LEVELS* | Like *MIPMAP\_LEVELS*, but with more levels. The levels include all combinations of reducing the resolution of the image by powers of two independently in x and y direction. Used for texture mapping, like *MIPMAP\_LEVELS*. The additional levels in a *RIPMAP\_LEVELS* file can help to accelerate anisotropic filtering during texture lookups.   |
 
 In *MIPMAP\_LEVELS* and *RIPMAP\_LEVELS* mode, the size (width or
 height) of each level is computed by halving the size of the level with
@@ -1014,9 +1009,9 @@ image.
 
 Line 3 copies the pixels into the file. The *TiledRgbaOutputFile*'s
 *writeTiles()* method takes four arguments, *dxMin*, *dyMin*, *dxMax*
-and *dyMax*;* writeTiles() *writes all tiles that have tile coordinates
-*(dx,dy)*, where *dxMin* ≤ *dx* **≤ *dxMax* and
-*dyMin* **≤ *dy* **≤ *dyMax*. The *numXTiles()* method returns the
+and *dyMax*;*writeTiles()* writes all tiles that have tile coordinates
+*(dx,dy)*, where *dxMin ≤ dx ≤ dxMax* and
+*dyMin ≤ dy ≤ dyMax*. The *numXTiles()* method returns the
 number of tiles in the x direction, and similarly, the *numYTiles()*
 method returns the number of tiles in the y direction. Thus,
 
@@ -1067,7 +1062,7 @@ in the following example:
 In line 2 we allocate a *pixels* array with *tileWidth\*tileHeight*
 elements, which is just enough for one tile. Line 5 computes the data
 window range for each tile, that is, the set of pixel coordinates
-covered by the tile. The *generatePixels() *function, in line 6, fills
+covered by the tile. The *generatePixels()* function, in line 6, fills
 the *pixels* array with one tile's worth of image data. The same
 *pixels* array is reused for all tiles. We must call *setFrameBuffer()*,
 in line 7, before writing each tile so that the pixels in the array are
@@ -1081,7 +1076,7 @@ that evaluating the expression
 
 produces the address of the pixel with coordinates *(x,y)*.
 
-###  <span id="Writing a Tiled RGBA Image File with Mipmap Levels"></span>Writing a Tiled RGBA Image File with Mipmap Levels
+###  <span id="Writing-a-Tiled-RGBA-Image-File-with-Mipmap-Levels"></span>Writing a Tiled RGBA Image File with Mipmap Levels
 
 In order to store a multiresolution image in a file, we can allocate a
 frame buffer large enough for the highest-resolution level, *(0,0)*, and
@@ -1128,7 +1123,7 @@ where
 
 if the level size rounding mode is *ROUND\_DOWN*, or
 
-n = ceil (log (max (width, height)) / log (2)) + 1
+*n = ceil (log (max (width, height)) / log (2)) + 1*
 
 if the level size rounding mode is *ROUND\_UP*. Note that even though
 level numbers are pairs of integers, *(lx,ly)*, only levels where *lx*
@@ -1292,9 +1287,7 @@ read the tiles from the file.
 This example only reads the highest-resolution level of the image. It
 can be extended to read all levels, for multiresolution images, by also
 iterating over all levels within the image, analogous to the examples in
-sections section
-[5.2](#Writing a Tiled RGBA Image File with Mipmap Levels) and
-[5.3](#Writing a Tiled RGBA Image File with Ripmap Levels).
+sections section [5.2](#Writing-a-Tiled-RGBA-Image-File-with-Mipmap-Levels) and [5.3](#Writing-a-Tiled-RGBA-Image-File-with-Mipmap-Levels).
 
  Using the General Interface for Tiled Files
 -------------------------------------------
@@ -1357,8 +1350,8 @@ line 18 stores the tiles in the file.
 
 Reading a tiled file with the general interface is virtually identical
 to reading a scan-line-based file, as shown in section
-[3.4](#Interleaving Image Channels in the Frame Buffer), on page
-[12](#Interleaving Image Channels in the Frame Buffer); only the last
+[3.4](#Interleaving-Image-Channels-in-the-Frame-Buffer), on page
+[12](#Interleaving-Image-Channels-in-the-Frame-Buffer); only the last
 three lines are different. Instead of reading all scan lines at once
 with a single function call, here we must iterate over all tiles we want
 to read.
@@ -1924,9 +1917,9 @@ A preview image is an attribute whose value is of type *PreviewImage*. A
 pixel has four components, *r*, *g*, *b* and *a*, of type *unsigned
 char*, where *r*, *g* and *b* are the pixel's red, green and blue
 components, encoded with a gamma of 2.2. *a* is the pixel's alpha
-channel; *r*, *g *and *b* should be premultiplied by *a*. On a typical
+channel; *r*, *g* and *b* should be premultiplied by *a*. On a typical
 display with 8-bits per component, the preview image can be shown by
-simply loading the *r*, *g *and *b* components into the display's frame
+simply loading the *r*, *g* and *b* components into the display's frame
 buffer. (No gamma correction or tone mapping is required.)
 
 The code fragment below shows how to test if an OpenEXR file has a
