@@ -343,28 +343,22 @@ For a point sample, *![\alpha_{i}(z)](https://render.githubusercontent.com/rende
 For a volume sample, we define a helper function *x(z)* that consists of
 two constant segments and a linear ramp:
 
-**x\left( z \right) = \left\{ \begin{matrix}
-0, & z \leq ![S_{i}( Z )](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20Z%20)) \\
-\frac{z - S_{i}(Z)}{![S_{i}( ZBack)](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20ZBack)) - S_{i}(Z)}, & ![S_{i}( Z )](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20Z%20)) < z < ![S_{i}(ZBack)](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(ZBack)) \\
-1, & z ![\geq S_{i} (ZBack)](https://render.githubusercontent.com/render/math?math=%5Cgeq%20S_%7Bi%7D%20(ZBack)) \\
-\end{matrix} \right.\ **
+*![x( z ) = {\begin{matrix} 0, & z \leq S_{i}( Z ) \\ \frac{z - S_{i}(Z)}{S_{i}( ZBack) - S_{i}(Z)}, & S_{i}( Z ) < z < S_{i}(ZBack) \\ 1 , & z \geq S_{i} (ZBack)\end{matrix}}](https://render.githubusercontent.com/render/math?math=x(%20z%20)%20%3D%20%7B%5Cbegin%7Bmatrix%7D%200%2C%20%26%20z%20%5Cleq%20S_%7Bi%7D(%20Z%20)%20%5C%5C%20%5Cfrac%7Bz%20-%20S_%7Bi%7D(Z)%7D%7BS_%7Bi%7D(%20ZBack)%20-%20S_%7Bi%7D(Z)%7D%2C%20%26%20S_%7Bi%7D(%20Z%20)%20%3C%20z%20%3C%20S_%7Bi%7D(ZBack)%20%5C%5C%201%20%2C%20%26%20z%20%5Cgeq%20S_%7Bi%7D%20(ZBack)%5Cend%7Bmatrix%7D%7D)*
 
-With this helper function, *\alpha_{i}(z)* and *c_{i}(z)* are defined as
+With this helper function, *![\alpha_{i}(z)](https://render.githubusercontent.com/render/math?math=%5Calpha_%7Bi%7D(z))* and 
+*![c_{i}(z)](https://render.githubusercontent.com/render/math?math=c_%7Bi%7D(z))* are defined as
 follows:
 
-**\alpha_{i}\left( z \right) = 1 - \left( 1 - S_{i}\left( \alpha \right) \right)^{x(z)}**
+![\alpha_{i}\left( z \right) = 1 - \left( 1 - S_{i}\left( \alpha \right) \right)^{x(z)}](https://render.githubusercontent.com/render/math?math=%5Calpha_%7Bi%7D%5Cleft(%20z%20%5Cright)%20%3D%201%20-%20%5Cleft(%201%20-%20S_%7Bi%7D%5Cleft(%20%5Calpha%20%5Cright)%20%5Cright)%5E%7Bx(z)%7D)
 
-**c_{i}\left( z \right) = \left\{ \begin{matrix}
-S_{i}\left( c \right) \bullet \frac{\alpha_{i}\left( z \right)}{S_{i}\left( \alpha \right)}, & S_{i}\left( \alpha \right) > 0 \\
-S_{i}\left( c \right) \bullet x\left( z \right), & S_{i}\left( \alpha \right) = 0 \\
-\end{matrix} \right.\ **
+![c_{i}( z ) = \{ \begin{matrix} S_{i}( c ) \bullet \frac{\alpha_{i}( z )}{S_{i}( \alpha )}, & S_{i}( \alpha ) > 0 \\ S_{i}( c ) \bullet x( z ), & S_{i}( \alpha ) = 0 \\ \end{matrix}](https://render.githubusercontent.com/render/math?math=c_%7Bi%7D(%20z%20)%20%3D%20%5C%7B%20%5Cbegin%7Bmatrix%7D%20S_%7Bi%7D(%20c%20)%20%5Cbullet%20%5Cfrac%7B%5Calpha_%7Bi%7D(%20z%20)%7D%7BS_%7Bi%7D(%20%5Calpha%20)%7D%2C%20%26%20S_%7Bi%7D(%20%5Calpha%20)%20%3E%200%20%5C%5C%20S_%7Bi%7D(%20c%20)%20%5Cbullet%20x(%20z%20)%2C%20%26%20S_%7Bi%7D(%20%5Calpha%20)%20%3D%200%20%5C%5C%20%5Cend%7Bmatrix%7D)
 
-Note that the second case in the definition of *c_{i}\left( z \right)*
-is the limit of the first case as *S_{i}\left( \alpha \right)*
+Note that the second case in the definition of ![c_{i}( z)](https://render.githubusercontent.com/render/math?math=c_%7Bi%7D(%20z))
+is the limit of the first case as ![S_{i}( \alpha)](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20%5Calpha))
 approaches zero.
 
-The figure below shows an example of *\alpha_{i}\left( z \right)* and
-*c_{i}\left( z \right)* for a volume sample. Alpha and color are zero up
+The figure below shows an example of ![\alpha_{i}( z)](https://render.githubusercontent.com/render/math?math=%5Calpha_%7Bi%7D(%20z)) and
+![c_{i}( z)](https://render.githubusercontent.com/render/math?math=c_%7Bi%7D(%20z)) for a volume sample. Alpha and color are zero up
 to *Z*, increase gradually between *Z* and *ZBack*, and then
 remain constant.
 
@@ -372,48 +366,39 @@ Whole Pixel
 -----------
 
 If a pixel is tidy, then we can define two functions,
-*z \longmapsto A(z)*, and *z \longmapsto C(z)*, that represent the total
+![z \longmapsto A(z)](https://render.githubusercontent.com/render/math?math=z%20%5Clongmapsto%20A(z)), and 
+![z \longmapsto C(z)](https://render.githubusercontent.com/render/math?math=z%20%5Clongmapsto%20C(z)), that represent the total
 opacity and color of all objects whose distance from the viewer is no
 more than *z*: if the distance *z* is inside a volume object, we split
 the object at *z*. Then we use “over” operations to composite all
 objects that are no further away than *z*.
 
-Given a foreground object with opacity *\alpha_{f}* and color *c_{f}*,
-and a background object with opacity *\alpha_{b}* and color *c_{b}*, an
-“over” operation computes the total opacity and color, *\alpha* and *c*,
+Given a foreground object with opacity ![\alpha_{f}](https://render.githubusercontent.com/render/math?math=%5Calpha_%7Bf%7D)
+and color ![c_{f}](https://render.githubusercontent.com/render/math?math=c_%7Bf%7D),
+and a background object with opacity ![\alpha_{b}](https://render.githubusercontent.com/render/math?math=%5Calpha_%7Bb%7D) 
+and color ![c_{b}](https://render.githubusercontent.com/render/math?math=c_%7Bb%7D), an
+“over” operation computes the total opacity and color, ![\alpha](https://render.githubusercontent.com/render/math?math=%5Calpha) and *c*,
 that result from placing the foreground object in front of the
 background object:
 
-**\alpha = \alpha_{f} + (1 - \alpha_{f}) \bullet \alpha_{b}**
+![\alpha = \alpha_{f} + (1 - \alpha_{f}) \bullet \alpha_{b}](https://render.githubusercontent.com/render/math?math=%5Calpha%20%3D%20%5Calpha_%7Bf%7D%20%2B%20(1%20-%20%5Calpha_%7Bf%7D)%20%5Cbullet%20%5Calpha_%7Bb%7D)
 
-**c = c_{f} + (1 - \alpha_{f}) \bullet c_{b}**
+![c = c_{f} + (1 - \alpha_{f}) \bullet c_{b}](https://render.githubusercontent.com/render/math?math=c%20%3D%20c_%7Bf%7D%20%2B%20(1%20-%20%5Calpha_%7Bf%7D)%20%5Cbullet%20c_%7Bb%7D)
 
 We define two sets of helper functions:
 
-**A_{i}\left( z \right) = \left\{ \begin{matrix}
-0, & i < 0 \\
-A_{i - 1}\left( ![S_{i}( Z )](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20Z%20)) \right) + \left( 1 - A_{i - 1}\left( ![S_{i}( Z )](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20Z%20)) \right) \right) \bullet \alpha_{i}\left( z \right), & i \geq 0 \\
-\end{matrix} \right.\ **
+![A_{i}( z ) = { \begin{matrix} 0, & i < 0 \\ A_{i - 1}( S_{i}( Z ) ) + ( 1 - A_{i - 1}( S_{i}( Z ) ) ) \bullet \alpha_{i}( z ), & i \geq 0 \ \end{matrix}}](https://render.githubusercontent.com/render/math?math=A_%7Bi%7D(%20z%20)%20%3D%20%7B%20%5Cbegin%7Bmatrix%7D%200%2C%20%26%20i%20%3C%200%20%5C%5C%20A_%7Bi%20-%201%7D(%20S_%7Bi%7D(%20Z%20)%20)%20%2B%20(%201%20-%20A_%7Bi%20-%201%7D(%20S_%7Bi%7D(%20Z%20)%20)%20)%20%5Cbullet%20%5Calpha_%7Bi%7D(%20z%20)%2C%20%26%20i%20%5Cgeq%200%20%5C%20%5Cend%7Bmatrix%7D%7D)
 
-**C_{i}\left( z \right) = \left\{ \begin{matrix}
-0, & i < 0 \\
-C_{i - 1}\left( ![S_{i}( Z )](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20Z%20)) \right) + \left( 1 - A_{i - 1}\left( ![S_{i}( Z )](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20Z%20)) \right) \right) \bullet c_{i}\left( z \right), & i \geq 0 \\
-\end{matrix} \right.\ **
+![C_{i}( z ) = { \begin{matrix} 0, & i < 0 \\ C_{i - 1}( S_{i}( Z ) ) + ( 1 - A_{i - 1}( S_{i}( Z ) ) ) \bullet c_{i}( z ), & i \geq 0 \ \end{matrix}}](https://render.githubusercontent.com/render/math?math=C_%7Bi%7D(%20z%20)%20%3D%20%7B%20%5Cbegin%7Bmatrix%7D%200%2C%20%26%20i%20%3C%200%20%5C%5C%20C_%7Bi%20-%201%7D(%20S_%7Bi%7D(%20Z%20)%20)%20%2B%20(%201%20-%20A_%7Bi%20-%201%7D(%20S_%7Bi%7D(%20Z%20)%20)%20)%20%5Cbullet%20c_%7Bi%7D(%20z%20)%2C%20%26%20i%20%5Cgeq%200%20%5C%20%5Cend%7Bmatrix%7D%7D)
 
-With these helper functions, *A\left( z \right)* and *C(z)* look like
+With these helper functions, ![A( z)](https://render.githubusercontent.com/render/math?math=A(%20z)) 
+and ![C(z)](https://render.githubusercontent.com/render/math?math=C(z)) look like
 this:
 
-**A\left( z \right) = \left\{ \begin{matrix}
-A_{- 1}\left( z \right), & z < S_{0}(Z) \\
-A_{i}\left( z \right), & ![S_{i}( Z) \leq z](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20Z)%20%5Cleq%20z) < S_{i + 1}(Z) \\
-A_{n - 1}\left( z \right), & S_{n - 1}\left( Z \right) \leq z \\
-\end{matrix} \right.\ **
+![A( z ) = { \begin{matrix} A_{- 1}( z ), & z < S_{0}(Z) \\ A_{i}( z ), & S_{i}( Z) \leq z < S_{i + 1}(Z) \\ A_{n - 1}( z ), & S_{n - 1}( Z ) \leq z \  \end{matrix}} ](https://render.githubusercontent.com/render/math?math=A(%20z%20)%20%3D%20%7B%20%5Cbegin%7Bmatrix%7D%20A_%7B-%201%7D(%20z%20)%2C%20%26%20z%20%3C%20S_%7B0%7D(Z)%20%5C%5C%20A_%7Bi%7D(%20z%20)%2C%20%26%20S_%7Bi%7D(%20Z)%20%5Cleq%20z%20%3C%20S_%7Bi%20%2B%201%7D(Z)%20%5C%5C%20A_%7Bn%20-%201%7D(%20z%20)%2C%20%26%20S_%7Bn%20-%201%7D(%20Z%20)%20%5Cleq%20z%20%5C%20%20%5Cend%7Bmatrix%7D%7D%20)
 
-**C\left( z \right) = \left\{ \begin{matrix}
-C_{- 1}\left( z \right), & z < S_{0}(Z) \\
-C_{i}\left( z \right), & ![S_{i}( Z) \leq z](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20Z)%20%5Cleq%20z) < S_{i + 1}(Z) \\
-C_{n - 1}\left( z \right), & S_{n - 1}\left( Z \right) \leq z \\
-\end{matrix} \right.\ **
+![C( z ) = { \begin{matrix} C_{- 1}( z ), & z < S_{0}(Z) \\ C_{i}( z ), & S_{i}( Z) \leq z < S_{i + 1}(Z) \\ C_{n - 1}( z ), & S_{n - 1}( Z ) \leq z \ \end{matrix}}](https://render.githubusercontent.com/render/math?math=C(%20z%20)%20%3D%20%7B%20%5Cbegin%7Bmatrix%7D%20C_%7B-%201%7D(%20z%20)%2C%20%26%20z%20%3C%20S_%7B0%7D(Z)%20%5C%5C%20C_%7Bi%7D(%20z%20)%2C%20%26%20S_%7Bi%7D(%20Z)%20%5Cleq%20z%20%3C%20S_%7Bi%20%2B%201%7D(Z)%20%5C%5C%20C_%7Bn%20-%201%7D(%20z%20)%2C%20%26%20S_%7Bn%20-%201%7D(%20Z%20)%20%5Cleq%20z%20%5C%20%5Cend%7Bmatrix%7D%7D)
+
 
 The figure below shows an example of *A(z)* and *C(z)*. Sample number
 *i* is a volume sample; its *ZBack* is greater than its *Z*.
@@ -448,7 +433,7 @@ For the depth channels, the new samples are:
 |---------------------------------------------------------|-----------------------------------------------------------------------------------|
 | **S_{i,new}\left( ZBack \right) = \ z**          | **S_{i + 1,new}\left( ZBack \right) = \ ![S_{i}( ZBack)](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20ZBack))** |
 
-For a color channel, *c*, and its associated alpha channel, *\alpha*,
+For a color channel, *c*, and its associated alpha channel, ![\alpha](https://render.githubusercontent.com/render/math?math=%5Calpha),
 the new samples are:
 
 | **S_{i,new}\left( \alpha \right) = \alpha_{i}(z)** | **S_{i + 1,new}\left( \alpha \right) = \alpha_{i}({![S_{i}( Z )](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20Z%20)) + S}_{i}\left( ZBack \right) - z)**    |
@@ -482,7 +467,7 @@ original samples into a very large number of shorter sub-samples,
 interleaving the sub-samples, and compositing them back together with a
 series of “over” operations.
 
-For a color channel, *c*, and its associated alpha channel, *\alpha*, we
+For a color channel, *c*, and its associated alpha channel, ![\alpha](https://render.githubusercontent.com/render/math?math=%5Calpha), we
 can compute the opacity and color of the new sample as follows:
 
 **S_{i,new}\left( \alpha \right) = 1 - \left( {1 - S}_{i}(\alpha) \right) \bullet \left( {1 - S}_{j}(\alpha) \right)**
