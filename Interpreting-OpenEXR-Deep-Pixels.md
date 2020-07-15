@@ -384,7 +384,7 @@ background object:
 ![\alpha = \alpha_{f} + (1 - \alpha_{f}) \bullet \alpha_{b}](https://render.githubusercontent.com/render/math?math=%5Calpha%20%3D%20%5Calpha_%7Bf%7D%20%2B%20(1%20-%20%5Calpha_%7Bf%7D)%20%5Cbullet%20%5Calpha_%7Bb%7D)
 
 ![c = c_{f} + (1 - \alpha_{f}) \bullet c_{b}](https://render.githubusercontent.com/render/math?math=c%20%3D%20c_%7Bf%7D%20%2B%20(1%20-%20%5Calpha_%7Bf%7D)%20%5Cbullet%20c_%7Bb%7D)
-
+ 
 We define two sets of helper functions:
 
 ![A_{i}( z ) = { \begin{matrix} 0, & i < 0 \\ A_{i - 1}( S_{i}( Z ) ) + ( 1 - A_{i - 1}( S_{i}( Z ) ) ) \bullet \alpha_{i}( z ), & i \geq 0 \ \end{matrix}}](https://render.githubusercontent.com/render/math?math=A_%7Bi%7D(%20z%20)%20%3D%20%7B%20%5Cbegin%7Bmatrix%7D%200%2C%20%26%20i%20%3C%200%20%5C%5C%20A_%7Bi%20-%201%7D(%20S_%7Bi%7D(%20Z%20)%20)%20%2B%20(%201%20-%20A_%7Bi%20-%201%7D(%20S_%7Bi%7D(%20Z%20)%20)%20)%20%5Cbullet%20%5Calpha_%7Bi%7D(%20z%20)%2C%20%26%20i%20%5Cgeq%200%20%5C%20%5Cend%7Bmatrix%7D%7D)
@@ -429,7 +429,10 @@ total opacity and color are the same as in the original sample.
 
 For the depth channels, the new samples are:
 
-| **S_{i,new}\left( Z \right) = \ ![S_{i}( Z )](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20Z%20))** | **S_{i + 1,new}\left( Z \right) = \ z**                                           |
+| ![S_{i,new}( Z ) =![S_{i}( Z )](https://render.githubusercontent.com/render/math?math=S_%7Bi%2Cnew%7D%5Cleft%28%20Z%20%5Cright%29%20%3D%20%5C%20S_%7Bi%7D%28%20Z%20%29) | 
+![S_{i + 1,new}( Z ) = z] (https://render.githubusercontent.com/render/math?math=S_%7Bi%20&plus;%201%2Cnew%7D%28%20Z%20%29%20%3D%20z)
+
+                                        |
 |---------------------------------------------------------|-----------------------------------------------------------------------------------|
 | **S_{i,new}\left( ZBack \right) = \ z**          | **S_{i + 1,new}\left( ZBack \right) = \ ![S_{i}( ZBack)](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20ZBack))** |
 
