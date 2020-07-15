@@ -454,11 +454,13 @@ In order to make a deep image tidy, we need a procedure for merging two
 samples that perfectly overlap each other. Given two samples, *i* and
 *j*, with
 
-**![S_{i}( Z )](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20Z%20)) = \ S_{j}\left( Z \right)**
+![S_{i}( Z )](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20Z%20)%3D%20%5C%20S_%7Bj%7D%5Cleft%28%20Z%20%5Cright%29)
+
 
 and
 
-**max\left( ![S_{i}( Z )](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20Z%20)),![S_{i}( ZBack)](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20ZBack)) \right) = \ max\left( S_{j}\left( Z \right),S_{j}\left( ZBack \right) \right),**
+![max(S{i}(Z),S{i}(ZBack)) = max(S{j}(Z),S{j}(ZBack)),](https://render.githubusercontent.com/render/math?math=max%28S%7Bi%7D%28Z%29%2CS%7Bi%7D%28ZBack%29%29%20%3D%20max%28S%7Bj%7D%28Z%29%2CS%7Bj%7D%28ZBack%29%29%2C)
+
 
 we want to replace those samples with a single new sample that has an
 appropriate opacity and color.
@@ -469,22 +471,15 @@ original samples into a very large number of shorter sub-samples,
 interleaving the sub-samples, and compositing them back together with a
 series of “over” operations.
 
-For a color channel, *c*, and its associated alpha channel, ![\alpha](https://render.githubusercontent.com/render/math?math=%5Calpha), we
+For a color channel, *c*, and its associated alpha channel, ![alpha](https://render.githubusercontent.com/render/math?math=%5Calpha), we
 can compute the opacity and color of the new sample as follows:
 
-**S_{i,new}\left( \alpha \right) = 1 - \left( {1 - S}_{i}(\alpha) \right) \bullet \left( {1 - S}_{j}(\alpha) \right)**
 
-**S_{i,new}\left( c \right) = \left\{ \begin{matrix}
-\frac{S_{i}\left( c \right) + S_{j}(c)}{2}, & S_{i}\left( \alpha \right) = 1\ \text{and}\ S_{j}\left( \alpha \right) = 1 \\
-\begin{matrix}
-S_{i}\left( c \right), \\
-S_{j}\left( c \right), \\
-\end{matrix} & \begin{matrix}
-S_{i}\left( \alpha \right) = 1\ \text{and}\ S_{j}\left( \alpha \right) < 1 \\
-S_{i}\left( \alpha \right) < 1\ \text{and}\ S_{j}\left( \alpha \right) = 1 \\
-\end{matrix} \\
-{\text{w\ }(S}_{i}\left( c \right) \bullet v_{i} + S_{j}(c) \bullet v_{j}) & S_{i}\left( \alpha \right) < 1\ \text{and}\ S_{j}\left( \alpha \right) < 1 \\
-\end{matrix} \right.\ **
+![S_{i,new}(alpha) = 1 - ( {1 - S}{i}(alpha) ) bullet left( {1 - S}{j}(alpha))](https://render.githubusercontent.com/render/math?math=S_%7Bi%2Cnew%7D%5Cleft%28%20%5Calpha%20%5Cright%29%20%3D%201%20-%20%5Cleft%28%20%7B1%20-%20S%7D%7Bi%7D%28%5Calpha%29%20%5Cright%29%20%5Cbullet%20%5Cleft%28%20%7B1%20-%20S%7D%7Bj%7D%28%5Calpha%29%20%5Cright%29)
+
+![matrix](https://render.githubusercontent.com/render/math?math=S_%7Bi%2Cnew%7D%28%20c%20%29%20%3D%20%5C%7B%5Cbegin%7Bmatrix%7D%5Cfrac%7BS_%7Bi%7D%28%20c%20%29%20%2B%20S_%7Bj%7D%28c%29%7D%7B2%7D%2C%20%26%20S_%7Bi%7D%28%20%5Calpha%20%29%20%3D%201%5C%20%5Ctext%7Band%7D%5C%20S_%7Bj%7D%28%20%5Calpha%20%29%20%3D%201%20%5C%5C%20S_%7Bi%7D%28%20c%20%29%2C%20%26%20S_%7Bi%7D%28%20%5Calpha%20%29%20%3D%201%5C%20%5Ctext%7Band%7D%5C%20S_%7Bj%7D%28%20%5Calpha%20%29%20%3C%201%20%5C%5C%20S%7Bi%7D%28c%29%26%20S_%7Bi%7D%28%20%5Calpha%20%29%20%3C%201%5C%20%5Ctext%7Band%7D%5C%20S_%7Bj%7D%28%20%5Calpha%20%29%20%3D%201%5C%5C%20%5Cfrac%7BS%7Bi%7D%28c%29%20%5Cbullet%20v%7Bi%7D%20%2B%20S%7Bj%7D%28c%29%5Cbullet%20v_%7Bj%7D%29%7D%7Bw%7D%20%26%20S_%7Bi%7D%28%20%5Calpha%20%29%20%3C%201%5C%20%5Ctext%7Band%7D%5C%20S_%7Bj%7D%28%20%5Calpha%20%29%20%3C%201%20%5Cend%7Bmatrix%7D)
+
+
 
 where
 
