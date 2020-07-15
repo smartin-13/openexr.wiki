@@ -421,7 +421,7 @@ Splitting a Volume Sample
 Our first operation is splitting volume sample number *i* of a pixel at
 a given depth, *z*, where*\ *
 
-**![S_{i}( Z )](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20Z%20)) < z < ![S_{i}( ZBack)](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20ZBack)).**
+![S_{i}( Z )](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20Z%20)) < z < ![S_{i}( ZBack)](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20ZBack))
 
 The operation replaces the original sample with two new samples. If the
 first of those new samples is composited over the second one, then the
@@ -429,14 +429,15 @@ total opacity and color are the same as in the original sample.
 
 For the depth channels, the new samples are:
 
-| ![S_{i,new}( Z ) =![S_{i}( Z )](https://render.githubusercontent.com/render/math?math=S_%7Bi%2Cnew%7D%5Cleft%28%20Z%20%5Cright%29%20%3D%20%5C%20S_%7Bi%7D%28%20Z%20%29) | 
-![S_{i + 1,new}( Z ) = z] (https://render.githubusercontent.com/render/math?math=S_%7Bi%20&plus;%201%2Cnew%7D%28%20Z%20%29%20%3D%20z)
+| ![S_{i,new}( Z )=S_{i}( Z )](https://render.githubusercontent.com/render/math?math=S_%7Bi%2Cnew%7D%5Cleft%28%20Z%20%5Cright%29%20%3D%20%5C%20S_%7Bi%7D%28%20Z%20%29) | ![](https://render.githubusercontent.com/render/math?math=S_%7Bi%20%2B%201%2Cnew%7D%5Cleft%28%20Z%20%5Cright%29%20%3D%20%5C%20z) |
+|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
+| ![S_{i,new}( ZBack ) = z](https://render.githubusercontent.com/render/math?math=S_%7Bi%2Cnew%7D%28%20ZBack%20%29%20%3D%20z)                                            |                                                                                                                                  |
 
                                         |
 |---------------------------------------------------------|-----------------------------------------------------------------------------------|
-| **S_{i,new}\left( ZBack \right) = \ z**          | **S_{i + 1,new}\left( ZBack \right) = \ ![S_{i}( ZBack)](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20ZBack))** |
+| S_{i,new}( ZBack \right) = z  |S_{i + 1,new}( ZBack ) = ![S_{i}( ZBack)](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20ZBack)) |
 
-For a color channel, *c*, and its associated alpha channel, ![\alpha](https://render.githubusercontent.com/render/math?math=%5Calpha),
+For a color channel, *c*, and its associated alpha channel, ![alpha](https://render.githubusercontent.com/render/math?math=%5Calpha),
 the new samples are:
 
 | **S_{i,new}\left( \alpha \right) = \alpha_{i}(z)** | **S_{i + 1,new}\left( \alpha \right) = \alpha_{i}({![S_{i}( Z )](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20Z%20)) + S}_{i}\left( ZBack \right) - z)**    |
