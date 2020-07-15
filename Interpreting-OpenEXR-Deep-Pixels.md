@@ -429,20 +429,18 @@ total opacity and color are the same as in the original sample.
 
 For the depth channels, the new samples are:
 
-| ![S_{i,new}( Z )=S_{i}( Z )](https://render.githubusercontent.com/render/math?math=S_%7Bi%2Cnew%7D%5Cleft%28%20Z%20%5Cright%29%20%3D%20%5C%20S_%7Bi%7D%28%20Z%20%29) | ![](https://render.githubusercontent.com/render/math?math=S_%7Bi%20%2B%201%2Cnew%7D%5Cleft%28%20Z%20%5Cright%29%20%3D%20%5C%20z) |
-|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
-| ![S_{i,new}( ZBack ) = z](https://render.githubusercontent.com/render/math?math=S_%7Bi%2Cnew%7D%28%20ZBack%20%29%20%3D%20z)                                            |                                                                                                                                  |
+| ![S_{i,new}( Z )=S_{i}( Z )](https://render.githubusercontent.com/render/math?math=S_%7Bi%2Cnew%7D%5Cleft%28%20Z%20%5Cright%29%20%3D%20%5C%20S_%7Bi%7D%28%20Z%20%29) | ![](https://render.githubusercontent.com/render/math?math=S_%7Bi%20%2B%201%2Cnew%7D%5Cleft%28%20Z%20%5Cright%29%20%3D%20%5C%20z)                                            |
+|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ![S_{i,new}( ZBack ) = z](https://render.githubusercontent.com/render/math?math=S_%7Bi%2Cnew%7D%28%20ZBack%20%29%20%3D%20z)                                            | ![S_{i + 1,new}( ZBack ) = S_{i}( ZBack)](https://render.githubusercontent.com/render/math?math=S_%7Bi%20%2B%201%2Cnew%7D%28%20ZBack%20%29%20%3D%20S_%7Bi%7D%28%20ZBack%29) |
 
-                                        |
-|---------------------------------------------------------|-----------------------------------------------------------------------------------|
-| S_{i,new}( ZBack \right) = z  |S_{i + 1,new}( ZBack ) = ![S_{i}( ZBack)](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20ZBack)) |
 
-For a color channel, *c*, and its associated alpha channel, ![alpha](https://render.githubusercontent.com/render/math?math=%5Calpha),
 the new samples are:
 
-| **S_{i,new}\left( \alpha \right) = \alpha_{i}(z)** | **S_{i + 1,new}\left( \alpha \right) = \alpha_{i}({![S_{i}( Z )](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20Z%20)) + S}_{i}\left( ZBack \right) - z)**    |
-|----------------------------------------------------|------------------------------------------------------------------------------------------------------------------------|
-| **S_{i,new}\left( c \right) = c_{i}(z)**           | **S_{i + 1,new}\left( c \right) = c_{i}\left( {![S_{i}( Z )](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20Z%20)) + S}_{i}\left( ZBack \right) - z \right)** |
+| ![S_{i,new}( alpha ) = alpha_{i}(z)](https://render.githubusercontent.com/render/math?math=S_%7Bi%2Cnew%7D%28%20%5Calpha%20%29%20%3D%20%5Calpha_%7Bi%7D%28z%29) | ![S_{i + 1,new}( alpha ) = alpha_{i}(S_{i}( Z ))](https://render.githubusercontent.com/render/math?math=S_%7Bi%20%2B%201%2Cnew%7D%28%20%5Calpha%20%29%20%3D%20%5Calpha_%7Bi%7D%28%7BS_%7Bi%7D%28%20Z%20%29%20%2B%20S%7D_%7Bi%7D%28%20ZBack%29%20-%20z%29) |
+|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ![S_{i,new}( c ) = c_{i}(z)](https://render.githubusercontent.com/render/math?math=S_%7Bi%2Cnew%7D%28%20c%20%29%20%3D%20c_%7Bi%7D%28z%29)                       |  ![S_{i + 1,new}( c ) = c_{i}({S_{i}( Z )})](https://render.githubusercontent.com/render/math?math=S_%7Bi%20%2B%201%2Cnew%7D%5Cleft%28%20c%20%5Cright%29%20%3D%20c_%7Bi%7D%28%20%7BS_%7Bi%7D%28%20Z%20%29%7D%20%2B%20%7BS%7D_%7Bi%7D%28%20ZBack%20%29%20-%20z%20%29)                                     |
+
+
 
 If it is not done exactly right, splitting a sample can lead to large
 rounding errors for the colors of the new samples when the opacity of
