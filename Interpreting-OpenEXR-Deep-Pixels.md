@@ -440,8 +440,6 @@ the new samples are:
 |-----------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | ![S_{i,new}( c ) = c_{i}(z)](https://render.githubusercontent.com/render/math?math=S_%7Bi%2Cnew%7D%28%20c%20%29%20%3D%20c_%7Bi%7D%28z%29)                       |  ![S_{i + 1,new}( c ) = c_{i}({S_{i}( Z )})](https://render.githubusercontent.com/render/math?math=S_%7Bi%20%2B%201%2Cnew%7D%5Cleft%28%20c%20%5Cright%29%20%3D%20c_%7Bi%7D%28%20%7BS_%7Bi%7D%28%20Z%20%29%7D%20%2B%20%7BS%7D_%7Bi%7D%28%20ZBack%20%29%20-%20z%20%29)                                     |
 
-
-
 If it is not done exactly right, splitting a sample can lead to large
 rounding errors for the colors of the new samples when the opacity of
 the original sample is very small. For C++ code that splits a volume
@@ -456,11 +454,9 @@ samples that perfectly overlap each other. Given two samples, *i* and
 
 ![S_{i}( Z )](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20Z%20)%3D%20%5C%20S_%7Bj%7D%5Cleft%28%20Z%20%5Cright%29)
 
-
 and
 
 ![max(S{i}(Z),S{i}(ZBack)) = max(S{j}(Z),S{j}(ZBack)),](https://render.githubusercontent.com/render/math?math=max%28S%7Bi%7D%28Z%29%2CS%7Bi%7D%28ZBack%29%29%20%3D%20max%28S%7Bj%7D%28Z%29%2CS%7Bj%7D%28ZBack%29%29%2C)
-
 
 we want to replace those samples with a single new sample that has an
 appropriate opacity and color.
@@ -471,34 +467,24 @@ original samples into a very large number of shorter sub-samples,
 interleaving the sub-samples, and compositing them back together with a
 series of “over” operations.
 
-For a color channel, *c*, and its associated alpha channel, ![alpha](https://render.githubusercontent.com/render/math?math=%5Calpha), we
+For a color channel, *c*, and its associated alpha channel, ![\alpha](https://render.githubusercontent.com/render/math?math=%5Calpha), we
 can compute the opacity and color of the new sample as follows:
-
 
 ![S_{i,new}(alpha) = 1 - ( {1 - S}{i}(alpha) ) bullet left( {1 - S}{j}(alpha))](https://render.githubusercontent.com/render/math?math=S_%7Bi%2Cnew%7D%5Cleft%28%20%5Calpha%20%5Cright%29%20%3D%201%20-%20%5Cleft%28%20%7B1%20-%20S%7D%7Bi%7D%28%5Calpha%29%20%5Cright%29%20%5Cbullet%20%5Cleft%28%20%7B1%20-%20S%7D%7Bj%7D%28%5Calpha%29%20%5Cright%29)
 
+
 ![matrix](https://render.githubusercontent.com/render/math?math=S_%7Bi%2Cnew%7D%28%20c%20%29%20%3D%20%5C%7B%5Cbegin%7Bmatrix%7D%5Cfrac%7BS_%7Bi%7D%28%20c%20%29%20%2B%20S_%7Bj%7D%28c%29%7D%7B2%7D%2C%20%26%20S_%7Bi%7D%28%20%5Calpha%20%29%20%3D%201%5C%20%5Ctext%7Band%7D%5C%20S_%7Bj%7D%28%20%5Calpha%20%29%20%3D%201%20%5C%5C%20S_%7Bi%7D%28%20c%20%29%2C%20%26%20S_%7Bi%7D%28%20%5Calpha%20%29%20%3D%201%5C%20%5Ctext%7Band%7D%5C%20S_%7Bj%7D%28%20%5Calpha%20%29%20%3C%201%20%5C%5C%20S%7Bi%7D%28c%29%26%20S_%7Bi%7D%28%20%5Calpha%20%29%20%3C%201%5C%20%5Ctext%7Band%7D%5C%20S_%7Bj%7D%28%20%5Calpha%20%29%20%3D%201%5C%5C%20%5Cfrac%7BS%7Bi%7D%28c%29%20%5Cbullet%20v%7Bi%7D%20%2B%20S%7Bj%7D%28c%29%5Cbullet%20v_%7Bj%7D%29%7D%7Bw%7D%20%26%20S_%7Bi%7D%28%20%5Calpha%20%29%20%3C%201%5C%20%5Ctext%7Band%7D%5C%20S_%7Bj%7D%28%20%5Calpha%20%29%20%3C%201%20%5Cend%7Bmatrix%7D)
-
-
 
 where
 
-**u_{k} = \left\{ \begin{matrix}
-{- log}\left( 1 - S_{k}\left( \alpha \right) \right), & S_{k}\left( \alpha \right) > 0 \\
-0, & S_{k}\left( \alpha \right) = 0 \\
-\end{matrix} \right.\ **
+![matrix1](https://render.githubusercontent.com/render/math?math=u_%7Bk%7D%20%3D%20%7B%20%5Cbegin%7Bmatrix%7D%20%7B-%20log%7D%28%201%20-%20S_%7Bk%7D%28%20%5Calpha%20%29%20%29%2C%20%26%20S_%7Bk%7D%28%20%5Calpha%20%29%20%3E%200%20%5C%5C%200%2C%20%26%20S_%7Bk%7D%28%20%5Calpha%20%29%20%3D%200%20%5C%5C%20%5Cend%7Bmatrix%7D%20%7D)
 
-**v_{k} = \left\{ \begin{matrix}
-\frac{u_{k}}{S_{k}\left( \alpha \right)}, & S_{k}\left( \alpha \right) > 0 \\
-1, & S_{k}\left( \alpha \right) = 0 \\
-\end{matrix} \right.\ **
+![matrix2](https://render.githubusercontent.com/render/math?math=v_%7Bk%7D%20%3D%20%7B%5Cbegin%7Bmatrix%7D%20%5Cfrac%7Bu_%7Bk%7D%7D%7BS_%7Bk%7D%5C%28%20%5Calpha%20%29%7D%2C%20%26%20S_%7Bk%7D%28%20%5Calpha%20%29%20%3E%200%20%5C%5C%201%2C%20%26%20S_%7Bk%7D%28%20%5Calpha%20%29%20%3D%200%20%5Cend%7Bmatrix%7D%7D)
 
 with *k = i* or *k = j*, and
 
-**w = \left\{ \begin{matrix}
-\frac{S_{i,new}\left( \alpha \right)}{u_{i} + u_{j}}, & u_{i} + u_{j} \neq 0 \\
-1, & u_{i} + u_{j} = 0 \\
-\end{matrix} \right.\ **
+![w = {begin{matrix}
+frac{S_{i,new}( alpha )}{u_{i} + u_{j}}, & u_{i} + u_{j} neq 0 1, & u_{i} + u_{j} = 0 end{matrix}}](https://render.githubusercontent.com/render/math?math=w%20%3D%20%7B%5Cbegin%7Bmatrix%7D%20%5Cfrac%7BS_%7Bi%2Cnew%7D%28%20%5Calpha%20%29%7D%7Bu_%7Bi%7D%20%2B%20u_%7Bj%7D%7D%2C%20%26%20u_%7Bi%7D%20%2B%20u_%7Bj%7D%20%5Cneq%200%20%5C%5C%201%2C%20%26%20u_%7Bi%7D%20%2B%20u_%7Bj%7D%20%3D%200%20%5C%5C%20%5Cend%7Bmatrix%7D%7D)
 
 Evaluating the expressions above directly can lead to large rounding
 errors when the opacity of one or both of the input samples is very
