@@ -715,7 +715,7 @@ splitVolumeSample
 	// even if x is very small.
 	//
 
-	assert (zb \> zf && z \>= zf && z \<= zb);
+	assert (zb &gt; zf && z &gt;= zf && z &lt;= zb);
 
 	a = max (0.0f, min (a, 1.0f));
 
@@ -733,15 +733,15 @@ splitVolumeSample
 		{
 			af = -expm1 (xf * log1p (-a));
 			cf = (af / a) * c;
-			ab = -expm1 (xb \* log1p (-a));
-			cb = (ab / a) \* c;
+			ab = -expm1 (xb * log1p (-a));
+			cb = (ab / a) * c;
 		}
 		else
 		{
-			af = a \* xf;
-			cf = c \* xf;
-			ab = a \* xb;
-			cb = c \* xb;
+			af = a * xf;
+			cf = c * xf;
+			ab = a * xb;
+			cb = c * xb;
 		}
 	}
 }
@@ -814,7 +814,7 @@ mergeOverlappingSamples
 	}
 	else
 	{
-		static const float MAX = numeric\_limits\<float\>::max();
+		static const float MAX = numeric_limits&lt;float&gt;::max();
 
 		float u1 = -log1p (-a1);
 		float v1 = (u1 < a1 * MAX)? u1 / a1: 1;
@@ -825,7 +825,7 @@ mergeOverlappingSamples
 		float u = u1 + u2;
 		float w = (u > 1 || am < u * MAX)? am / u: 1;
 
-		cm = (c1 * v1 + c2 * v2) \ w;
+		cm = (c1 * v1 + c2 * v2) * w;
 
 	}
 
