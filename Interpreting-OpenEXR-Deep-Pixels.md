@@ -336,14 +336,22 @@ of the part that is closer to the viewer.
 For a point sample, *![\alpha_{i}(z)](https://render.githubusercontent.com/render/math?math=%5Calpha_%7Bi%7D(z))* and 
 *![c_{i}(z)](https://render.githubusercontent.com/render/math?math=c_%7Bi%7D(z))* are step functions:
 
-**![\alpha_{i}( z ) = \{ \begin{matrix} 0, & z < \ S_{i}(Z) \\ S_{i}( \alpha ), & z \geq \ S_{i}(Z) \\ \end{matrix} .\ ](https://render.githubusercontent.com/render/math?math=%5Calpha_%7Bi%7D(%20z%20)%20%3D%20%5C%7B%20%5Cbegin%7Bmatrix%7D%200%2C%20%26%20z%20%3C%20%5C%20S_%7Bi%7D(Z)%20%5C%5C%20S_%7Bi%7D(%20%5Calpha%20)%2C%20%26%20z%20%5Cgeq%20%5C%20S_%7Bi%7D(Z)%20%5C%5C%20%5Cend%7Bmatrix%7D%20.%5C%20) **
+![\alpha_{i}( z ) = \{ \begin{matrix} 0, & z < \ S_{i}(Z) \\ S_{i}( \alpha ), & z \geq \ S_{i}(Z) \\ \end{matrix} .\ ](https://render.githubusercontent.com/render/math?math=%5Calpha_%7Bi%7D(%20z%20)%20%3D%20%5C%7B%20%5Cbegin%7Bmatrix%7D%200%2C%20%26%20z%20%3C%20%5C%20S_%7Bi%7D(Z)%20%5C%5C%20S_%7Bi%7D(%20%5Calpha%20)%2C%20%26%20z%20%5Cgeq%20%5C%20S_%7Bi%7D(Z)%20%5C%5C%20%5Cend%7Bmatrix%7D%20%5C%20)
 
-**![c_{i}( z ) = \{ \begin{matrix} 0, & z < \ S_{i}(Z) \\ S_{i}( c ), & z \geq \ S_{i}(Z) \\ \end{matrix} .\ ](https://render.githubusercontent.com/render/math?math=c_%7Bi%7D(%20z%20)%20%3D%20%5C%7B%20%5Cbegin%7Bmatrix%7D%200%2C%20%26%20z%20%3C%20%5C%20S_%7Bi%7D(Z)%20%5C%5C%20S_%7Bi%7D(%20c%20)%2C%20%26%20z%20%5Cgeq%20%5C%20S_%7Bi%7D(Z)%20%5C%5C%20%5Cend%7Bmatrix%7D%20.%5C%20)**
+<p align="center">
+<img src="https://render.githubusercontent.com/render/math?math=c_%7Bi%7D(%20z%20)%20%3D%20%5C%7B%20%5Cbegin%7Bmatrix%7D%200%2C%20%26%20z%20%3C%20%5C%20S_%7Bi%7D(Z)%20%5C%5C%20S_%7Bi%7D(%20c%20)%2C%20%26%20z%20%5Cgeq%20%5C%20S_%7Bi%7D(Z)%20%5C%5C%20%5Cend%7Bmatrix%7D%20%5C%20">
+</p>
+
+[[https://github.com/smartin-13/openexr/blob/master/docs/documentation/images/Interpreting_OpenEXR_Deep_Pixels_graph1.png]]
+
 
 For a volume sample, we define a helper function *x(z)* that consists of
 two constant segments and a linear ramp:
 
-*![x( z ) = {\begin{matrix} 0, & z \leq S_{i}( Z ) \\ \frac{z - S_{i}(Z)}{S_{i}( ZBack) - S_{i}(Z)}, & S_{i}( Z ) < z < S_{i}(ZBack) \\ 1 , & z \geq S_{i} (ZBack)\end{matrix}}](https://render.githubusercontent.com/render/math?math=x(%20z%20)%20%3D%20%7B%5Cbegin%7Bmatrix%7D%200%2C%20%26%20z%20%5Cleq%20S_%7Bi%7D(%20Z%20)%20%5C%5C%20%5Cfrac%7Bz%20-%20S_%7Bi%7D(Z)%7D%7BS_%7Bi%7D(%20ZBack)%20-%20S_%7Bi%7D(Z)%7D%2C%20%26%20S_%7Bi%7D(%20Z%20)%20%3C%20z%20%3C%20S_%7Bi%7D(ZBack)%20%5C%5C%201%20%2C%20%26%20z%20%5Cgeq%20S_%7Bi%7D%20(ZBack)%5Cend%7Bmatrix%7D%7D)*
+![x( z ) = {\begin{matrix} 0, & z \leq S_{i}( Z ) \\ \frac{z - S_{i}(Z)}{S_{i}( ZBack) - S_{i}(Z)}, & S_{i}( Z ) < z < S_{i}(ZBack) \\ 1 , & z \geq S_{i} (ZBack)\end{matrix}}](https://render.githubusercontent.com/render/math?math=x(%20z%20)%20%3D%20%7B%5Cbegin%7Bmatrix%7D%200%2C%20%26%20z%20%5Cleq%20S_%7Bi%7D(%20Z%20)%20%5C%5C%20%5Cfrac%7Bz%20-%20S_%7Bi%7D(Z)%7D%7BS_%7Bi%7D(%20ZBack)%20-%20S_%7Bi%7D(Z)%7D%2C%20%26%20S_%7Bi%7D(%20Z%20)%20%3C%20z%20%3C%20S_%7Bi%7D(ZBack)%20%5C%5C%201%20%2C%20%26%20z%20%5Cgeq%20S_%7Bi%7D%20(ZBack)%5Cend%7Bmatrix%7D%7D)
+
+[[https://github.com/smartin-13/openexr/blob/master/docs/documentation/images/Interpreting_OpenEXR_Deep_Pixels_graph2.png]]
+
 
 With this helper function, *![\alpha_{i}(z)](https://render.githubusercontent.com/render/math?math=%5Calpha_%7Bi%7D(z))* and 
 *![c_{i}(z)](https://render.githubusercontent.com/render/math?math=c_%7Bi%7D(z))* are defined as
@@ -361,6 +369,9 @@ The figure below shows an example of ![\alpha_{i}( z)](https://render.githubuser
 ![c_{i}( z)](https://render.githubusercontent.com/render/math?math=c_%7Bi%7D(%20z)) for a volume sample. Alpha and color are zero up
 to *Z*, increase gradually between *Z* and *ZBack*, and then
 remain constant.
+
+[[https://github.com/smartin-13/openexr/blob/master/docs/documentation/images/Interpreting_OpenEXR_Deep_Pixels_graph3.png]]
+
 
 Whole Pixel
 -----------
@@ -406,6 +417,9 @@ Alpha and color increase gradually between *Z* and *ZBack* and
 then remain constant. Sample number *i + 1*, whose *Z* and
 *ZBack* are equal, is a point sample where alpha and color
 discontinuously jump to a new value.
+
+[[https://github.com/smartin-13/openexr/blob/master/docs/documentation/images/Interpreting_OpenEXR_Deep_Pixels_graph4.png]]
+
 
 <span id="_Toc370462568" class="anchor"></span>
 
@@ -522,13 +536,20 @@ tidy in three steps:
     then split sample *j* at *![S_{i}( ZBack)](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20ZBack))*. Repeat
     this until there are no more partially overlapping samples.
 
+[[https://github.com/smartin-13/openexr/blob/master/docs/documentation/images/Interpreting_OpenEXR_Deep_Pixels_graph5.png]]
+
+
 2.  Merge overlapping samples: if there are indices *i* and *j* such
     that samples *i* and *j* overlap perfectly, then merge those two
     samples as shown in “Merging Overlapping Samples,” above. Repeat
     this until there are no more perfectly overlapping samples.
 
+[[https://github.com/smartin-13/openexr/blob/master/docs/documentation/images/Interpreting_OpenEXR_Deep_Pixels_graph6.png]]
+
 3.  Sort the samples according to *Z* and *ZBack* (see “Sorted,
     Non-Overlapping and Tidy Images” on page 5).
+
+[[https://github.com/smartin-13/openexr/blob/master/docs/documentation/images/Interpreting_OpenEXR_Deep_Pixels_graph7.png]]
 
 Note that this procedure can be made more efficient by first sorting the
 samples, and then splitting and merging overlapping samples in a single
@@ -621,6 +642,8 @@ dense fog and a gray brick. For a sample that extends from *Z* to
 *z > Z*. Any object within this layer would be completely hidden, no
 matter how close it was to the front of the layer.
 
+[[https://github.com/smartin-13/openexr/blob/master/docs/documentation/images/Interpreting_OpenEXR_Deep_Pixels_graph8.png]]
+
 Application software that writes deep images should avoid generating
 very deep volume samples. If the program is about to generate a sample
 with alpha close to 1.0, then it should split the sample into multiple
@@ -635,289 +658,176 @@ Appendix: C++ Code
 
 Splitting a Volume Sample
 -------------------------
-
-\#include \<algorithm\>
-
-\#include \<limits\>
-
-\#include \<cmath\>
-
-\#include \<cassert\>
+<pre><code>
+#include &lt;algorithm&gt;
+#include &lt;limits&gt;
+#include &lt;cmath&gt;
+#include &lt;cassert&gt;
 
 using namespace std;
 
 void
-
 splitVolumeSample
 
-(float a, float c, // Opacity and color of original sample
-
-float zf, float zb, // Front and back of original sample
-
-float z, // Position of split
-
-float& af, float& cf, // Opacity and color of part closer than z
-
-float& ab, float& cb) // Opacity and color of part further away than z
-
+    (float a, float c, // Opacity and color of original sample
+     float zf, float zb, // Front and back of original sample
+     float z, // Position of split
+     float& af, float& cf, // Opacity and color of part closer than z
+     float& ab, float& cb) // Opacity and color of part further away than z
 {
 
-//
+	//
+	// Given a volume sample whose front and back are at depths zf and zb
+	// respectively, split the sample at depth z. Return the opacities
+	// and colors of the two parts that result from the split.
+	//
+	// The code below is written to avoid excessive rounding errors when
+	// the opacity of the original sample is very small:
+	//
+	// The straightforward computation of the opacity of either part
+	// requires evaluating an expression of the form
+	//
+	//        1 - pow (1-a, x).
+	//
+	// However, if a is very small, then 1-a evaluates to 1.0 exactly,
+	// and the entire expression evaluates to 0.0.
+	//
+	// We can avoid this by rewriting the expression as
+	//
+	//        1 - exp (x * log (1-a)),
+	//
+	// and replacing the call to log() with a call to the function log1p(),
+	// which computes the logarithm of 1+x without attempting to evaluate
+	// the expression 1+x when x is very small.
+	//
+	// Now we have
+	//
+	//        1 - exp (x * log1p (-a)).
+	//
+	// However, if a is very small then the call to exp() returns 1.0, and
+	// the overall expression still evaluates to 0.0. We can avoid that
+	// by replacing the call to exp() with a call to expm1():
+	//
+	//       -expm1 (x * log1p (-a))
+	//
+	// expm1(x) computes exp(x) - 1 in such a way that the result is
+	accurate
+	// even if x is very small.
+	//
 
-// Given a volume sample whose front and back are at depths zf and zb
+	assert (zb \> zf && z \>= zf && z \<= zb);
 
-// respectively, split the sample at depth z. Return the opacities
+	a = max (0.0f, min (a, 1.0f));
 
-// and colors of the two parts that result from the split.
+	if (a == 1)
+	{
+		af = ab = 1;
+		cf = cb = c;
+	}
+	else
+	{
+		float xf = (z - zf) / (zb - zf);
+		float xb = (zb - z) / (zb - zf);
 
-//
-
-// The code below is written to avoid excessive rounding errors when
-
-// the opacity of the original sample is very small:
-
-//
-
-// The straightforward computation of the opacity of either part
-
-// requires evaluating an expression of the form
-
-//
-
-// 1 - pow (1-a, x).
-
-//
-
-// However, if a is very small, then 1-a evaluates to 1.0 exactly,
-
-// and the entire expression evaluates to 0.0.
-
-//
-
-// We can avoid this by rewriting the expression as
-
-//
-
-// 1 - exp (x \* log (1-a)),
-
-//
-
-// and replacing the call to log() with a call to the function log1p(),
-
-// which computes the logarithm of 1+x without attempting to evaluate
-
-// the expression 1+x when x is very small.
-
-//
-
-// Now we have
-
-//
-
-// 1 - exp (x \* log1p (-a)).
-
-//
-
-// However, if a is very small then the call to exp() returns 1.0, and
-
-// the overall expression still evaluates to 0.0. We can avoid that
-
-// by replacing the call to exp() with a call to expm1():
-
-//
-
-// -expm1 (x \* log1p (-a))
-
-//
-
-// expm1(x) computes exp(x) - 1 in such a way that the result is
-accurate
-
-// even if x is very small.
-
-//
-
-assert (zb \> zf && z \>= zf && z \<= zb);
-
-a = max (0.0f, min (a, 1.0f));
-
-if (a == 1)
-
-{
-
-af = ab = 1;
-
-cf = cb = c;
-
+		if (a > numeric_limits\<float\>::min())
+		{
+			af = -expm1 (xf * log1p (-a));
+			cf = (af / a) * c;
+			ab = -expm1 (xb \* log1p (-a));
+			cb = (ab / a) \* c;
+		}
+		else
+		{
+			af = a \* xf;
+			cf = c \* xf;
+			ab = a \* xb;
+			cb = c \* xb;
+		}
+	}
 }
 
-else
+</code></pre>
 
-{
-
-float xf = (z - zf) / (zb - zf);
-
-float xb = (zb - z) / (zb - zf);
-
-if (a \> numeric\_limits\<float\>::min())
-
-{
-
-af = -expm1 (xf \* log1p (-a));
-
-cf = (af / a) \* c;
-
-ab = -expm1 (xb \* log1p (-a));
-
-cb = (ab / a) \* c;
-
-}
-
-else
-
-{
-
-af = a \* xf;
-
-cf = c \* xf;
-
-ab = a \* xb;
-
-cb = c \* xb;
-
-}
-
-}
-
-}
 
 Merging two Overlapping Samples
 -------------------------------
 
-\#include \<algorithm\>
-
-\#include \<limits\>
-
-\#include \<cmath\>
-
-\#include \<cassert\>
+<pre><code>
+#include &lt;algorithm&gt;
+#include &lt;limits&gt;
+#include &lt;cmath&gt;
+#include &lt;cassert&gt;
 
 using namespace std;
 
 void
-
 mergeOverlappingSamples
 
-(float a1, float c1, // Opacity and color of first sample
-
-float a2, float c2, // Opacity and color of second sample
-
-float& am, float& cm) // Opacity and color of merged sample
+	(float a1, float c1, // Opacity and color of first sample
+	float a2, float c2, // Opacity and color of second sample
+	float& am, float& cm) // Opacity and color of merged sample
 
 {
+	//
+	// This function merges two perfectly overlapping volume or point
+	// samples. Given the color and opacity of two samples, it returns
+	// the color and opacity of the merged sample.
+	//
+	// The code below is written to avoid very large rounding errors when
+	// the opacity of one or both samples is very small:
+	//
+	// * The merged opacity must not be computed as 1 - (1-a1) * (1-a2).
+	// If a1 and a2 are less than about half a floating-point epsilon,
+	// the expressions (1-a1) and (1-a2) evaluate to 1.0 exactly, and the
+	// merged opacity becomes 0.0. The error is amplified later in the
+	// calculation of the merged color.
+	//
+	// Changing the calculation of the merged opacity to a1 + a2 - a1*a2
+	// avoids the excessive rounding error.
+	//
+	// * For small x, the logarithm of 1+x is approximately equal to x,
+	// but log(1+x) returns 0 because 1+x evaluates to 1.0 exactly.
+	// This can lead to large errors in the calculation of the merged
+	// color if a1 or a2 is very small.
+	//
+	// The math library function log1p(x) returns the logarithm of
+	// 1+x, but without attempting to evaluate the expression 1+x
+	// when x is very small.
+	//
 
-//
+	a1 = max (0.0f, min (a1, 1.0f));
+	a2 = max (0.0f, min (a2, 1.0f));
 
-// This function merges two perfectly overlapping volume or point
+	am = a1 + a2 - a1 * a2;
 
-// samples. Given the color and opacity of two samples, it returns
+	if (a1 == 1 && a2 == 1)
+	{
+		cm = (c1 + c2) / 2;
+	}
+	else if (a1 == 1)
+	{
+		cm = c1;
+	}
+	else if (a2 == 1)
+	{
+		cm = c2;
+	}
+	else
+	{
+		static const float MAX = numeric\_limits\<float\>::max();
 
-// the color and opacity of the merged sample.
+		float u1 = -log1p (-a1);
+		float v1 = (u1 < a1 * MAX)? u1 / a1: 1;
 
-//
+		float u2 = -log1p (-a2);
+		float v2 = (u2 < a2 * MAX)? u2 / a2: 1;
 
-// The code below is written to avoid very large rounding errors when
+		float u = u1 + u2;
+		float w = (u > 1 || am < u * MAX)? am / u: 1;
 
-// the opacity of one or both samples is very small:
+		cm = (c1 * v1 + c2 * v2) \ w;
 
-//
-
-// \* The merged opacity must not be computed as 1 - (1-a1) \* (1-a2).
-
-// If a1 and a2 are less than about half a floating-point epsilon,
-
-// the expressions (1-a1) and (1-a2) evaluate to 1.0 exactly, and the
-
-// merged opacity becomes 0.0. The error is amplified later in the
-
-// calculation of the merged color.
-
-//
-
-// Changing the calculation of the merged opacity to a1 + a2 - a1\*a2
-
-// avoids the excessive rounding error.
-
-//
-
-// \* For small x, the logarithm of 1+x is approximately equal to x,
-
-// but log(1+x) returns 0 because 1+x evaluates to 1.0 exactly.
-
-// This can lead to large errors in the calculation of the merged
-
-// color if a1 or a2 is very small.
-
-//
-
-// The math library function log1p(x) returns the logarithm of
-
-// 1+x, but without attempting to evaluate the expression 1+x
-
-// when x is very small.
-
-//
-
-a1 = max (0.0f, min (a1, 1.0f));
-
-a2 = max (0.0f, min (a2, 1.0f));
-
-am = a1 + a2 - a1 \* a2;
-
-if (a1 == 1 && a2 == 1)
-
-{
-
-cm = (c1 + c2) / 2;
+	}
 
 }
-
-else if (a1 == 1)
-
-{
-
-cm = c1;
-
-}
-
-else if (a2 == 1)
-
-{
-
-cm = c2;
-
-}
-
-else
-
-{
-
-static const float MAX = numeric\_limits\<float\>::max();
-
-float u1 = -log1p (-a1);
-
-float v1 = (u1 \< a1 \* MAX)? u1 / a1: 1;
-
-float u2 = -log1p (-a2);
-
-float v2 = (u2 \< a2 \* MAX)? u2 / a2: 1;
-
-float u = u1 + u2;
-
-float w = (u \> 1 \|\| am \< u \* MAX)? am / u: 1;
-
-cm = (c1 \* v1 + c2 \* v2) \* w;
-
-}
-
-}
+</code></pre>
