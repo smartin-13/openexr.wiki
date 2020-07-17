@@ -477,27 +477,26 @@ can compute the opacity and color of the new sample as follows:
 
 where
 
-![matrix1](https://render.githubusercontent.com/render/math?math=u_%7Bk%7D%20%3D%20%7B%20%5Cbegin%7Bmatrix%7D%20%7B-%20log%7D%28%201%20-%20S_%7Bk%7D%28%20%5Calpha%20%29%20%29%2C%20%26%20S_%7Bk%7D%28%20%5Calpha%20%29%20%3E%200%20%5C%5C%200%2C%20%26%20S_%7Bk%7D%28%20%5Calpha%20%29%20%3D%200%20%5C%5C%20%5Cend%7Bmatrix%7D%20%7D)
+![u_{k} = { begin{matrix} {- log}( 1 - S_{k}( alpha ) ), & S_{k}( alpha ) > 0 0, & S_{k}( alpha ) = 0 end{matrix} }](https://render.githubusercontent.com/render/math?math=u_%7Bk%7D%20%3D%20%7B%20%5Cbegin%7Bmatrix%7D%20%7B-%20log%7D%28%201%20-%20S_%7Bk%7D%28%20%5Calpha%20%29%20%29%2C%20%26%20S_%7Bk%7D%28%20%5Calpha%20%29%20%3E%200%20%5C%5C%200%2C%20%26%20S_%7Bk%7D%28%20%5Calpha%20%29%20%3D%200%20%5C%5C%20%5Cend%7Bmatrix%7D%20%7D)
 
-![matrix2](https://render.githubusercontent.com/render/math?math=v_%7Bk%7D%20%3D%20%7B%5Cbegin%7Bmatrix%7D%20%5Cfrac%7Bu_%7Bk%7D%7D%7BS_%7Bk%7D%5C%28%20%5Calpha%20%29%7D%2C%20%26%20S_%7Bk%7D%28%20%5Calpha%20%29%20%3E%200%20%5C%5C%201%2C%20%26%20S_%7Bk%7D%28%20%5Calpha%20%29%20%3D%200%20%5Cend%7Bmatrix%7D%7D)
+![v_{k} = {begin{matrix} frac{u_{k}}{S_{k}\( alpha )}, & S_{k}( alpha ) > 0 1, & S_{k}( alpha ) = 0 \end{matrix}}](https://render.githubusercontent.com/render/math?math=v_%7Bk%7D%20%3D%20%7B%5Cbegin%7Bmatrix%7D%20%5Cfrac%7Bu_%7Bk%7D%7D%7BS_%7Bk%7D%5C%28%20%5Calpha%20%29%7D%2C%20%26%20S_%7Bk%7D%28%20%5Calpha%20%29%20%3E%200%20%5C%5C%201%2C%20%26%20S_%7Bk%7D%28%20%5Calpha%20%29%20%3D%200%20%5Cend%7Bmatrix%7D%7D)
 
 with *k = i* or *k = j*, and
 
-![w = {begin{matrix}
-frac{S_{i,new}( alpha )}{u_{i} + u_{j}}, & u_{i} + u_{j} neq 0 1, & u_{i} + u_{j} = 0 end{matrix}}](https://render.githubusercontent.com/render/math?math=w%20%3D%20%7B%5Cbegin%7Bmatrix%7D%20%5Cfrac%7BS_%7Bi%2Cnew%7D%28%20%5Calpha%20%29%7D%7Bu_%7Bi%7D%20%2B%20u_%7Bj%7D%7D%2C%20%26%20u_%7Bi%7D%20%2B%20u_%7Bj%7D%20%5Cneq%200%20%5C%5C%201%2C%20%26%20u_%7Bi%7D%20%2B%20u_%7Bj%7D%20%3D%200%20%5C%5C%20%5Cend%7Bmatrix%7D%7D)
+![w = {begin{matrix} frac{S_{i,new}( alpha )}{u_{i} + u_{j}}, & u_{i} + u_{j} neq 0 1, & u_{i} + u_{j} = 0 end{matrix}}](https://render.githubusercontent.com/render/math?math=w%20%3D%20%7B%5Cbegin%7Bmatrix%7D%20%5Cfrac%7BS_%7Bi%2Cnew%7D%28%20%5Calpha%20%29%7D%7Bu_%7Bi%7D%20%2B%20u_%7Bj%7D%7D%2C%20%26%20u_%7Bi%7D%20%2B%20u_%7Bj%7D%20%5Cneq%200%20%5C%5C%201%2C%20%26%20u_%7Bi%7D%20%2B%20u_%7Bj%7D%20%3D%200%20%5C%5C%20%5Cend%7Bmatrix%7D%7D)
 
 Evaluating the expressions above directly can lead to large rounding
 errors when the opacity of one or both of the input samples is very
-small. For C++ code that computes*\ S_{i,new}\left( \alpha \right)* and
-*S_{i,new}\left( c \right)* in a numerically robust way, see page 15 of
+small. For C++ code that computes ![S_{i,new}( alpha )](https://render.githubusercontent.com/render/math?math=S_%7Bi%2Cnew%7D%5C%28%20%5Calpha%20%29) and
+![S_{i,new}( c )](https://render.githubusercontent.com/render/math?math=S_%7Bi%2Cnew%7D%28%20c%20%29) in a numerically robust way, see page 15 of
 this document.
 
-For details on how the expressions for *S_{i,new}\left( \alpha \right)*
-and *S_{i,new}\left( c \right)*, can be derived, see Peter Hillman’s
+For details on how the expressions for ![S_{i,new}( alpha )](https://render.githubusercontent.com/render/math?math=S_%7Bi%2Cnew%7D%28%20%5Calpha%20%29)
+and ![S_{i,new}( c )](https://render.githubusercontent.com/render/math?math=S_%7Bi%2Cnew%7D%28%20c%20%29), can be derived, see Peter Hillman’s
 paper, “The Theory of OpenEXR Deep Samples”
 
-Note that the expressions for computing *S_{i,new}\left( \alpha \right)*
-and *S_{i,new}\left( c \right)* do not refer to depth at all. This
+Note that the expressions for computing ![S_{i,new}( alpha )](https://render.githubusercontent.com/render/math?math=S_%7Bi%2Cnew%7D%5C%28%20%5Calpha%20%29)
+and ![S_{i,new}( c )](https://render.githubusercontent.com/render/math?math=S_%7Bi%2Cnew%7D%28%20c%20%29) do not refer to depth at all. This
 allows us to reuse the same expressions for merging two perfectly
 overlapping (that is, coincident) point samples.
 
@@ -515,11 +514,11 @@ tidy in three steps:
 1.  Split partially overlapping samples: if there are indices *i* and
     *j* such sample *i* is either a point or a volume sample, sample *j*
     is a volume sample, and
-    *S_{j}\left( Z \right) < ![S_{i}( Z )](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20Z%20)) < S_{j}(ZBack)*, then
+    ![S_{j}( Z ) < S_{i}( Z ) < S_{j}(ZBack)](https://render.githubusercontent.com/render/math?math=S_%7Bj%7D%28%20Z%20%29%20%3C%20S_%7Bi%7D%28%20Z%20%29%20%3C%20S_%7Bj%7D%28ZBack%29), then
     split sample *j* at *![S_{i}( Z )](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20Z%20))* as shown on page 10 of
     this document. Otherwise, if there are indices *i* and *j* such that
     samples *i* and *j* are volume samples, and
-    *S_{j}\left( Z \right) < ![S_{i}( ZBack)](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20ZBack)) < S_{j}(ZBack)*,
+    ![S_{j}( Z ) < S_{i}( Z ) < S_{j}(ZBack)](https://render.githubusercontent.com/render/math?math=S_%7Bj%7D%28%20Z%20%29%20%3C%20S_%7Bi%7D%28%20Z%20%29%20%3C%20S_%7Bj%7D%28ZBack%29),
     then split sample *j* at *![S_{i}( ZBack)](https://render.githubusercontent.com/render/math?math=S_%7Bi%7D(%20ZBack))*. Repeat
     this until there are no more partially overlapping samples.
 
@@ -561,9 +560,10 @@ operation has two steps:
     result over sample *2*, and so on, until sample *n - 1* is reached.
 
 Note that this is equivalent to computing
-*A\left( max\left( S_{n - 1}\left( Z \right),S_{n - 1}\left( ZBack \right) \right) \right)*
+![A( max( S_{n - 1}( Z ),S_{n - 1}( ZBack ) ) )](https://render.githubusercontent.com/render/math?math=A%28%20max%28%20S_%7Bn%20-%201%7D%28%20Z%20%29%2CS_%7Bn%20-%201%7D%28%20ZBack%20%29%20%29%20%29)
 for each alpha channel and
-*C\left( max\left( S_{n - 1}\left( Z \right),S_{n - 1}\left( ZBack \right) \right) \right)*
+![C( max( S_{n - 1}( Z ),S_{n - 1}( ZBack ) ) )](https://render.githubusercontent.com/render/math?math=C%28%20max%28%20S_%7Bn%20-%201%7D%28%20Z%20%29%2CS_%7Bn%20-%201%7D%28%20ZBack%20%29%20%29%20%29)
+
 for each color or auxiliary channel.
 
 There is no single “correct” way to flatten the depth channels. The most
@@ -573,10 +573,10 @@ id="_Toc367720045" class="anchor"></span>
 
 -   Flatten the *Z* channel as if it was a color channel, using *A* as
     the associated alpha channel. For volume samples, replace *Z* with
-    the average of *Z* and *\text{ZBac}*k before flattening. Either
+    the average of *Z* and *ZBack* before flattening. Either
     discard the *ZBack* channel, or use the back of the last
     sample,
-    *max\left( S_{n - 1}\left( Z \right),S_{n - 1}\left( ZBack \right) \right)*,
+    ![max( S_{n - 1}( Z ),S_{n - 1}( ZBack ))](https://render.githubusercontent.com/render/math?math=max%28%20S_%7Bn%20-%201%7D%28%20Z%20%29%2CS_%7Bn%20-%201%7D%28%20ZBack%20%29%20%29),
     as the *ZBack* value for the flat image.
 
 -   Treating *A* as the alpha channel associated with *Z*, find the
@@ -617,7 +617,7 @@ absorb half of the light while a one-unit layer of a dense fog might
 absorb three quarters of the light, but the representation of a 60-unit
 layer as a volume sample is exactly the same for the light fog, the
 dense fog and a gray brick. For a sample that extends from *Z* to
-*ZBack*, the function *\alpha(z)* evaluates to 1.0 for any
+*ZBack*, the function ![alpha(z)](https://render.githubusercontent.com/render/math?math=%5Calpha%28z%29) evaluates to 1.0 for any
 *z > Z*. Any object within this layer would be completely hidden, no
 matter how close it was to the front of the layer.
 
