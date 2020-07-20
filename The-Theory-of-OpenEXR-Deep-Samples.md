@@ -41,25 +41,33 @@ light entering the object, the light leaving the object is given by
 
 ![o = t * i](https://render.githubusercontent.com/render/math?math=o%20%3D%20t%20%5Ccdot%20i)
 
-[[https://github.com/smartin-13/openexr/blob/master/docs/documentation/images/twosamples.pdf]]
 
-*Light passing through multiple objects from left to right. Each object
+<span name="figure-1">![arrows](https://github.com/smartin-13/openexr/blob/master/docs/documentation/images/twosamples.png)</span>
+
+*Figure 1: Light passing through multiple objects from left to right. Each object
 attenuates a fraction of the light*
 
-Where light passes through two objects, as in Figure [1](#fig:two), the
+
+Where light passes through two objects, as in Figure [1](#figure-1), the
 light is attenuated twice (the output from the first is fed into second)
 
-where and are the transmission of the individual samples. In general, if
+<span name="eqn-two">![o = t2 · (t1 · i) ](https://render.githubusercontent.com/render/math?math=o%20%3D%20t2%20%5Ccdot%20%28t1%20%5Ccdot%20i%29)</span>
+
+where *t<sub>2</sub>* and *t<sub>1</sub>* are the transmission of the individual samples. In general, if
 the transmission of all objects are the same, the light emerging from
 adjacent samples is given by the *Beer-Lambert* law:
 
-where is the total transmission. If is considered the *transmission per
-unit length* and the length, the equation is continuous, applying also
-for non-integer values of [^1].
+<span name="beer">![o = i * t^n](https://render.githubusercontent.com/render/math?math=o%20%3D%20i%20%5Ccdot%20t%5En)
+
+![T = frac{o}{i} = t^n](https://render.githubusercontent.com/render/math?math=T%20%3D%20%5Cfrac%7Bo%7D%7Bi%7D%20%3D%20t%5En)</span>
+
+
+where *T* is the total transmission. If *t* is considered the *transmission per
+unit length* and *n* the length, the equation is continuous, applying also
+for non-integer values of *n<sup>1</sup>*.
 
 An OpenEXR deep sample can then be modelled as an object of a specified
-length which absorbs light according to equation
-([\[eqn:beer\]](#eqn:beer)).
+length *n* which absorbs light according to equation [(2)](#beer).
 
 <span id="anchor"></span>Alpha vs Transparency
 ----------------------------------------------
