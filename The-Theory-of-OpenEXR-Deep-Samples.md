@@ -1,0 +1,336 @@
+The Theory of OpenEXR Deep Samples
+
+Peter Hillman  
+Weta Digital Ltd
+
+<span id="anchor"></span>Definitions
+====================================
+
+*r* ratio of length of original sample to a subsample: 0 &le; *r* &le; 1
+
+C<sub>i</sub>   Colour of sample *i*
+
+C&prime;<sub>i</sub>   Colour of a subsample of  *i*
+
+&alpha;<sub>i</sub>   alpha value of sample *i*
+
+&alpha;&prime;<sub>i</sub>   alpha value of a subsample of *i*
+
+*T*<sub>i</sub>   transparency/transmission of sample *i*; T<sub>a</sub> = 1 - &alpha;<sub>a</sub>
+
+*<b>c<sub>i</sub></b>* colour per unit length (‘instantaneous colour’) of *i*
+
+*t<sub>i</sub>*   transparency per unit length (‘intenstaneous transparency’) of *i*
+
+Subscripts <sub>a</sub> and <sub>b</sub> refer to the input samples; subscript <sub>c</sub> refers to the
+combined output sample
+
+<span id="anchor"></span>Sample model
+=====================================
+
+Many deep compositing operations require subdividing a sample into two
+subsamples, or else clipping a sample at a given point. When this
+happens, the alpha value of the subsample(s) must be recomputed, and the
+colour will also change. To derive an equation for computing the new
+alpha, the amount of light attenuated by each subsample must be
+considered.
+
+Light passing through a light absorbing object will by attenuated
+according to the *transparency* of the object. Thus, if is the amount of
+light entering the object, the light leaving the object is given by
+
+![o = t * i](https://render.githubusercontent.com/render/math?math=o%20%3D%20t%20%5Ccdot%20i)
+
+[[https://github.com/smartin-13/openexr/blob/master/docs/documentation/images/twosamples.pdf]]
+
+*Light passing through multiple objects from left to right. Each object
+attenuates a fraction of the light*
+
+Where light passes through two objects, as in Figure [1](#fig:two), the
+light is attenuated twice (the output from the first is fed into second)
+
+where and are the transmission of the individual samples. In general, if
+the transmission of all objects are the same, the light emerging from
+adjacent samples is given by the *Beer-Lambert* law:
+
+where is the total transmission. If is considered the *transmission per
+unit length* and the length, the equation is continuous, applying also
+for non-integer values of [^1].
+
+An OpenEXR deep sample can then be modelled as an object of a specified
+length which absorbs light according to equation
+([\[eqn:beer\]](#eqn:beer)).
+
+<span id="anchor"></span>Alpha vs Transparency
+----------------------------------------------
+
+OpenEXR images use alpha instead of transparency. : if (so ) then all
+light is absorbed; if (so ), then all light is transmitted and the
+material is transparent. Substituting into
+([\[eqn:absorb\]](#eqn:absorb)) and ([\[eqn:two\]](#eqn:two)) gives the
+*screen* compositing operation:
+
+where is the combined alpha value, and and are the alpha values of the
+two samples.
+
+Throughout this document, is preferred to where it gives simpler
+equations.
+
+<span id="anchor"></span>Computing 
+----------------------------------
+
+OpenEXR images samples store the of the entire sample. This gives us the
+total transmission of the sample, not the transmission per unit length .
+Rearranging ([\[eqn:beer\]](#eqn:beer)) gives
+
+<span id="anchor-1"></span>Sample properties
+--------------------------------------------
+
+The following are assumptions made by the formulas derived here:
+
+-   Samples have **constant optical density and colour**: if a sample
+    has length and a subsample of length is extracted from it, the RGBA
+    colour of the subsample will be the same regardless from where in
+    the sample it is extracted. In particular, if a sample is split into
+    subsamples of equal length, each subsample will have the same RGBA
+    colour.
+-   Sample attenuation is **non-scattering** and **pixel independent**:
+    light travelling through the sample is either absorbed or
+    transmitted; it is not reflected back down the sample or scattered
+    into neighbouring samples. Scattering causes point lights to appear
+    blurred when passing through fog, and also tends to make fog look
+    more optically dense than it really is, since detail is lost very
+    quickly, even though light is being transmitted. This effect is not
+    modelled with OpenEXR volumetric samples, and must be approximated
+    by including the scattered light within the volume or applied as a
+    post-process. Since the light attenuation profile throughout a pixel
+    will not follow the Beer-Lambert equation
+    ([\[eqn:beer\]](#eqn:beer)), extra samples must be used to model the
+    pixel.
+-   Sample behaviour is **unit** and **scale independent**: if a sample
+    is divided into subsamples of equal length, then scaling the depth
+    channels \$z\_\\textnormal{front}\$ and \$z\_\\textnormal{back}\$ of
+    the deep image will not change the colour of the samples. When
+    merging two deep images, prescaling the depth of each image by the
+    same amount then merging the images is identical to merging the
+    original images then scaling the depth of the result. This scaling
+    property allows any unit to be used to store depth, and the unit to
+    be changed by scaling the depth channels without modification of the
+    RGBA channels.
+-   Sample behaviour is **position independent**: moving a sample in
+    depth will not change the RGBA values obtained by subdividing it. If
+    a sample is units long and a subsample of units extracted from it,
+    the subsample will have the same RGBA values regardless of the
+    position in depth of the sample. Shifting two images by adding a
+    constant to the depth channels of each image then merging them is
+    identical to merging the original images then shifting the result.
+-   Sample splitting is **non-destructive**: using the equations derived
+    here, the samples of a pixel can be arbitrarily subdivided.
+    Recombining the subsamples with the *over* compositing operation
+    will yield the RGBA colour of the original sample (assuming
+    sufficient numerical precision).
+
+<span id="anchor-1"></span>Sample splitting
+===========================================
+
+<span id="anchor-1"></span>Alpha of a subsample
+-----------------------------------------------
+
+When a subsample of length is extracted from an original sample of
+length , the alpha value for subsample must be computed.
+
+The total transmission . Substituting for computed for the entire sample
+length using ([\[eqn:t\]](#eqn:t)) gives:
+
+Here, refers to the *length* of the original sample, but samples are
+specified in OpenEXR with a front and back depth. Thus, if a sample with
+front and back depths \$z\_\\textnormal{front}\$ and
+\$z\_\\textnormal{back}\$ is split at point in space, the transmission
+of the front subsample is given by
+
+\$\$\\begin{aligned} T'&=T\^\\frac{z-z\_\\textnormal
+{front}}{z\_\\textnormal {back} - z\_\\textnormal {front}}\\\\
+\\alpha'&=1-\\left(1-\\alpha\\right)\^\\frac{z-z\_\\textnormal{front}}{z\_\\textnormal
+{back} - z\_\\textnormal{front}}\\end{aligned}\$\$
+
+Since \$({z-z\_\\textnormal{front}})/({z\_\\textnormal{back} -
+z\_\\textnormal{front}})\$ is the *ratio of the original sample length
+to the extracted sample length*, we can substitute this ratio for for
+the remainder. This is equivalent to considering subdivision of a sample
+of unit length.
+
+<span id="anchor-1"></span>Colour of a subsample
+------------------------------------------------
+
+A sample with RGB information is modelled as a cylinder. The alpha
+channel(s) of the sample are represented by some non-scattering,
+absorbent material within it, which attenuates the light passing through
+the sample. The colour channel(s) of the sample is represented by
+infinitely many light sources, which emit coloured light (but don’t
+absorb anything), with identical intensities , evenly spaced through the
+sample, as shown in Figure [2](#fig:sample).
+
+*Model for a sample with colour and alpha. The grey box is light
+absorbent material with transparency ; the red dots are light sources
+each of which has colour .*
+
+A light source at distance into the sample will be attenuated by the
+amount of absorber between it and the front of the sample. According to
+Beer-Lambert, the total transmission of that part of the sample is given
+by
+
+The light which reaches the front of the sample from the individual
+light source at distance is . If there were an finite number sources,
+the total light reaching the front of the sample would be:
+
+where is the position of light , equal to . As tends to infinity, this
+becomes
+
+\$\$\\begin{aligned} \\mathbf{C} &= \\int\_0\^1\\mathbf{c}{T}\^x
+\\mathop{}\\!\\textnormal{d}x\\\\ &=\\left.\\frac{\\mathbf
+{c}{T}\^x}{\\log(T)}\\right\|\_{x=0}\^{x=1} \\nonumber\\\\
+&=\\frac{\\mathbf{c}(T-1)}{\\log(T)}
+\\label{eqn:solve}\\end{aligned}\$\$
+
+The value is the sample’s RGB value, as stored in the OpenEXR image.
+Rearranging ([\[eqn:solve\]](#eqn:solve)) gives us the colour of each
+light (or perhaps the ‘instantaneous colour’ of the sample)
+
+If the entire sample is reduced to a subsample length , only a
+subsection of lights are included, and we must compute the new RGB
+colour for the subsample. Hence:
+
+\$\$\\begin{aligned} \\mathbf{C'} &= \\int\_0\^{r}\\mathbf{c}{T}\^x
+\\mathop{}\\!\\textnormal{d}x \\\\
+&=\\frac{\\mathbf{c}(T\^{r}-1)}{\\log(T)}%
+\\label{eqn:reduced}\\end{aligned}\$\$
+
+Substituting for from ([\[eqn:little\]](#eqn:little)) gives
+
+Noting that and and multiplying top and bottom by gives:
+
+This is exactly equivalent to **unpremultiplying** the colour by the
+original alpha value, computing the new alpha value, and
+**premultiplying** by the new value.
+
+<span id="anchor-1"></span>Splitting transparent samples
+--------------------------------------------------------
+
+When (or alternatively, ), equation
+([\[eqn:splitcolour\]](#eqn:splitcolour)) requires a division by zero. A
+special case is derived for . The sample model of
+Figure [2](#fig:sample) with the colour provided by many light sources
+still applies, but there is no attenuation. Therefore, each light
+contributes equally to the observed colour . The ‘instantaneous’ colour
+equals the final colour, (assuming sample length is normalised to 1)
+
+\$\$\\begin{aligned} \\mathbf{C}&=\\int\_0\^1 \\mathbf{c}
+\\mathop{}\\!\\textnormal{d}x\\\\ \\mathbf{C}&=\\mathbf{c}
+\\label{eqn:transparent}\\end{aligned}\$\$
+
+A subsection of length is given by
+
+\$\$\\begin{aligned} \\mathbf{C'}&=\\int\_0\^r \\mathbf{c}
+\\mathop{}\\!\\textnormal{d}x \\nonumber \\\\
+\\mathbf{C'}&=r\\mathbf{C}\\end{aligned}\$\$
+
+That is, if , then scaling a sample’s length by scales the colour by the
+same amount.
+
+<span id="anchor-1"></span>Sample merging
+=========================================
+
+Now, consider combining two samples and together. This operation is
+required when “tidying” a deep sample list, which is essential before
+flattening a deep image into a regular one. We assume that
+\$z\_{\\textnormal{front}\_a}=z\_{\\textnormal{front}\_b}\$ and
+\$z\_{\\textnormal{back}\_a}=z\_{\\textnormal{back}\_b}\$ so the lengths
+of each sample are the same, and they fully overlap in space. If this is
+not the case, the samples should be subdivided and those subsamples
+merged separately as described in the document “Interpreting OpenEXR
+Deep Samples”
+
+Again, the sample model from Figure [2](#fig:sample) is used. However,
+at each location, there are now two light sources, and , and the light
+is attenuated by both and . We can treat this as being attenuated first
+by , then by , so the total light reaching the end of the sample is:
+
+By substitution into ([\[eqn:solve\]](#eqn:solve)) and then substituting
+for and from ([\[eqn:little\]](#eqn:little)) gives
+
+Multiplying both parts of the top line by -1 gives
+
+Note that the combined transmission is given by , implying that the
+combined alpha follows the screen equation
+([\[eqn:screen\]](#eqn:screen)). Substituting into both top and bottom
+of ([\[eqn:long\]](#eqn:long)) gives the formula for final colour:
+
+This is the **premultiplied** combined colour. For the unpremultiplied
+colour, the term can be omitted. This gives the transmission weighted
+average of the unpremultiplied input colours.
+
+<span id="anchor-1"></span>Merging when one sample is transparent
+-----------------------------------------------------------------
+
+Now suppose one of the samples (say, ) has no alpha, so and . From
+([\[eqn:transparent\]](#eqn:transparent)), . The combined colour is
+attenuated according to , the transmission of alone, and the combined
+colour is given by:
+
+and substituting into ([\[eqn:solve\]](#eqn:solve)) gives:
+
+<span id="anchor-1"></span>Merging two transparent samples
+----------------------------------------------------------
+
+Where both samples are transparent, the colours simply add together:
+
+<span id="anchor-1"></span>Merging solid samples
+------------------------------------------------
+
+For numerical stability, we must give a sensible value for when .
+Equation ([\[eqn:combine\]](#eqn:combine)) is undefined, since . We
+follow the initial model of light sources in an absorbing material, but
+now the absorbing material absorbs all light. Thus, we must be observing
+only its closest light source (that at ) in the solid sample: the sample
+will absorb light from its other sources. Thus, we can treat as an
+infinitely thin ‘discrete’ sample at the front of the sample, which will
+block all light behind it; we can simply composite over . Therefore, if
+and , the total observed colour will be . Transposing and gives if
+
+Following the definitions above, when and , then . However, for
+stability, it makes sense to define
+
+This approach gives more stable results when there is random sampling
+error in the depth channel. Assume that the front depth of sample
+differs by some small amount from that of , so that . Only the front
+sample will be visible: if , then ; if , then . Setting when gives an
+image which is (potentially) twice as bright. If is random noise due to
+sampling, we will get a random pattern of bright pixels whenever . Using
+the mean colour seems a safer option. However, this is *not*
+associative: when combining three solid samples , and does not give the
+same result as combining first and , then combining the result with .
+
+<span id="anchor-1"></span>Summary
+==================================
+
+To **clip a sample** covering range \$z\_\\textnormal{front}\$ —
+\$z\_\\textnormal{back}\$ into a subsample \$z\_\\textnormal{front}\$ —
+, or **extract a subsample** of length from a sample of length :
+
+\$\$\\begin{aligned}
+r&=\\frac{z-z\_\\textnormal{front}}{z\_\\textnormal{back}-z\_\\textnormal{front}}
+= \\frac{l'}{l}\\\\ \\alpha' &= 1-(1-\\alpha)\^r\\\\ \\mathbf{C'} &=
+\\begin{cases} r\\mathbf{C},& \\text{ if } \\alpha=0\\\\
+\\mathbf{C}\\frac{\\alpha'}{\\alpha},& \\text{ otherwise}
+\\end{cases}\\end{aligned}\$\$
+
+where and are the alpha values of the original sample and the subsample
+respectively, and and are the colours of the original sample and the
+subsample respectively
+
+To **merge two samples** and into a combined sample :
+
+[^1]: Various forms of the Beer-Lambert law exist, using different
+    constants. For example, , where and are the molar absorptivity and
+    concentration respectively. This is equivalent to
+    ([\[eqn:beer\]](#eqn:beer)) if and
