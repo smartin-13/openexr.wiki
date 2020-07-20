@@ -39,7 +39,7 @@ Light passing through a light absorbing object will by attenuated
 according to the *transparency* of the object. Thus, if is the amount of
 light entering the object, the light leaving the object is given by
 
-![o = t * i](https://render.githubusercontent.com/render/math?math=o%20%3D%20t%20%5Ccdot%20i)
+<span name="eqn-absorb">![o = t * i](https://render.githubusercontent.com/render/math?math=o%20%3D%20t%20%5Ccdot%20i)</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(1)
 
 
 <span name="figure-1">![arrows](https://github.com/smartin-13/openexr/blob/master/docs/documentation/images/twosamples.png)</span>
@@ -51,15 +51,15 @@ attenuates a fraction of the light*
 Where light passes through two objects, as in Figure [1](#figure-1), the
 light is attenuated twice (the output from the first is fed into second)
 
-<span name="eqn-two">![o = t2 · (t1 · i) ](https://render.githubusercontent.com/render/math?math=o%20%3D%20t2%20%5Ccdot%20%28t1%20%5Ccdot%20i%29)</span>
+<span name="eqn-two">![o = t2 · (t1 · i) ](https://render.githubusercontent.com/render/math?math=o%20%3D%20t2%20%5Ccdot%20%28t1%20%5Ccdot%20i%29)</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(2)
 
 where *t<sub>2</sub>* and *t<sub>1</sub>* are the transmission of the individual samples. In general, if
 the transmission of all objects are the same, the light emerging from
 adjacent samples is given by the *Beer-Lambert* law:
 
-<span name="beer">![o = i * t^n](https://render.githubusercontent.com/render/math?math=o%20%3D%20i%20%5Ccdot%20t%5En)
+<span name="beer">![o = i * t^n](https://render.githubusercontent.com/render/math?math=o%20%3D%20i%20%5Ccdot%20t%5En)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(3)
 
-![T = frac{o}{i} = t^n](https://render.githubusercontent.com/render/math?math=T%20%3D%20%5Cfrac%7Bo%7D%7Bi%7D%20%3D%20t%5En)</span>
+![T = frac{o}{i} = t^n](https://render.githubusercontent.com/render/math?math=T%20%3D%20%5Cfrac%7Bo%7D%7Bi%7D%20%3D%20t%5En)</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(4)
 
 
 where *T* is the total transmission. If *t* is considered the *transmission per
@@ -67,21 +67,25 @@ unit length* and *n* the length, the equation is continuous, applying also
 for non-integer values of *n<sup>1</sup>*.
 
 An OpenEXR deep sample can then be modelled as an object of a specified
-length *n* which absorbs light according to equation [(2)](#beer).
+length *n* which absorbs light according to equation [(3)](#beer).
 
 <span id="anchor"></span>Alpha vs Transparency
 ----------------------------------------------
 
-OpenEXR images use alpha instead of transparency. : if (so ) then all
-light is absorbed; if (so ), then all light is transmitted and the
-material is transparent. Substituting into
-([\[eqn:absorb\]](#eqn:absorb)) and ([\[eqn:two\]](#eqn:two)) gives the
+OpenEXR images use alpha instead of transparency. ![T = 1 -  alpha : if alpha  = 1 (so T = 0)](https://render.githubusercontent.com/render/math?math=T%20%3D%201%20-%20%5C%20%5Calpha%20%3A%20if%20%5C%20%5Calpha%20%3D%201)
+ : if (so ![T](https://render.githubusercontent.com/render/math?math=T%20) = 0) then all
+light is absorbed; if &alpha; = 0 (so ![T](https://render.githubusercontent.com/render/math?math=T%20) = 0 = 1 ), then all light is transmitted and the
+material is transparent. Substituting ![T](https://render.githubusercontent.com/render/math?math=T%20) = 0 into
+[(1)](#eqn-absorb) and [(2)](#eqn-two) gives the
 *screen* compositing operation:
 
-where is the combined alpha value, and and are the alpha values of the
+![alpha_{c} = 1 -(1 - alpha_{1})(1 - alpha_{2})](https://render.githubusercontent.com/render/math?math=%5Calpha_%7Bc%7D%20%3D%201%20-%281%20-%20%5Calpha_%7B1%7D%29%281%20-%20%5Calpha_%7B2%7D%29)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(5)
+
+
+where &alpha;<sub>c</sub> is the combined alpha value, and &alpha;<sub>1</sub> and &alpha;<sub>2</sub> are the alpha values of the
 two samples.
 
-Throughout this document, is preferred to where it gives simpler
+Throughout this document, ![T](https://render.githubusercontent.com/render/math?math=T%20) is preferred to &alpha; where it gives simpler
 equations.
 
 <span id="anchor"></span>Computing 
@@ -89,7 +93,10 @@ equations.
 
 OpenEXR images samples store the of the entire sample. This gives us the
 total transmission of the sample, not the transmission per unit length .
-Rearranging ([\[eqn:beer\]](#eqn:beer)) gives
+Rearranging [(3)(4)](#beer) gives
+
+![t = T^{tfrac{1}{n}}](https://render.githubusercontent.com/render/math?math=t%20%3D%20T%5E%7B%5Ctfrac%7B1%7D%7Bn%7D%7D)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(6)
+
 
 <span id="anchor-1"></span>Sample properties
 --------------------------------------------
@@ -97,9 +104,9 @@ Rearranging ([\[eqn:beer\]](#eqn:beer)) gives
 The following are assumptions made by the formulas derived here:
 
 -   Samples have **constant optical density and colour**: if a sample
-    has length and a subsample of length is extracted from it, the RGBA
+    has length *n* and a subsample of length n&prime; is extracted from it, the RGBA
     colour of the subsample will be the same regardless from where in
-    the sample it is extracted. In particular, if a sample is split into
+    the sample it is extracted. In particular, if a sample is split into *k*
     subsamples of equal length, each subsample will have the same RGBA
     colour.
 -   Sample attenuation is **non-scattering** and **pixel independent**:
@@ -113,11 +120,11 @@ The following are assumptions made by the formulas derived here:
     by including the scattered light within the volume or applied as a
     post-process. Since the light attenuation profile throughout a pixel
     will not follow the Beer-Lambert equation
-    ([\[eqn:beer\]](#eqn:beer)), extra samples must be used to model the
+    [(3)(4)](#beer), extra samples must be used to model the
     pixel.
 -   Sample behaviour is **unit** and **scale independent**: if a sample
-    is divided into subsamples of equal length, then scaling the depth
-    channels \$z\_\\textnormal{front}\$ and \$z\_\\textnormal{back}\$ of
+    is divided into *k* subsamples of equal length, then scaling the depth
+    channels *z*<sub>front</sub> and *z*<sub>back</sub> of
     the deep image will not change the colour of the samples. When
     merging two deep images, prescaling the depth of each image by the
     same amount then merging the images is identical to merging the
@@ -127,10 +134,10 @@ The following are assumptions made by the formulas derived here:
     RGBA channels.
 -   Sample behaviour is **position independent**: moving a sample in
     depth will not change the RGBA values obtained by subdividing it. If
-    a sample is units long and a subsample of units extracted from it,
+    a sample is *10* units long and a subsample of *2* units extracted from it,
     the subsample will have the same RGBA values regardless of the
     position in depth of the sample. Shifting two images by adding a
-    constant to the depth channels of each image then merging them is
+    constant *c* to the depth channels of each image then merging them is
     identical to merging the original images then shifting the result.
 -   Sample splitting is **non-destructive**: using the equations derived
     here, the samples of a pixel can be arbitrarily subdivided.
