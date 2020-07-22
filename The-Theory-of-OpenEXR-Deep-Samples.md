@@ -95,7 +95,7 @@ OpenEXR images samples store the of the entire sample. This gives us the
 total transmission of the sample, not the transmission per unit length .
 Rearranging [(3)(4)](#beer) gives
 
-![t = T^{tfrac{1}{n}}](https://render.githubusercontent.com/render/math?math=t%20%3D%20T%5E%7B%5Ctfrac%7B1%7D%7Bn%7D%7D)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(6)
+<span name="eqn-t">![t = T^{tfrac{1}{n}}](https://render.githubusercontent.com/render/math?math=t%20%3D%20T%5E%7B%5Ctfrac%7B1%7D%7Bn%7D%7D)</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(6)
 
 
 <span id="anchor-1"></span>Sample properties
@@ -151,26 +151,30 @@ The following are assumptions made by the formulas derived here:
 <span id="anchor-1"></span>Alpha of a subsample
 -----------------------------------------------
 
-When a subsample of length is extracted from an original sample of
-length , the alpha value for subsample must be computed.
+When a subsample of length n&prime; is extracted from an original sample of
+length *n*, the alpha value &alpha;&prime; for subsample must be computed.
 
-The total transmission . Substituting for computed for the entire sample
-length using ([\[eqn:t\]](#eqn:t)) gives:
+The total transmission ![T^0 = t^{n'}](https://render.githubusercontent.com/render/math?math=T%5E%7B%27%7D%20%3D%20t%5E%7Bn%27%7D). Substituting for computed for the entire sample length using [(6)](#eqn-t) gives:
 
-Here, refers to the *length* of the original sample, but samples are
-specified in OpenEXR with a front and back depth. Thus, if a sample with
-front and back depths \$z\_\\textnormal{front}\$ and
-\$z\_\\textnormal{back}\$ is split at point in space, the transmission
-of the front subsample is given by
+![t{'} = (T^tfrac{1}{n})^{n'}](https://render.githubusercontent.com/render/math?math=T%7B%27%7D%20%3D%20%28T%5E%5Cfrac%7B1%7D%7Bn%7D%29%5E%7Bn%27%7D)
 
-\$\$\\begin{aligned} T'&=T\^\\frac{z-z\_\\textnormal
-{front}}{z\_\\textnormal {back} - z\_\\textnormal {front}}\\\\
-\\alpha'&=1-\\left(1-\\alpha\\right)\^\\frac{z-z\_\\textnormal{front}}{z\_\\textnormal
-{back} - z\_\\textnormal{front}}\\end{aligned}\$\$
+![t{'} = (T^tfrac{n'}{n})](https://render.githubusercontent.com/render/math?math=T%7B%27%7D%20%3D%20T%5E%5Cfrac%7Bn%27%7D%7Bn%7D)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(7)
 
-Since \$({z-z\_\\textnormal{front}})/({z\_\\textnormal{back} -
-z\_\\textnormal{front}})\$ is the *ratio of the original sample length
-to the extracted sample length*, we can substitute this ratio for for
+
+Here, *n* refers to the *length* of the original sample, but samples are
+specified in OpenEXR with a front and back depth. Thus, if a sample *T* with
+front and back depths*zfront* and *zback* is split at point in space, the transmission
+T&prime; of the front subsample is given by
+
+![T{'} =T^frac{z-zfront}{zback-zfront}](https://render.githubusercontent.com/render/math?math=T%7B%27%7D%20%3DT%5E%5Cfrac%7Bz-zfront%7D%7Bzback-zfront%7D)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(8)
+
+![alpha{'} =1 - (1 - alpha)^\frac{z-zfront}{zback-zfront}](https://render.githubusercontent.com/render/math?math=%5Calpha%7B%27%7D%20%3D1%20-%20%281%20-%20%5Calpha%29%5E%5Cfrac%7Bz-zfront%7D%7Bzback-zfront%7D)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(9)
+
+
+
+Since (*z* - *zfront*)/(*zback*-*zfront*) is the *ratio of the original sample length
+to the extracted sample length*, we can substitute this ratio for *r* for
 the remainder. This is equivalent to considering subdivision of a sample
 of unit length.
 
