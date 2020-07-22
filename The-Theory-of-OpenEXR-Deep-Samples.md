@@ -172,8 +172,8 @@ T&prime; of the front subsample is given by
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(9)
 
 
-
-Since (*z* - *zfront*)/(*zback*-*zfront*) is the *ratio of the original sample length
+Since ![(z - zfront)/(zback - zfront)](https://render.githubusercontent.com/render/math?math=%28z%20-%20zfront%29/%28zback%20-%20zfront%29)
+ is the *ratio of the original sample length
 to the extracted sample length*, we can substitute this ratio for *r* for
 the remainder. This is equivalent to considering subdivision of a sample
 of unit length.
@@ -186,30 +186,36 @@ channel(s) of the sample are represented by some non-scattering,
 absorbent material within it, which attenuates the light passing through
 the sample. The colour channel(s) of the sample is represented by
 infinitely many light sources, which emit coloured light (but don’t
-absorb anything), with identical intensities , evenly spaced through the
-sample, as shown in Figure [2](#fig:sample).
+absorb anything), with identical intensities **c** , evenly spaced through the
+sample, as shown in Figure [(2)](#figure-2).
 
-*Model for a sample with colour and alpha. The grey box is light
-absorbent material with transparency ; the red dots are light sources
-each of which has colour .*
 
 A light source at distance into the sample will be attenuated by the
 amount of absorber between it and the front of the sample. According to
-Beer-Lambert, the total transmission of that part of the sample is given
+Beer-Lambert, the total transmission of that part of the sample *t* is given
 by
 
-The light which reaches the front of the sample from the individual
-light source at distance is . If there were an finite number sources,
-the total light reaching the front of the sample would be:
+![t' = T^x](https://render.githubusercontent.com/render/math?math=t%27%20%3D%20T%5Ex)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(10)
 
-where is the position of light , equal to . As tends to infinity, this
+![alpha' = 1 = (1 - alpha)^x](https://render.githubusercontent.com/render/math?math=%5Calpha%27%20%3D%201%20%3D%20%281%20-%20%5Calpha%29%5Ex)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(11)
+
+The light which reaches the front of the sample from the individual
+light source at distance *x* is **c***T*<sup>x</sup>. If there were an finite number *N* sources, the total light reaching the front of the sample would be:
+
+<span name="eqn-12">![arrows](https://github.com/smartin-13/openexr/blob/master/docs/documentation/images/deepPixels_eqn12.gif)</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(12)
+
+<span name="figure-2">![arrows](https://github.com/smartin-13/openexr/blob/master/docs/documentation/images/drawing.png)</span> 
+
+**Figure 2:** Model for a sample with colour and alpha. The grey box is light
+absorbent material with transparency *t*; the red dots are light sources
+each of which has colour.
+
+where *k/N* is the position of light , equal to . As tends to infinity, this
 becomes
 
-\$\$\\begin{aligned} \\mathbf{C} &= \\int\_0\^1\\mathbf{c}{T}\^x
-\\mathop{}\\!\\textnormal{d}x\\\\ &=\\left.\\frac{\\mathbf
-{c}{T}\^x}{\\log(T)}\\right\|\_{x=0}\^{x=1} \\nonumber\\\\
-&=\\frac{\\mathbf{c}(T-1)}{\\log(T)}
-\\label{eqn:solve}\\end{aligned}\$\$
+
 
 The value is the sample’s RGB value, as stored in the OpenEXR image.
 Rearranging ([\[eqn:solve\]](#eqn:solve)) gives us the colour of each
