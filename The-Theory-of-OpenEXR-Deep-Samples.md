@@ -212,23 +212,22 @@ light source at distance *x* is **c***T*<sup>x</sup>. If there were an finite nu
 absorbent material with transparency *t*; the red dots are light sources
 each of which has colour.
 
-where *k/N* is the position of light , equal to . As tends to infinity, this
-becomes
+where *k/N* is the position of light *k*, equal to *x*. As *N* tends to infinity, this becomes
 
+<span name="eqn-solve">![eqn 13 and 14](https://github.com/smartin-13/openexr/blob/master/docs/documentation/images/deepPixels_eqn13_14.png)</span>
 
+The value **C** is the sample’s RGB value, as stored in the OpenEXR image.
+Rearranging ([\[eqn:solve\]](#eqn-solve)) gives us the colour of each
+light (or perhaps the ‘instantaneous colour’ of the sample) 
 
-The value is the sample’s RGB value, as stored in the OpenEXR image.
-Rearranging ([\[eqn:solve\]](#eqn:solve)) gives us the colour of each
-light (or perhaps the ‘instantaneous colour’ of the sample)
+![\mathbf{c} = \frac{\mathbf{C}\log(T)}{T-1} ](https://render.githubusercontent.com/render/math?math=%5Cmathbf%7Bc%7D%20%3D%20%5Cfrac%7B%5Cmathbf%7BC%7D%5Clog%28T%29%7D%7BT-1%7D)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(15)
 
-If the entire sample is reduced to a subsample length , only a
+If the entire sample is reduced to a subsample length *r* , only a
 subsection of lights are included, and we must compute the new RGB
-colour for the subsample. Hence:
+colour **C**&prime; for the subsample. Hence:
 
-\$\$\\begin{aligned} \\mathbf{C'} &= \\int\_0\^{r}\\mathbf{c}{T}\^x
-\\mathop{}\\!\\textnormal{d}x \\\\
-&=\\frac{\\mathbf{c}(T\^{r}-1)}{\\log(T)}%
-\\label{eqn:reduced}\\end{aligned}\$\$
+<span name="eqn-solve">![\mathbf{C'} = \int_0^{r}\mathbf{c}{T}^xdx = \frac{\mathbf{c}(T^{r}-1)}{\log(T)}](https://github.com/smartin-13/openexr/blob/master/docs/documentation/images/deepPixels_eqn-reduced.png)</span>
+
 
 Substituting for from ([\[eqn:little\]](#eqn:little)) gives
 
