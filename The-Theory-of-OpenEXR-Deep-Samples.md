@@ -286,24 +286,24 @@ at each location, there are now two light sources, **c<sub>a</sub>** and **c<sub
 is attenuated by both **t<sub>a</sub>** and **t<sub>b</sub>** . We can treat this as being attenuated first
 by **t<sub>b</sub>**, then by **t<sub>a</sub>**, so the total light reaching the end of the sample is:
 
-![\mathbf{c_c}=(\mathbf{c_a}+\mathbf{c_b})(T_{a}T_b)^{x}](https://render.githubusercontent.com/render/math?math=%5Cmathbf%7Bc_c%7D%3D%28%5Cmathbf%7Bc_a%7D&plus;%5Cmathbf%7Bc_b%7D%29%28T_%7Ba%7DT_b%29%5E%7Bx%7D)
+![\mathbf{c_c}=(\mathbf{c_a}+\mathbf{c_b})(T_{a}T_b)^{x}](https://render.githubusercontent.com/render/math?math=%5Cmathbf%7Bc_c%7D%3D%28%5Cmathbf%7Bc_a%7D%2B%5Cmathbf%7Bc_b%7D%29%28T_%7Ba%7DT_b%29%5E%7Bx%7D)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(20)
 
 By substitution into ([\[eqn:solve\]](#eqn-solve)) and then substituting
 for **c<sub>a</sub>** and **c<sub>b</sub>** from ([\[eqn:little\]](#eqn-little)) gives
 
-![\begin{align*}\mathbf{C_c}&=\frac{(\mathbf{c_a}+\mathbf{c_b})(T_aT_b-1)}{\log(T_aT_b)}\\ \mathbf{C_c}&=\frac{\left(\frac{\mathbf{C_a}\log(T_a)}{T_a-1} + \frac{\mathbf{C_b}\log(T_b)}{T_b-1}\right)\left(T_aT_b-1\right)}{\log(T_aT_b)}\\ \mathbf{C_c}&=\frac{\left(\frac{\mathbf{C_a}\log(1-\alpha_a)}{-\alpha_a} + \frac{\mathbf{C_b}\log(1-\alpha_b)}{-\alpha_b}\right)\left((1-\alpha_a)(1-\alpha_b)-1\right)}{\log\left((1-\alpha_a)(1-\alpha_b)\right)}\\ \end{align*}](https://render.githubusercontent.com/render/math?math=%5Cbegin%7Balign*%7D%20%5Cmathbf%7BC_c%7D%26%3D%5Cfrac%7B%28%5Cmathbf%7Bc_a%7D&plus;%5Cmathbf%7Bc_b%7D%29%28T_aT_b-01%29%7D%7B%5Clog%28T_aT_b%29%7D%5C%5C%20%5Cmathbf%7BC_c%7D%26%3D%5Cfrac%7B%5Cleft%28%5Cfrac%7B%5Cmathbf%7BC_a%7D%5Clog%28T_a%29%7D%7BT_a-1%7D%20&plus;%20%5Cfrac%7B%5Cmathbf%7BC_b%7D%5Clog%28T_b%29%7D%7BT_b-1%7D%5Cright%29%5Cleft%28T_aT_b-1%5Cright%29%7D%7B%5Clog%28T_aT_b%29%7D%5C%5C%20%5Cmathbf%7BC_c%7D%26%3D%5Cfrac%7B%5Cleft%28%5Cfrac%7B%5Cmathbf%7BC_a%7D%5Clog%281-%5Calpha_a%29%7D%7B-%5Calpha_a%7D%20&plus;%20%5Cfrac%7B%5Cmathbf%7BC_b%7D%5Clog%281-%5Calpha_b%29%7D%7B-%5Calpha_b%7D%5Cright%29%5Cleft%28%281-%5Calpha_a%29%281-%5Calpha_b%29-1%5Cright%29%7D%7B%20%5Clog%5Cleft%28%281-%5Calpha_a%29%281-%5Calpha_b%29%5Cright%29%7D%5C%5C%20%5Cend%7Balign*%7D)
+![\begin{align*}\mathbf{C_c}&=\frac{(\mathbf{c_a}+\mathbf{c_b})(T_aT_b-1)}{\log(T_aT_b)}\\ \mathbf{C_c}&=\frac{\left(\frac{\mathbf{C_a}\log(T_a)}{T_a-1} + \frac{\mathbf{C_b}\log(T_b)}{T_b-1}\right)\left(T_aT_b-1\right)}{\log(T_aT_b)}\\ \mathbf{C_c}&=\frac{\left(\frac{\mathbf{C_a}\log(1-\alpha_a)}{-\alpha_a} + \frac{\mathbf{C_b}\log(1-\alpha_b)}{-\alpha_b}\right)\left((1-\alpha_a)(1-\alpha_b)-1\right)}{\log\left((1-\alpha_a)(1-\alpha_b)\right)}\\ \end{align*}](https://render.githubusercontent.com/render/math?math=%5Cbegin%7Balign*%7D%20%5Cmathbf%7BC_c%7D%26%3D%5Cfrac%7B%28%5Cmathbf%7Bc_a%7D%2B%5Cmathbf%7Bc_b%7D%29%28T_aT_b-01%29%7D%7B%5Clog%28T_aT_b%29%7D%5C%5C%20%5Cmathbf%7BC_c%7D%26%3D%5Cfrac%7B%5Cleft%28%5Cfrac%7B%5Cmathbf%7BC_a%7D%5Clog%28T_a%29%7D%7BT_a-1%7D%20%2B%20%5Cfrac%7B%5Cmathbf%7BC_b%7D%5Clog%28T_b%29%7D%7BT_b-1%7D%5Cright%29%5Cleft%28T_aT_b-1%5Cright%29%7D%7B%5Clog%28T_aT_b%29%7D%5C%5C%20%5Cmathbf%7BC_c%7D%26%3D%5Cfrac%7B%5Cleft%28%5Cfrac%7B%5Cmathbf%7BC_a%7D%5Clog%281-%5Calpha_a%29%7D%7B-%5Calpha_a%7D%20%2B%20%5Cfrac%7B%5Cmathbf%7BC_b%7D%5Clog%281-%5Calpha_b%29%7D%7B-%5Calpha_b%7D%5Cright%29%5Cleft%28%281-%5Calpha_a%29%281-%5Calpha_b%29-1%5Cright%29%7D%7B%20%5Clog%5Cleft%28%281-%5Calpha_a%29%281-%5Calpha_b%29%5Cright%29%7D%5C%5C%20%5Cend%7Balign*%7D)
 
 Multiplying both parts of the top line by -1 gives
 
-<span name="eqn-long">![\mathbf{C_c}=\frac{\left(\frac{\mathbf{C_a}\log(1-\alpha_a)}{\alpha_a}+\frac{\mathbf{C_b}\log(1-\alpha_b)}{\alpha_b}\right)\left(1-(1-\alpha_a)(1-\alpha_b)\right)}{\log\left((1-\alpha_a)(1-\alpha_b)\right)}](https://render.githubusercontent.com/render/math?math=https://latex.codecogs.com/gif.latex?%5Cmathbf%7BC_c%7D%3D%5Cfrac%7B%5Cleft%28%5Cfrac%7B%5Cmathbf%7BC_a%7D%5Clog%281-%5Calpha_a%29%7D%7B%5Calpha_a%7D&plus;%5Cfrac%7B%5Cmathbf%7BC_b%7D%5Clog%281-%5Calpha_b%29%7D%7B%5Calpha_b%7D%5Cright%29%5Cleft%281-%281-%5Calpha_a%29%281-%5Calpha_b%29%5Cright%29%7D%7B%5Clog%5Cleft%28%281-%5Calpha_a%29%281-%5Calpha_b%29%5Cright%29%7D)</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(21)
+<span name="eqn-long">![\mathbf{C_c}=\frac{\left(\frac{\mathbf{C_a}\log(1-\alpha_a)}{\alpha_a}+\frac{\mathbf{C_b}\log(1-\alpha_b)}{\alpha_b}\right)\left(1-(1-\alpha_a)(1-\alpha_b)\right)}{\log\left((1-\alpha_a)(1-\alpha_b)\right)}](https://render.githubusercontent.com/render/math?math=%5Cmathbf%7BC_c%7D%3D%5Cfrac%7B%5Cleft%28%5Cfrac%7B%5Cmathbf%7BC_a%7D%5Clog%281-%5Calpha_a%29%7D%7B%5Calpha_a%7D%2B%5Cfrac%7B%5Cmathbf%7BC_b%7D%5Clog%281-%5Calpha_b%29%7D%7B%5Calpha_b%7D%5Cright%29%5Cleft%281-%281-%5Calpha_a%29%281-%5Calpha_b%29%5Cright%29%7D%7B%5Clog%5Cleft%28%281-%5Calpha_a%29%281-%5Calpha_b%29%5Cright%29%7D)</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(21)
 
 Note that the combined transmission is given by ![T_c=T_{a}T_{b}](https://render.githubusercontent.com/render/math?math=T_c%3DT_%7Ba%7DT_%7Bb%7D), implying that the
 combined alpha follows the screen equation
 ([\[eqn:screen\]](#eqn-screen)). Substituting into both top and bottom
 of ([\[eqn:long\]](#eqn-long)) gives the formula for final colour:
 
-<span name="eqn-combine">![\mathbf{C_c}=\frac{\left(\frac{\mathbf{C_a}\log(1-\alpha_a)}{\alpha_a} +\frac{\mathbf{C_b}\log(1-\alpha_b)}{\alpha_b}\right)\alpha_c}{\log(1-\alpha_c)}](https://render.githubusercontent.com/render/math?math=%5Cmathbf%7BC_c%7D%3D%5Cfrac%7B%5Cleft%28%5Cfrac%7B%5Cmathbf%7BC_a%7D%5Clog%281-%5Calpha_a%29%7D%7B%5Calpha_a%7D%20&plus;%20%5Cfrac%7B%5Cmathbf%7BC_b%7D%5Clog%281-%5Calpha_b%29%7D%7B%5Calpha_b%7D%5Cright%29%5Calpha_c%7D%7B%5Clog%281-%5Calpha_c%29%7D)</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(22)
+<span name="eqn-combine">![\mathbf{C_c}=\frac{\left(\frac{\mathbf{C_a}\log(1-\alpha_a)}{\alpha_a} +\frac{\mathbf{C_b}\log(1-\alpha_b)}{\alpha_b}\right)\alpha_c}{\log(1-\alpha_c)}](https://render.githubusercontent.com/render/math?math=%5Cmathbf%7BC_c%7D%3D%5Cfrac%7B%5Cleft%28%5Cfrac%7B%5Cmathbf%7BC_a%7D%5Clog%281-%5Calpha_a%29%7D%7B%5Calpha_a%7D%20%2B%20%5Cfrac%7B%5Cmathbf%7BC_b%7D%5Clog%281-%5Calpha_b%29%7D%7B%5Calpha_b%7D%5Cright%29%5Calpha_c%7D%7B%5Clog%281-%5Calpha_c%29%7D)</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(22)
 
 
 
@@ -319,11 +319,11 @@ Now suppose one of the samples (say, *b*) has no alpha, so *&alpha;<sub>b</sub> 
 attenuated according to *T<sub>a</sub>*, the transmission of *a* alone, and the combined
 colour is given by:
 
-![\mathbf{c_c} = (\mathbf{c_a}+\mathbf{C_b})(T_a)^{x}](https://render.githubusercontent.com/render/math?math=%5Cmathbf%7Bc_c%7D%20%3D%20%28%5Cmathbf%7Bc_a%7D&plus;%5Cmathbf%7BC_b%7D%29%28T_a%29%5E%7Bx%7D)
+![\mathbf{c_c} = (\mathbf{c_a}+\mathbf{C_b})(T_a)^{x}](https://render.githubusercontent.com/render/math?math=%5Cmathbf%7Bc_c%7D%20%3D%20%28%5Cmathbf%7Bc_a%7D%2B%5Cmathbf%7BC_b%7D%29%28T_a%29%5E%7Bx%7D)
 
 and substituting into ([\[eqn:solve\]](#eqn-solve)) gives:
 
-![\begin{align}\mathbf{C_c}&= \frac{(\mathbf{c_a}+\mathbf{C_b})(T_a-1)}{\log(T_a)}\nonumber\\ &=\frac{\left(\frac{\mathbf{C_a}\log(1-\alpha_a)}{-\alpha_a} + \mathbf{C_b}\right)\left((1-\alpha_a)-1\right)}{\log(1-\alpha_a)} \nonumber\\ \mathbf{C_c}&=\frac{\left(\frac{\mathbf{C_a}\log(1-\alpha_a)}{\alpha_a} - \mathbf{C_b}\right)\alpha_a}{\log(1-\alpha_a)} \tag{23}\end{align}](https://render.githubusercontent.com/render/math?math=%5Cbegin%7Balign%7D%5Cmathbf%7BC_c%7D%26%3D%20%5Cfrac%7B%28%5Cmathbf%7Bc_a%7D&plus;%5Cmathbf%7BC_b%7D%29%28T_a-1%29%7D%7B%5Clog%28T_a%29%7D%5Cnonumber%5C%5C%20%26%3D%5Cfrac%7B%5Cleft%28%5Cfrac%7B%5Cmathbf%7BC_a%7D%5Clog%281-%5Calpha_a%29%7D%7B-%5Calpha_a%7D%20&plus;%20%5Cmathbf%7BC_b%7D%5Cright%29%5Cleft%28%281-%5Calpha_a%29-1%5Cright%29%7D%7B%5Clog%281-%5Calpha_a%29%7D%20%5Cnonumber%5C%5C%20%5Cmathbf%7BC_c%7D%26%3D%5Cfrac%7B%5Cleft%28%5Cfrac%7B%5Cmathbf%7BC_a%7D%5Clog%281-%5Calpha_a%29%7D%7B%5Calpha_a%7D%20-%20%5Cmathbf%7BC_b%7D%5Cright%29%5Calpha_a%7D%7B%5Clog%281-%5Calpha_a%29%7D%20%5Ctag%7B23%7D%5Cend%7Balign%7D)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(23)
+![\begin{align}\mathbf{C_c}&= \frac{(\mathbf{c_a}+\mathbf{C_b})(T_a-1)}{\log(T_a)}\nonumber\\ &=\frac{\left(\frac{\mathbf{C_a}\log(1-\alpha_a)}{-\alpha_a} + \mathbf{C_b}\right)\left((1-\alpha_a)-1\right)}{\log(1-\alpha_a)} \nonumber\\ \mathbf{C_c}&=\frac{\left(\frac{\mathbf{C_a}\log(1-\alpha_a)}{\alpha_a} - \mathbf{C_b}\right)\alpha_a}{\log(1-\alpha_a)} \tag{23}\end{align}](https://render.githubusercontent.com/render/math?math=%5Cbegin%7Balign%7D%5Cmathbf%7BC_c%7D%26%3D%20%5Cfrac%7B%28%5Cmathbf%7Bc_a%7D%2B%5Cmathbf%7BC_b%7D%29%28T_a-1%29%7D%7B%5Clog%28T_a%29%7D%5Cnonumber%5C%5C%20%26%3D%5Cfrac%7B%5Cleft%28%5Cfrac%7B%5Cmathbf%7BC_a%7D%5Clog%281-%5Calpha_a%29%7D%7B-%5Calpha_a%7D%20%2B%20%5Cmathbf%7BC_b%7D%5Cright%29%5Cleft%28%281-%5Calpha_a%29-1%5Cright%29%7D%7B%5Clog%281-%5Calpha_a%29%7D%20%5Cnonumber%5C%5C%20%5Cmathbf%7BC_c%7D%26%3D%5Cfrac%7B%5Cleft%28%5Cfrac%7B%5Cmathbf%7BC_a%7D%5Clog%281-%5Calpha_a%29%7D%7B%5Calpha_a%7D%20-%20%5Cmathbf%7BC_b%7D%5Cright%29%5Calpha_a%7D%7B%5Clog%281-%5Calpha_a%29%7D%20%5Ctag%7B23%7D%5Cend%7Balign%7D)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(23)
 
 
 <span id="anchor-1"></span>Merging two transparent samples
@@ -331,7 +331,7 @@ and substituting into ([\[eqn:solve\]](#eqn-solve)) gives:
 
 Where both samples are transparent, the colours simply add together:
 
-![\mathbf{C_c}=\mathbf{C_a}+\mathbf{C_b}](https://render.githubusercontent.com/render/math?math=%5Cmathbf%7BC_c%7D%3D%5Cmathbf%7BC_a%7D&plus;%5Cmathbf%7BC_b%7D)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(24)
+![\mathbf{C_c}=\mathbf{C_a}+\mathbf{C_b}](https://render.githubusercontent.com/render/math?math=%5Cmathbf%7BC_c%7D%3D%5Cmathbf%7BC_a%7D%2B%5Cmathbf%7BC_b%7D)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(24)
 
 <span id="anchor-1"></span>Merging solid samples
 ------------------------------------------------
@@ -349,7 +349,7 @@ and *&alpha;<sub>a</sub> < 1*, the total observed colour **C<sub>b</sub>** will 
 Following the definitions above, when *&alpha;<sub>a</sub> = 1* and *&alpha;<sub>b</sub> = 1*, then **C<sub>c</sub>** *=* **C<sub>a</sub>** *+* **C<sub>b</sub>**. However, for
 stability, it makes sense to define
 
-![\mathbf{C_c}=\frac{\mathbf{C_a}+\mathbf{C_b}}{2}](https://render.githubusercontent.com/render/math?math=%5Cmathbf%7BC_c%7D%3D%5Cfrac%7B%5Cmathbf%7BC_a%7D&plus;%5Cmathbf%7BC_b%7D%7D%7B2%7D)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(25)
+![\mathbf{C_c}=\frac{\mathbf{C_a}+\mathbf{C_b}}{2}](https://render.githubusercontent.com/render/math?math=%5Cmathbf%7BC_c%7D%3D%5Cfrac%7B%5Cmathbf%7BC_a%7D%2B%5Cmathbf%7BC_b%7D%7D%7B2%7D)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(25)
 
 
 This approach gives more stable results when there is random sampling
@@ -364,22 +364,26 @@ same result as combining first *d* and *e*, then combining the result with *f*.
 <span id="anchor-1"></span>Summary
 ==================================
 
-To **clip a sample** covering range \$z\_\\textnormal{front}\$ —
-\$z\_\\textnormal{back}\$ into a subsample \$z\_\\textnormal{front}\$ —
-, or **extract a subsample** of length from a sample of length :
+To **clip a sample** covering range *z<sub>front</sub> --- z<sub>back</sub>* into a subsample *z<sub>front</sub> --- z*, or **extract a subsample** of length *l&prime;* from a sample of length *l*:
 
-\$\$\\begin{aligned}
-r&=\\frac{z-z\_\\textnormal{front}}{z\_\\textnormal{back}-z\_\\textnormal{front}}
-= \\frac{l'}{l}\\\\ \\alpha' &= 1-(1-\\alpha)\^r\\\\ \\mathbf{C'} &=
-\\begin{cases} r\\mathbf{C},& \\text{ if } \\alpha=0\\\\
-\\mathbf{C}\\frac{\\alpha'}{\\alpha},& \\text{ otherwise}
-\\end{cases}\\end{aligned}\$\$
+![r =\frac{z-z_\textnormal{front}}{z_\textnormal{back}-z_\textnormal{front}} = \frac{l'}{l}](https://render.githubusercontent.com/render/math?math=r%20%3D%5Cfrac%7Bz-z_%5Ctextnormal%7Bfront%7D%7D%7Bz_%5Ctextnormal%7Bback%7D-z_%5Ctextnormal%7Bfront%7D%7D%20%3D%20%5Cfrac%7Bl%27%7D%7Bl%7D)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(26)
 
-where and are the alpha values of the original sample and the subsample
-respectively, and and are the colours of the original sample and the
+![\alpha^{'} = 1-(1-\alpha)^{r}](https://render.githubusercontent.com/render/math?math=%5Calpha%5E%7B%27%7D%20%3D%201-%281-%5Calpha%29%5E%7Br%7D)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(27)
+
+![\mathbf{C'} = \begin{cases} \mathbf{C},& \text{ if } \alpha=0\\ \mathbf{C}\frac{\alpha'}{\alpha},& \text{ otherwise} \end{cases}](https://render.githubusercontent.com/render/math?math=%5Cmathbf%7BC%27%7D%20%3D%20%5Cbegin%7Bcases%7D%20r%5Cmathbf%7BC%7D%2C%26%20%5Ctext%7B%20if%20%7D%20%5Calpha%3D0%5C%5C%20%5Cmathbf%7BC%7D%5Cfrac%7B%5Calpha%27%7D%7B%5Calpha%7D%2C%26%20%5Ctext%7B%20otherwise%7D%20%5Cend%7Bcases%7D)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(28)
+
+where *&alpha;* and *&alpha;&prime;* are the alpha values of the original sample and the subsample
+respectively, and **C** and **C&prime;** are the colours of the original sample and the
 subsample respectively
 
-To **merge two samples** and into a combined sample :
+To **merge two samples** *a* and *b* into a combined sample *c*:
+
+![\alpha_c = 1-(1-\alpha_a)(1-\alpha_b)](https://render.githubusercontent.com/render/math?math=%5Calpha_c%20%3D%201-%281-%5Calpha_a%29%281-%5Calpha_b%29)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(29)
+
+![\mathbf{C_c} = \begin{cases} \mathbf{C_a} + \mathbf{C_b}, & \text{if } \alpha_a=0 \text { and } \alpha_b=0\\ \mathbf{C_a},& \text{if } \alpha_a=1 \text{ and } \alpha_b <1 \\ \mathbf{C_b},& \text{if } \alpha_b=1 \text{ and } \alpha_a <1 \\ (\mathbf{C_a} + \mathbf{C_b})/2, & \text{if } \alpha_a=1 \text { and } \alpha=1\\ \alpha_a\left(\frac{\mathbf{C_a}\log(1-\alpha_a)}{\alpha_a} - \mathbf{C_b}\right)/\log(1-\alpha_a),& \text {if } 0<\alpha_a<1 \text { and } \alpha_b=0 \\ \alpha_b\left(\frac{\mathbf{C_b}\log(1-\alpha_b)}{\alpha_b} - \mathbf{C_a}\right)/\log(1-\alpha_b),& \text {if } 0<\alpha_b<1 \text { and } \alpha_a=0 \\ \alpha_c\left(\frac{\mathbf{C_a}\log(1-\alpha_a)}{\alpha_a} + \frac{\mathbf{C_b}\log(1-\alpha_b)}{\alpha_b}\right)/\log(1-\alpha_c),& \text{otherwise} \end{cases}](https://render.githubusercontent.com/render/math?math=%5Cmathbf%7BC_c%7D%20%3D%20%5Cbegin%7Bcases%7D%20%5Cmathbf%7BC_a%7D%20%2B%20%5Cmathbf%7BC_b%7D%2C%20%26%20%5Ctext%7Bif%20%7D%20%5Calpha_a%3D0%20%5Ctext%20%7B%20and%20%7D%20%5Calpha_b%3D0%5C%5C%20%5Cmathbf%7BC_a%7D%2C%26%20%5Ctext%7Bif%20%7D%20%5Calpha_a%3D1%20%5Ctext%7B%20and%20%7D%20%5Calpha_b%20%3C1%20%5C%5C%20%5Cmathbf%7BC_b%7D%2C%26%20%5Ctext%7Bif%20%7D%20%5Calpha_b%3D1%20%5Ctext%7B%20and%20%7D%20%5Calpha_a%20%3C1%20%5C%5C%20%28%5Cmathbf%7BC_a%7D%20%2B%20%5Cmathbf%7BC_b%7D%29/2%2C%20%26%20%5Ctext%7Bif%20%7D%20%5Calpha_a%3D1%20%5Ctext%20%7B%20and%20%7D%20%5Calpha%3D1%5C%5C%20%5Calpha_a%5Cleft%28%5Cfrac%7B%5Cmathbf%7BC_a%7D%5Clog%281-%5Calpha_a%29%7D%7B%5Calpha_a%7D%20-%20%5Cmathbf%7BC_b%7D%5Cright%29/%5Clog%281-%5Calpha_a%29%2C%26%20%5Ctext%20%7Bif%20%7D%200%3C%5Calpha_a%3C1%20%5Ctext%20%7B%20and%20%7D%20%5Calpha_b%3D0%20%5C%5C%20%5Calpha_b%5Cleft%28%5Cfrac%7B%5Cmathbf%7BC_b%7D%5Clog%281-%5Calpha_b%29%7D%7B%5Calpha_b%7D%20-%20%5Cmathbf%7BC_a%7D%5Cright%29/%5Clog%281-%5Calpha_b%29%2C%26%20%5Ctext%20%7Bif%20%7D%200%3C%5Calpha_b%3C1%20%5Ctext%20%7B%20and%20%7D%20%5Calpha_a%3D0%20%5C%5C%20%5Calpha_c%5Cleft%28%5Cfrac%7B%5Cmathbf%7BC_a%7D%5Clog%281-%5Calpha_a%29%7D%7B%5Calpha_a%7D%20%2B%20%5Cfrac%7B%5Cmathbf%7BC_b%7D%5Clog%281-%5Calpha_b%29%7D%7B%5Calpha_b%7D%5Cright%29/%5Clog%281-%5Calpha_c%29%2C%26%20%5Ctext%7Botherwise%7D%20%5Cend%7Bcases%7D)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(30)
+
+
+
 
 [^1]: Various forms of the Beer-Lambert law exist, using different
     constants. For example, , where and are the molar absorptivity and
