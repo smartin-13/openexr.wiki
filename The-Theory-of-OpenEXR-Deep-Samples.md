@@ -79,7 +79,7 @@ material is transparent. Substituting ![T](https://render.githubusercontent.com/
 [(1)](#eqn-absorb) and [(2)](#eqn-two) gives the
 *screen* compositing operation:
 
-![alpha_{c} = 1 -(1 - alpha_{1})(1 - alpha_{2})](https://render.githubusercontent.com/render/math?math=%5Calpha_%7Bc%7D%20%3D%201%20-%281%20-%20%5Calpha_%7B1%7D%29%281%20-%20%5Calpha_%7B2%7D%29)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(5)
+<span name="eqn-screen">![alpha_{c} = 1 -(1 - alpha_{1})(1 - alpha_{2})](https://render.githubusercontent.com/render/math?math=%5Calpha_%7Bc%7D%20%3D%201%20-%281%20-%20%5Calpha_%7B1%7D%29%281%20-%20%5Calpha_%7B2%7D%29)</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(5)
 
 
 where &alpha;<sub>c</sub> is the combined alpha value, and &alpha;<sub>1</sub> and &alpha;<sub>2</sub> are the alpha values of the
@@ -220,18 +220,26 @@ The value **C** is the sample’s RGB value, as stored in the OpenEXR image.
 Rearranging ([\[eqn:solve\]](#eqn-solve)) gives us the colour of each
 light (or perhaps the ‘instantaneous colour’ of the sample) 
 
-![\mathbf{c} = \frac{\mathbf{C}\log(T)}{T-1} ](https://render.githubusercontent.com/render/math?math=%5Cmathbf%7Bc%7D%20%3D%20%5Cfrac%7B%5Cmathbf%7BC%7D%5Clog%28T%29%7D%7BT-1%7D)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(15)
+<span name="eqn-little">![\mathbf{c} = \frac{\mathbf{C}\log(T)}{T-1} ](https://render.githubusercontent.com/render/math?math=%5Cmathbf%7Bc%7D%20%3D%20%5Cfrac%7B%5Cmathbf%7BC%7D%5Clog%28T%29%7D%7BT-1%7D)</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(15)
 
 If the entire sample is reduced to a subsample length *r* , only a
 subsection of lights are included, and we must compute the new RGB
 colour **C**&prime; for the subsample. Hence:
 
-<span name="eqn-solve">![\mathbf{C'} = \int_0^{r}\mathbf{c}{T}^xdx = \frac{\mathbf{c}(T^{r}-1)}{\log(T)}](https://github.com/smartin-13/openexr/blob/master/docs/documentation/images/deepPixels_eqn-reduced.png)</span>
+<span name="eqn-reduced">![\mathbf{C'} = \int_0^{r}\mathbf{c}{T}^xdx = \frac{\mathbf{c}(T^{r}-1)}{\log(T)}](https://github.com/smartin-13/openexr/blob/master/docs/documentation/images/deepPixels_eqn-reduced.png)</span>
 
 
-Substituting for from ([\[eqn:little\]](#eqn:little)) gives
+Substituting for **c** from ([\[eqn:little\]](#eqn-little)) gives
 
-Noting that and and multiplying top and bottom by gives:
+![begin{align*}mathbf{C'}&=frac{mathbf{C}log(T)}{T-1}frac{(T^{r}-1)}{log(T)} &=mathbf{C}frac{(T^{r}-1)}{T-1} end{align*}](https://render.githubusercontent.com/render/math?math=%5Cbegin%7Balign*%7D%20%5Cmathbf%7BC%27%7D%26%3D%5Cfrac%7B%5Cmathbf%7BC%7D%5Clog%28T%29%7D%7BT-1%7D%5Cfrac%7B%28T%5E%7Br%7D-1%29%7D%7B%5Clog%28T%29%7D%20%5C%5C%20%26%3D%5Cmathbf%7BC%7D%5Cfrac%7B%28T%5E%7Br%7D-1%29%7D%7BT-1%7D%20%5Cend%7Balign*%7D)
+
+
+Noting that ![T - 1 = -alpha](https://render.githubusercontent.com/render/math?math=T%20-%201%20%3D%20-%5Calpha) and ![T^{r} - 1 = T^{'} - 1 = - alpha^{'}](https://render.githubusercontent.com/render/math?math=T%5E%7Br%7D%20-%201%20%3D%20T%5E%7B%27%7D%20-%201%20%3D%20-%20%5Calpha%5E%7B%27%7D)
+
+and multiplying top and bottom by *-1* gives:
+
+<span name="eqn-splitcolour">![\mathbf{C'}=\mathbf{C}\frac{\alpha'}{\alpha}](https://render.githubusercontent.com/render/math?math=%5Cmathbf%7BC%27%7D%3D%5Cmathbf%7BC%7D%5Cfrac%7B%5Calpha%27%7D%7B%5Calpha%7D)</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(16)
+
 
 This is exactly equivalent to **unpremultiplying** the colour by the
 original alpha value, computing the new alpha value, and
@@ -240,99 +248,118 @@ original alpha value, computing the new alpha value, and
 <span id="anchor-1"></span>Splitting transparent samples
 --------------------------------------------------------
 
-When (or alternatively, ), equation
-([\[eqn:splitcolour\]](#eqn:splitcolour)) requires a division by zero. A
+When &alpha; *= 0* (or alternatively, *T = 1*), equation
+([\[eqn:splitcolour\]](#eqn-splitcolour)) requires a division by zero. A
 special case is derived for . The sample model of
-Figure [2](#fig:sample) with the colour provided by many light sources
+Figure [2](#figure-2) with the colour provided by many light sources
 still applies, but there is no attenuation. Therefore, each light
-contributes equally to the observed colour . The ‘instantaneous’ colour
+contributes equally to the observed colour *C*. The ‘instantaneous’ colour
 equals the final colour, (assuming sample length is normalised to 1)
 
-\$\$\\begin{aligned} \\mathbf{C}&=\\int\_0\^1 \\mathbf{c}
-\\mathop{}\\!\\textnormal{d}x\\\\ \\mathbf{C}&=\\mathbf{c}
-\\label{eqn:transparent}\\end{aligned}\$\$
+<span name="eqn-little">![\mathbf{C} = \int_{0}^{1} \mathbf{c} \ \mathbf{d}x](https://render.githubusercontent.com/render/math?math=%5Cmathbf%7BC%7D%20%3D%20%5Cint_%7B0%7D%5E%7B1%7D%20%5Cmathbf%7Bc%7D%20%5C%20%5Cmathbf%7Bd%7Dx)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(17)
+
+![\mathbf{C} = \mathbf{c} ](https://render.githubusercontent.com/render/math?math=%5Cmathbf%7BC%7D%20%3D%20%5Cmathbf%7Bc%7D)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(18)</span>
+
 
 A subsection of length is given by
 
-\$\$\\begin{aligned} \\mathbf{C'}&=\\int\_0\^r \\mathbf{c}
-\\mathop{}\\!\\textnormal{d}x \\nonumber \\\\
-\\mathbf{C'}&=r\\mathbf{C}\\end{aligned}\$\$
+![\begin{align} \mathbf{C'}&=\int_0^r \mathbf{c} \ \mathbf{d}x \nonumber \\ \mathbf{C'}&=r\mathbf{C} \tag{19} \end{align}](https://render.githubusercontent.com/render/math?math=%5Cbegin%7Balign%7D%20%5Cmathbf%7BC%27%7D%26%3D%5Cint_0%5Er%20%5Cmathbf%7Bc%7D%20%5C%20%5Cmathbf%7Bd%7Dx%20%5Cnonumber%20%5C%5C%20%5Cmathbf%7BC%27%7D%26%3Dr%5Cmathbf%7BC%7D%20%5Ctag%7B19%7D%20%5Cend%7Balign%7D)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(19)
 
-That is, if , then scaling a sample’s length by scales the colour by the
+
+That is, if \alpha *- 0*, then scaling a sample’s length by scales the colour by the
 same amount.
 
 <span id="anchor-1"></span>Sample merging
 =========================================
 
-Now, consider combining two samples and together. This operation is
+Now, consider combining two samples *a* and *b* together. This operation is
 required when “tidying” a deep sample list, which is essential before
-flattening a deep image into a regular one. We assume that
-\$z\_{\\textnormal{front}\_a}=z\_{\\textnormal{front}\_b}\$ and
-\$z\_{\\textnormal{back}\_a}=z\_{\\textnormal{back}\_b}\$ so the lengths
+flattening a deep image into a regular one. We assume that *zfront<sub>a</sub> = zfront<sub>b</sub>* and
+*zback<sub>a</sub> = zback<sub>b</sub> so the lengths
 of each sample are the same, and they fully overlap in space. If this is
 not the case, the samples should be subdivided and those subsamples
 merged separately as described in the document “Interpreting OpenEXR
 Deep Samples”
 
-Again, the sample model from Figure [2](#fig:sample) is used. However,
-at each location, there are now two light sources, and , and the light
-is attenuated by both and . We can treat this as being attenuated first
-by , then by , so the total light reaching the end of the sample is:
+Again, the sample model from Figure [2](#figure-2) is used. However,
+at each location, there are now two light sources, **c<sub>a</sub>** and **c<sub>b</sub>**, and the light
+is attenuated by both **t<sub>a</sub>** and **t<sub>b</sub>** . We can treat this as being attenuated first
+by **t<sub>b</sub>**, then by **t<sub>a</sub>**, so the total light reaching the end of the sample is:
 
-By substitution into ([\[eqn:solve\]](#eqn:solve)) and then substituting
-for and from ([\[eqn:little\]](#eqn:little)) gives
+![\mathbf{c_c}=(\mathbf{c_a}+\mathbf{c_b})(T_{a}T_b)^{x}](https://render.githubusercontent.com/render/math?math=%5Cmathbf%7Bc_c%7D%3D%28%5Cmathbf%7Bc_a%7D&plus;%5Cmathbf%7Bc_b%7D%29%28T_%7Ba%7DT_b%29%5E%7Bx%7D)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(20)
+
+By substitution into ([\[eqn:solve\]](#eqn-solve)) and then substituting
+for **c<sub>a</sub>** and **c<sub>b</sub>** from ([\[eqn:little\]](#eqn-little)) gives
+
+![\begin{align*}\mathbf{C_c}&=\frac{(\mathbf{c_a}+\mathbf{c_b})(T_aT_b-1)}{\log(T_aT_b)}\\ \mathbf{C_c}&=\frac{\left(\frac{\mathbf{C_a}\log(T_a)}{T_a-1} + \frac{\mathbf{C_b}\log(T_b)}{T_b-1}\right)\left(T_aT_b-1\right)}{\log(T_aT_b)}\\ \mathbf{C_c}&=\frac{\left(\frac{\mathbf{C_a}\log(1-\alpha_a)}{-\alpha_a} + \frac{\mathbf{C_b}\log(1-\alpha_b)}{-\alpha_b}\right)\left((1-\alpha_a)(1-\alpha_b)-1\right)}{\log\left((1-\alpha_a)(1-\alpha_b)\right)}\\ \end{align*}](https://render.githubusercontent.com/render/math?math=%5Cbegin%7Balign*%7D%20%5Cmathbf%7BC_c%7D%26%3D%5Cfrac%7B%28%5Cmathbf%7Bc_a%7D&plus;%5Cmathbf%7Bc_b%7D%29%28T_aT_b-01%29%7D%7B%5Clog%28T_aT_b%29%7D%5C%5C%20%5Cmathbf%7BC_c%7D%26%3D%5Cfrac%7B%5Cleft%28%5Cfrac%7B%5Cmathbf%7BC_a%7D%5Clog%28T_a%29%7D%7BT_a-1%7D%20&plus;%20%5Cfrac%7B%5Cmathbf%7BC_b%7D%5Clog%28T_b%29%7D%7BT_b-1%7D%5Cright%29%5Cleft%28T_aT_b-1%5Cright%29%7D%7B%5Clog%28T_aT_b%29%7D%5C%5C%20%5Cmathbf%7BC_c%7D%26%3D%5Cfrac%7B%5Cleft%28%5Cfrac%7B%5Cmathbf%7BC_a%7D%5Clog%281-%5Calpha_a%29%7D%7B-%5Calpha_a%7D%20&plus;%20%5Cfrac%7B%5Cmathbf%7BC_b%7D%5Clog%281-%5Calpha_b%29%7D%7B-%5Calpha_b%7D%5Cright%29%5Cleft%28%281-%5Calpha_a%29%281-%5Calpha_b%29-1%5Cright%29%7D%7B%20%5Clog%5Cleft%28%281-%5Calpha_a%29%281-%5Calpha_b%29%5Cright%29%7D%5C%5C%20%5Cend%7Balign*%7D)
 
 Multiplying both parts of the top line by -1 gives
 
-Note that the combined transmission is given by , implying that the
+<span name="eqn-long">![\mathbf{C_c}=\frac{\left(\frac{\mathbf{C_a}\log(1-\alpha_a)}{\alpha_a}+\frac{\mathbf{C_b}\log(1-\alpha_b)}{\alpha_b}\right)\left(1-(1-\alpha_a)(1-\alpha_b)\right)}{\log\left((1-\alpha_a)(1-\alpha_b)\right)}](https://render.githubusercontent.com/render/math?math=https://latex.codecogs.com/gif.latex?%5Cmathbf%7BC_c%7D%3D%5Cfrac%7B%5Cleft%28%5Cfrac%7B%5Cmathbf%7BC_a%7D%5Clog%281-%5Calpha_a%29%7D%7B%5Calpha_a%7D&plus;%5Cfrac%7B%5Cmathbf%7BC_b%7D%5Clog%281-%5Calpha_b%29%7D%7B%5Calpha_b%7D%5Cright%29%5Cleft%281-%281-%5Calpha_a%29%281-%5Calpha_b%29%5Cright%29%7D%7B%5Clog%5Cleft%28%281-%5Calpha_a%29%281-%5Calpha_b%29%5Cright%29%7D)</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(21)
+
+Note that the combined transmission is given by ![T_c=T_{a}T_{b}](https://render.githubusercontent.com/render/math?math=T_c%3DT_%7Ba%7DT_%7Bb%7D), implying that the
 combined alpha follows the screen equation
-([\[eqn:screen\]](#eqn:screen)). Substituting into both top and bottom
-of ([\[eqn:long\]](#eqn:long)) gives the formula for final colour:
+([\[eqn:screen\]](#eqn-screen)). Substituting into both top and bottom
+of ([\[eqn:long\]](#eqn-long)) gives the formula for final colour:
+
+<span name="eqn-combine">![\mathbf{C_c}=\frac{\left(\frac{\mathbf{C_a}\log(1-\alpha_a)}{\alpha_a} +\frac{\mathbf{C_b}\log(1-\alpha_b)}{\alpha_b}\right)\alpha_c}{\log(1-\alpha_c)}](https://render.githubusercontent.com/render/math?math=%5Cmathbf%7BC_c%7D%3D%5Cfrac%7B%5Cleft%28%5Cfrac%7B%5Cmathbf%7BC_a%7D%5Clog%281-%5Calpha_a%29%7D%7B%5Calpha_a%7D%20&plus;%20%5Cfrac%7B%5Cmathbf%7BC_b%7D%5Clog%281-%5Calpha_b%29%7D%7B%5Calpha_b%7D%5Cright%29%5Calpha_c%7D%7B%5Clog%281-%5Calpha_c%29%7D)</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(22)
+
+
 
 This is the **premultiplied** combined colour. For the unpremultiplied
-colour, the term can be omitted. This gives the transmission weighted
+colour, the *&alpha;<sub>c</sub>* term can be omitted. This gives the transmission weighted
 average of the unpremultiplied input colours.
 
 <span id="anchor-1"></span>Merging when one sample is transparent
 -----------------------------------------------------------------
 
-Now suppose one of the samples (say, ) has no alpha, so and . From
-([\[eqn:transparent\]](#eqn:transparent)), . The combined colour is
-attenuated according to , the transmission of alone, and the combined
+Now suppose one of the samples (say, *b*) has no alpha, so *&alpha;<sub>b</sub> = 0* and *T<sub>b</sub> = 1*. From
+([\[eqn:transparent\]](#eqn-transparent)), **c<sub>b</sub>** *=* **C<sub>b</sub>**. The combined colour **C<sub>c</sub>** is
+attenuated according to *T<sub>a</sub>*, the transmission of *a* alone, and the combined
 colour is given by:
 
-and substituting into ([\[eqn:solve\]](#eqn:solve)) gives:
+![\mathbf{c_c} = (\mathbf{c_a}+\mathbf{C_b})(T_a)^{x}](https://render.githubusercontent.com/render/math?math=%5Cmathbf%7Bc_c%7D%20%3D%20%28%5Cmathbf%7Bc_a%7D&plus;%5Cmathbf%7BC_b%7D%29%28T_a%29%5E%7Bx%7D)
+
+and substituting into ([\[eqn:solve\]](#eqn-solve)) gives:
+
+![\begin{align}\mathbf{C_c}&= \frac{(\mathbf{c_a}+\mathbf{C_b})(T_a-1)}{\log(T_a)}\nonumber\\ &=\frac{\left(\frac{\mathbf{C_a}\log(1-\alpha_a)}{-\alpha_a} + \mathbf{C_b}\right)\left((1-\alpha_a)-1\right)}{\log(1-\alpha_a)} \nonumber\\ \mathbf{C_c}&=\frac{\left(\frac{\mathbf{C_a}\log(1-\alpha_a)}{\alpha_a} - \mathbf{C_b}\right)\alpha_a}{\log(1-\alpha_a)} \tag{23}\end{align}](https://render.githubusercontent.com/render/math?math=%5Cbegin%7Balign%7D%5Cmathbf%7BC_c%7D%26%3D%20%5Cfrac%7B%28%5Cmathbf%7Bc_a%7D&plus;%5Cmathbf%7BC_b%7D%29%28T_a-1%29%7D%7B%5Clog%28T_a%29%7D%5Cnonumber%5C%5C%20%26%3D%5Cfrac%7B%5Cleft%28%5Cfrac%7B%5Cmathbf%7BC_a%7D%5Clog%281-%5Calpha_a%29%7D%7B-%5Calpha_a%7D%20&plus;%20%5Cmathbf%7BC_b%7D%5Cright%29%5Cleft%28%281-%5Calpha_a%29-1%5Cright%29%7D%7B%5Clog%281-%5Calpha_a%29%7D%20%5Cnonumber%5C%5C%20%5Cmathbf%7BC_c%7D%26%3D%5Cfrac%7B%5Cleft%28%5Cfrac%7B%5Cmathbf%7BC_a%7D%5Clog%281-%5Calpha_a%29%7D%7B%5Calpha_a%7D%20-%20%5Cmathbf%7BC_b%7D%5Cright%29%5Calpha_a%7D%7B%5Clog%281-%5Calpha_a%29%7D%20%5Ctag%7B23%7D%5Cend%7Balign%7D)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(23)
+
 
 <span id="anchor-1"></span>Merging two transparent samples
 ----------------------------------------------------------
 
 Where both samples are transparent, the colours simply add together:
 
+![\mathbf{C_c}=\mathbf{C_a}+\mathbf{C_b}](https://render.githubusercontent.com/render/math?math=%5Cmathbf%7BC_c%7D%3D%5Cmathbf%7BC_a%7D&plus;%5Cmathbf%7BC_b%7D)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(24)
+
 <span id="anchor-1"></span>Merging solid samples
 ------------------------------------------------
 
-For numerical stability, we must give a sensible value for when .
-Equation ([\[eqn:combine\]](#eqn:combine)) is undefined, since . We
+For numerical stability, we must give a sensible value for **C<sub>c</sub>** when *&alpha;<sub>b</sub> = 1*.
+Equation ([\[eqn:combine\]](#eqn-combine)) is undefined, since ![\log(1-\alpha_b)=\log(0)=-\infty](https://render.githubusercontent.com/render/math?math=%5Clog%281-%5Calpha_b%29%3D%5Clog%280%29%3D-%5Cinfty). We
 follow the initial model of light sources in an absorbing material, but
 now the absorbing material absorbs all light. Thus, we must be observing
-only its closest light source (that at ) in the solid sample: the sample
-will absorb light from its other sources. Thus, we can treat as an
+only its closest light source (that at *x = 0*) in the solid sample: the sample
+will absorb light from its other sources. Thus, we can treat *b* as an
 infinitely thin ‘discrete’ sample at the front of the sample, which will
-block all light behind it; we can simply composite over . Therefore, if
-and , the total observed colour will be . Transposing and gives if
+block all light behind it; we can simply composite *b* over *a*. Therefore, if *&alpha;<sub>b</sub> = 1*
+and *&alpha;<sub>a</sub> < 1*, the total observed colour **C<sub>b</sub>** will be . Transposing *a* and *b* gives **C<sub>c</sub>** *=* **C<sub>a</sub>** if *&alpha;<sub>a</sub> = 1*
 
-Following the definitions above, when and , then . However, for
+Following the definitions above, when *&alpha;<sub>a</sub> = 1* and *&alpha;<sub>b</sub> = 1*, then **C<sub>c</sub>** *=* **C<sub>a</sub>** *+* **C<sub>b</sub>**. However, for
 stability, it makes sense to define
+
+![\mathbf{C_c}=\frac{\mathbf{C_a}+\mathbf{C_b}}{2}](https://render.githubusercontent.com/render/math?math=%5Cmathbf%7BC_c%7D%3D%5Cfrac%7B%5Cmathbf%7BC_a%7D&plus;%5Cmathbf%7BC_b%7D%7D%7B2%7D)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(25)
+
 
 This approach gives more stable results when there is random sampling
 error in the depth channel. Assume that the front depth of sample
-differs by some small amount from that of , so that . Only the front
-sample will be visible: if , then ; if , then . Setting when gives an
-image which is (potentially) twice as bright. If is random noise due to
-sampling, we will get a random pattern of bright pixels whenever . Using
+*A* differs by some small amount from that of *B*, so that *z<sub>a</sub> = &delta; + z<sub>b</sub>*. Only the front
+sample will be visible: if *&delta; < 0*, then **C<sub>c</sub>** *=* **C<sub>a</sub>**; if *&delta; > 0*, **C<sub>c</sub>** *=* **C<sub>b</sub>**;then . Setting **C<sub>c</sub>** *=* **C<sub>a</sub>** *+* **C<sub>b</sub>** when *&delta; = 0* gives an image which is (potentially) twice as bright. If is random noise due to
+sampling, we will get a random pattern of bright pixels whenever *&delta; = 0*. Using
 the mean colour seems a safer option. However, this is *not*
-associative: when combining three solid samples , and does not give the
-same result as combining first and , then combining the result with .
+associative: when combining three solid samples *d*, *e*, *f* and does not give the
+same result as combining first *d* and *e*, then combining the result with *f*.
 
 <span id="anchor-1"></span>Summary
 ==================================
